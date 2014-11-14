@@ -16,4 +16,6 @@ Basically:
  * [ ] Release 2.6.0 as a transitional Pootle version
  * [ ] Release 2.7.0 final
 
-Ta-dah.
+# Git merging
+
+Initially we planned to merge master and core in some magic merge.  That plan is now dropped.  The code review and merges into core will happen instead.  Missing features are reimplemented after core rename.
