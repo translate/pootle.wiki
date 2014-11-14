@@ -1,3 +1,19 @@
-Be patient.
+Evernote's old fork: https://github.com/evernote/pootle/
 
-I'm running out of it.
+Basically:
+ * [x] Move from Bugzilla to Github for issue tracking
+ * [x] Open up improved channels of discussion for collaborative development on both sides.
+ * [x] Move Evernote's work to the `core` branch on translate/pootle.git
+ * [x] Reduce unnecessary diff noise between the two forks
+ * [ ] Complete a full review of all the differences between master and core
+ * [ ] Take notes of any dropped features or changes that need to be worked on post-merge
+ * [ ] Rename `master` to `old/2.6.0`
+ * [ ] Rename `core` to `master`
+ * [ ] Reintroduce missing features (through plugins, etc)
+ * [ ] Backport all schema changes and migrations to `stable/2.6.0`
+ * [ ] Wipe ALL migrations from `core` and move to native django migrations
+ * [ ] Prepare a release on `stable/2.7.0`
+ * [ ] Release 2.6.0 as a transitional Pootle version
+ * [ ] Release 2.7.0 final
+
+Ta-dah.
