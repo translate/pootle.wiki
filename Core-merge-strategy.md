@@ -7,10 +7,10 @@ Basically:
  * [x] Reduce unnecessary diff noise between the two forks
  * [ ] Complete a full review of all the differences between master and core
  * [ ] Take notes of any dropped features or changes that need to be worked on post-merge
+ * [ ] Backport all schema changes and migrations to `stable/2.6.0`
  * [ ] Rename `master` to `old/2.6.0`
  * [ ] Rename `core` to `master`
  * [ ] Reintroduce missing features (through plugins, etc)
- * [ ] Backport all schema changes and migrations to `stable/2.6.0`
  * [ ] Wipe ALL migrations from `core` and move to native django migrations
  * [ ] Prepare a release on `stable/2.7.0`
  * [ ] Release 2.6.0 as a transitional Pootle version
