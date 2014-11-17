@@ -5,8 +5,8 @@ Basically:
  * [x] Open up improved channels of discussion for collaborative development on both sides.
  * [x] Move Evernote's work to the `core` branch on translate/pootle.git
  * [x] Reduce unnecessary diff noise between the two forks
- * [ ] Complete a full review of all the differences between master and core
- * [ ] Take notes of any dropped features or changes that need to be worked on post-merge
+ * [x] Complete a full review of all the differences between master and core
+ * [x] Take notes of any dropped features or changes that need to be worked on post-merge
  * [ ] Backport all schema changes and migrations to `stable/2.6.0`
  * [ ] Rename `master` to `old/2.6.0`
  * [ ] Rename `core` to `master`
