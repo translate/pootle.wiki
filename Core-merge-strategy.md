@@ -10,7 +10,7 @@ Basically:
  * [ ] Backport all schema changes and migrations to `stable/2.6.0`
  * [ ] Rename `master` to `old/2.6.0`
  * [ ] Rename `core` to `master`
- * [ ] Migrate translations to core
+ * [ ] [Migrate translations to core](https://github.com/translate/pootle/issues/3357)
  * [ ] Reintroduce missing features (through plugins, etc)
  * [ ] Wipe ALL migrations from `core` and [move to native django migrations](https://docs.google.com/a/translate.org.za/document/d/1EcPXt4adCTllwONVZ5XXwZYreaccZs360YQriwZiFHw/edit#)
  * [ ] Prepare a release on `stable/2.7.0`
