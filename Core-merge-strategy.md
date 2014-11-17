@@ -11,7 +11,7 @@ Basically:
  * [ ] Rename `master` to `old/2.6.0`
  * [ ] Rename `core` to `master`
  * [ ] Reintroduce missing features (through plugins, etc)
- * [ ] Wipe ALL migrations from `core` and move to native django migrations
+ * [ ] Wipe ALL migrations from `core` and [move to native django migrations](https://docs.google.com/a/translate.org.za/document/d/1EcPXt4adCTllwONVZ5XXwZYreaccZs360YQriwZiFHw/edit#)
  * [ ] Prepare a release on `stable/2.7.0`
  * [ ] Release 2.6.0 as a transitional Pootle version
  * [ ] Release 2.7.0 final
