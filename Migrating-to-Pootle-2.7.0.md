@@ -1,4 +1,4 @@
-During Fall of 2014, the Pootle project merged the [Evernote fork of Pootle](https://github.com/evernote/pootle) back into master. Due to the significant differences between the two versions, this meant backwards compatibility issues between the Pootle 2.5.1 and older, and Pootle "Core" 2.7.0.
+During the second half of 2014, the Pootle project merged the [Evernote fork of Pootle](https://github.com/evernote/pootle) back into master. Due to the significant differences between the two versions, this meant backwards compatibility issues between the Pootle 2.5.1 and older, and Pootle "Core" 2.7.0.
 
 In order to ensure a smooth transition for current users of Pootle, we have dedicated the 2.6.0 release to be a transitional step to 2.7.0. **Pootle 2.6.0 is not a production release and should not be used as such. It should only be used to upgrade to 2.7.0.**
 
