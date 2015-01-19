@@ -18,16 +18,6 @@ These are by no means exhaustive, check the `git log
 for more details.
 
 
-Statistics calculations
------------------------
-
-- Major rewrite of the way statistics are handled. RQ is used to manage the
-  calculation of invalidated statistics.  On the frontend side, stats are now
-  loaded asynchronously, thus any pending calculations no longer block page
-  loads.
-- Custom word counting calculation method.
-
-
 Big revamp of UI
 ----------------
 
@@ -116,6 +106,44 @@ Editor changes
   blanked. The action is recorded in the timeline.
 
 
+Statistics calculations
+-----------------------
+
+- Major rewrite of the way statistics are handled. RQ is used to manage the
+  calculation of invalidated statistics.  On the frontend side, stats are now
+  loaded asynchronously, thus any pending calculations no longer block page
+  loads.
+- Custom word counting calculation method.
+
+
+Administrators
+--------------
+
+- Only admins can set the fuzzy flag on the unit. Non-admin users are not
+  shown the fuzzy checkbox by default, but in case it's displayed (because
+  the unit was already fuzzy, or some other action turned it fuzzy, such as
+  using MT), they are always forced to clear the flag.
+- Projects can be disabled from the administration page, allowing to hide
+  them temporarily while retaining statistics.
+- The ``view`` permission is now project-centric, it can be set server-wide
+  or for projects, but not for individual language-project combinations.
+
+
+Sysadmins
+---------
+
+- The registration and authentication layer is now handled by django-allauth.
+  This gives Pootle implicit support for OpenID, OAuth, OAuth2 and Persona
+  sign-in protocols.
+- Integrated ElasticSearch-based local TM server into Pootle. Unit
+  submissions update the index instantly.
+- Upgrade: Direct upgrade is now only possible from 2.6.0
+- The report target for reporting string errors has been dropped in favor of
+  a report email address. The report is now sent using an automatically
+  pre-filled  contact form. If the project doesn't have a report email then
+  the reports are sent to :setting:`POOTLE_REPORT_STRING_ERRORS_EMAIL`.
+
+
 Command changes
 ---------------
 
@@ -158,31 +186,3 @@ Internal changes
 - The default caching in database has been replaced by local-memory caching.
   Using memcached is still highly recommended.
 - Fixed and avoided any inconsistencies in the unit's submitter information.
-
-
-Sysadmins
----------
-
-- The registration and authentication layer is now handled by django-allauth.
-  This gives Pootle implicit support for OpenID, OAuth, OAuth2 and Persona
-  sign-in protocols.
-- Integrated ElasticSearch-based local TM server into Pootle. Unit
-  submissions update the index instantly.
-- Upgrade: Direct upgrade is now only possible from 2.6.0
-- The report target for reporting string errors has been dropped in favor of
-  a report email address. The report is now sent using an automatically
-  pre-filled  contact form. If the project doesn't have a report email then
-  the reports are sent to :setting:`POOTLE_REPORT_STRING_ERRORS_EMAIL`.
-
-
-Administrators
---------------
-
-- Only admins can set the fuzzy flag on the unit. Non-admin users are not
-  shown the fuzzy checkbox by default, but in case it's displayed (because
-  the unit was already fuzzy, or some other action turned it fuzzy, such as
-  using MT), they are always forced to clear the flag.
-- Projects can be disabled from the administration page, allowing to hide
-  them temporarily while retaining statistics.
-- The ``view`` permission is now project-centric, it can be set server-wide
-  or for projects, but not for individual language-project combinations.
