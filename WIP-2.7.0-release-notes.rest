@@ -186,3 +186,9 @@ Internal changes
 - The default caching in database has been replaced by local-memory caching.
   Using memcached is still highly recommended.
 - Fixed and avoided any inconsistencies in the unit's submitter information.
+
+
+Infrastructure
+--------------
+- All bugs have moved from Bugzilla to Github issues.
+- The Evernote fork and Translate Pootle are now merged into the same code base.
