@@ -18,7 +18,8 @@ These are by no means exhaustive, check the `git log
 for more details.
 
 
-- Statistics calculations:
+Statistics calculations
+-----------------------
 
   - Major rewrite of the way statistics are handled. RQ is used to manage the
     calculation of invalidated statistics.  On the frontend side, stats are now
@@ -27,7 +28,8 @@ for more details.
   - Custom word counting calculation method.
 
 
-- Big revamp of UI:
+Big revamp of UI
+----------------
 
   - We now have a wide stats table that shows the same data in the different
     levels. This affects several features which are now relocated in a sidebar:
@@ -80,7 +82,8 @@ for more details.
     languages across projects, or even the whole server.
 
 
-- Editor changes:
+Editor changes
+--------------
 
   - Added keyboard shortcuts help.
   - Several minor improvements.
@@ -113,7 +116,8 @@ for more details.
     blanked. The action is recorded in the timeline.
 
 
-- Command changes:
+Command changes
+---------------
 
   - ``update_stores``: if a directory doesn't exist while running the command,
     the project or translation project will be disabled.
@@ -133,7 +137,8 @@ for more details.
   - Command and action logging.
 
 
-- Internal changes:
+Internal changes
+----------------
 
   - Switched to a custom user model. This merges the data and functionality
     available in `auth.User` and `PootleProfile` before, and has allowed to
@@ -155,7 +160,8 @@ for more details.
   - Fixed and avoided any inconsistencies in the unit's submitter information.
 
 
-- Sysadmins:
+Sysadmins
+---------
 
   - The registration and authentication layer is now handled by django-allauth.
     This gives Pootle implicit support for OpenID, OAuth, OAuth2 and Persona
@@ -169,7 +175,8 @@ for more details.
     the reports are sent to :setting:`POOTLE_REPORT_STRING_ERRORS_EMAIL`.
 
 
-- Administrators:
+Administrators
+--------------
 
   - Only admins can set the fuzzy flag on the unit. Non-admin users are not
     shown the fuzzy checkbox by default, but in case it's displayed (because
