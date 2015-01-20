@@ -127,12 +127,13 @@ Administrators
 Sysadmins
 ---------
 
-- The registration and authentication layer is now handled by django-allauth.
+- Direct upgrade is now only possible from 2.6.0.  Thus to upgrade from older
+  releases first upgrade to 2.6.0 
+- registration and authentication is now handled by `django-allauth <https://readthedocs.org/projects/django-allauth/>`_.
   This gives Pootle implicit support for OpenID, OAuth, OAuth2 and Persona
   sign-in protocols.
 - Integrated ElasticSearch-based local TM server into Pootle. Unit
   submissions update the index instantly.
-- Upgrade: Direct upgrade is now only possible from 2.6.0
 - The report target for reporting string errors has been dropped in favor of
   a report email address. The report is now sent using an automatically
   pre-filled  contact form. If the project doesn't have a report email then
