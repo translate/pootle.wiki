@@ -108,7 +108,7 @@ Statistics calculations
   is used to queue and manage the calculation of invalidated statistics.  On the frontend, stats are 
   now loaded asynchronously, thus any pending calculations no longer block page loads.  This results
   in a major usability improvement for Pootle users.
-- A new custom word counting method was added.
+- :setting:`WORDCOUNT_FUNC` allows a custom word counting method to be used.
 
 
 Administrators
