@@ -33,8 +33,8 @@ Big revamp of UI
 - User actionable items in the navbar have been moved to a drop-down.
 - When selecting languages, redirect logic is now smarter.
 - Different last activity messages for new translations and edits.
-- Added landing page for anonymous users.
-- The welcome page displays the top scorers over the last 30 days.
+- New welcome page for anonymous users, which displays the top scorers over
+  the last 30 days.
 - User score is displayed in the header and dynamically updated when
   translation actions are made.
 - Several layout improvements that take into account different screen sizes.
@@ -42,7 +42,6 @@ Big revamp of UI
 - New navigation scheme:
   
   + All directories/files for a project are displayed in a new drop-down.
-    The differences between directories and files are visually highlighted.
   + Directories/files can be navigated and translated across multiple
     languages in a project.
   + Tabs have been replaced in favor of drop-down menus.
@@ -137,7 +136,7 @@ Sysadmins
 - The report target for reporting string errors has been dropped in favor of
   a report email address. The report is now sent using an automatically
   pre-filled  contact form. If the project doesn't have a report email then
-  the reports are sent to :setting:`POOTLE_REPORT_STRING_ERRORS_EMAIL`.
+  the reports are sent to :setting:`POOTLE_CONTACT_REPORT_EMAIL`.
 
 
 Command changes
