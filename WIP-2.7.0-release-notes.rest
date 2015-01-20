@@ -21,20 +21,17 @@ for more details.
 Big revamp of UI
 ----------------
 
-- We now have a wide stats table that shows the same data in the different
-  levels. This affects several features which are now relocated in a sidebar:
-  actions, instructions or current goal.
+- Pootle overview pages now has a wide stats table that shows the same data in the different
+  views. This create a consistent look while browsing through languages and projects.
 - New navigation scheme using dropdowns.
 - Removed zoom feature. Now users should rely on their browsers.
-- *All Projects* page now shares the same browsing table as available in any
-  other overview page.
 - When there are failing checks, overview tables now display the number of
   units which have failing checks, not the total number of failing checks.
 - Table sorting is now remembered across overview pages, and not separately
   in project, language and translation project pages.
 - Major speed improvements when calculating last action information.
 - User actionable items in the navbar have been moved to a drop-down.
-- When selecting languages, redirect logic is smarter now.
+- When selecting languages, redirect logic is now smarter.
 - Different last activity messages for new translations and edits.
 - Added landing page for anonymous users.
 - The welcome page displays the top scorers over the last 30 days.
