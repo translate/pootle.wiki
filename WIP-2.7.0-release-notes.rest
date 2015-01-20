@@ -13,9 +13,17 @@ Changes in Requirements
 Major Changes
 =============
 
-These are by no means exhaustive, check the `git log
+- Major UI revamp - overview pages are consistent across all views.  Navigation
+  is now much easier, more consistent and more powerful.  The editor is cleaner
+  and works to prevent errors early.
+- Backgrounding statistics calculations - so Pootle and its users are never 
+  bogged down or delayed by real time stats calculations.  Instead these are
+  backgrounded and updated when available.
+
+
+Below we provide much more detail.  These are by no means exhaustive, view the `git log
 <https://github.com/translate/pootle/compare/stable%2F2.5.1...master>`_
-for more details.
+for complete information.
 
 
 Big revamp of UI
