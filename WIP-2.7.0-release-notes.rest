@@ -137,27 +137,24 @@ Sysadmins
   a report email address. The report is now sent using an automatically
   pre-filled  contact form. If the project doesn't have a report email then
   the reports are sent to :setting:`POOTLE_CONTACT_REPORT_EMAIL`.
+- Using the Django ``dumpdata`` and ``loaddata`` commands to move between databases is no longer
+  supported.  If you need to move, please use proper SQL scripts instead.
 
 
 Command changes
 ---------------
 
-- ``update_stores``: if a directory doesn't exist while running the command,
-  the project or translation project will be disabled.
-- The ``update_translation_projects`` command has been removed — it's
-  functionality has been merged into ``update_stores``.
+- In ``update_stores`` if a directory doesn't exist while running the command,
+  the project or translation project will be disabled. Thus the 
+  ``update_translation_projects`` command has been removed, it's
+  functionality has been merged into ``update_stores`` with this change.
 - Added the ``changed_languages`` management command.
-- Translation projects are not deleted from the filesystem but marked as
-  disabled in the DB when running ``update_translation_projects --cleanup``.
 - Individual quality checks can now be recalculated via the ``--check`` flag
   passed to the ``refresh_stats`` management command.
 - Added ``--calculate-checks`` parameter to the ``refresh_stats`` command.
-- Incorporated ``refresh_all_stats`` functionality into ``refresh_stats``.
-- Using dumpdata and loaddata to move between databases is no longer
-  supported.  If you need to move, please use proper SQL scripts instead.
-- Added a new ``system`` user to attribute to changes done by the management
+- Added a new ``system`` user to attribute changes done by the management
   commands.
-- Command and action logging.
+- Added command and action logging.
 
 
 Internal changes
