@@ -122,12 +122,14 @@ licenses applicable to the product.
 
 The LibreOffice MPL copyright header looks like this.
 
+```
 # This file is part of the LibreOffice project.
 #
 # This Source Code Form is subject to the terms of the Mozilla Public
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #
+```
 
 LibreOffice also includes a `template of license header snippets
 <http://cgit.freedesktop.org/libreoffice/core/tree/TEMPLATE.SOURCECODE.HEADER>`_
@@ -135,11 +137,13 @@ LibreOffice also includes a `template of license header snippets
 
 **Decision**
 
+```
 # Copyright (C) Pootle contributors.
 #
 # This file is a part of the Pootle project. It is distributed under the GPL2
 # license. See the LICENSE file for a copy of the license and the AUTHORS
 # file for copyright and authorship information.
+```
 
 This has the following features:
 
