@@ -6,6 +6,8 @@ This is a modified and expanded version of the standard styleguide I distribute 
 
 On top of that, I made sure to expand on the bullet point about exceptions. Apparently, it has to be clarified that styleguides are here to nudge devs into clean and readable code, not annoy other devs into less readable code for rules which most forgot the reason for their existence.
 
+**Note: This does not cover javascript at all.**
+
 ### Coding style
 
 Please adhere to the coding style throughout the project.
