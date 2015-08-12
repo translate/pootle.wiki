@@ -4,7 +4,7 @@ This is a modified and expanded version of the standard styleguide I distribute 
 * It covers commit style.
 * It includes extremely good references which everybody should know about.
 
-On top of that, I made sure to expand on the bullet point about exceptions. Apparently, it has to be clarified that styleguides are here to nudge devs into clean and readable code, not annoy other devs into less readable code for rules which most forgot the reason for their existence.
+On top of that, I made sure to expand on the bullet point about exceptions. Seems it has to be clarified that styleguides are here to nudge devs into clean and readable code, not annoy other devs into less readable code for rules which most forgot the reason for their existence.
 
 **Note: This does not cover javascript at all.**
 
