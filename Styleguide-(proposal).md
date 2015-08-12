@@ -8,11 +8,11 @@ Please adhere to the coding style throughout the project.
 2. Lines should not go over ~92 characters. This is not a hard limit, do not make the code less readable.
 3. Use double quotes for strings, unless single quotes avoid unnecessary escapes.
 4. For everything else, [PEP8](https://www.python.org/dev/peps/pep-0008/).
-5. Know when to make exceptions.
 
-Please note:
+Remember:
 * Always include the standard license header at the top of every file, except for empty files.
-* Follow the [Django coding style](https://docs.djangoproject.com/en/1.8/internals/contributing/writing-code/coding-style/) Django code.
+* Follow the [Django coding style](https://docs.djangoproject.com/en/1.8/internals/contributing/writing-code/coding-style/) for Django code.
+* Styleguides are here to make the code more readable. Prioritize clarity, terseness and efficiency over inappropriate rules. *Know when to make exceptions*.
 
 Also see: 
 * [How to name things in programming](http://www.slideshare.net/pirhilton/how-to-name-things-the-hardest-problem-in-programming)
