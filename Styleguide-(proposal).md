@@ -1,3 +1,5 @@
+# Contributing.md
+
 ### Coding style
 
 Please adhere to the coding style throughout the project.
