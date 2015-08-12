@@ -1,4 +1,10 @@
-# CONTRIBUTING.md
+This is a modified and expanded version of the standard styleguide I distribute in most of my projects.
+* It's readable. Three paragraphs.
+* It defers users to PEP8, PEP257 and Django's styleguide for nearly everything.
+* It covers commit style.
+* It includes extremely good references which everybody should know about.
+
+On top of that, I made sure to expand on the bullet point about exceptions. Apparently, it has to be clarified that styleguides are here to nudge devs into clean and readable code, not annoy other devs into less readable code for rules which most forgot the reason for their existence.
 
 ### Coding style
 
