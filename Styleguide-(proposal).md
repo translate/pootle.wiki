@@ -1,4 +1,4 @@
-# Contributing.md
+# CONTRIBUTING.md
 
 ### Coding style
 
