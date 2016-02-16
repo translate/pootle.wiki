@@ -6,6 +6,6 @@
 - [ ] Add UnitResult class or similar to parse a values_list into a result
 - [ ] Update backend/UI to work without massive uid lists
 - [ ] Optimize performance, eg:
-      - denormalize suggestion count
+      - denormalize suggestion/submission counts
       - sql optimization - select_relateds etc
       - caching total counts for large datasets
