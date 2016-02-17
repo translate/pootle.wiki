@@ -1,5 +1,5 @@
 - [X] Fix bugs in functionality
-- [ ] Add tests for current view output
+- [X] Add tests for current view output
 - [ ] Refactor code against tests
 - [ ] Add SearchForm validation of requests
 - [ ] Add configurable backend to perform query
