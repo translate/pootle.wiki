@@ -36,3 +36,16 @@ Skills needed: JS, Python, HTML5
 We've implemented Pootle FS within Pootle that bring tight version control integration.  The current implementation works with Git.  But there are more version control systems that we'd like to support.  These include things like Mercurial, Subversion and even CVS.  Your work will involve expanding Pootle FS to cope with both DVCS and traditional VCS.
 
 Skills needed: Python, VCS experience
+
+
+# Translate Toolkit refactor
+
+Translate Toolkit currently tries to serve multiple purposes and thus it keeps some unrelated pieces of code within its codebase. Refactoring it in a way that it is easier to maintain had become a major need. Some tasks that might need to be performed as part of this refactor are:
+
+- Split Translate Toolkit in separate projects: quality checks, translation formats, language data, tools...
+- Make Translate Toolkit Python 3 compliant.
+- Refactor Android translation format support in order to allow to use for conversion.
+- Refactor translation format classes to remove code duplication and reduce differences looking forward a single common class to support all formats through converter classes that convert to and from the single common class.
+- Consolidate all converters in a single one which accepts specifying any supported format.
+
+Skills needed: Python, basic knowledge of translation formats and localization
