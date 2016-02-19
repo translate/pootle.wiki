@@ -16,10 +16,16 @@ Virtaal runs on GTK2 using PyGTK.  These are now long deprecated.  You'll need t
 
 Skills needed: Python, GTK, Desktop tool development, C++
 
+comments
+---
+- phlax: who will mentor this
+
+
 # Pootle on websockets
 
 Pootle is used by online communities, while they are spread across the globe most teams work in similar timezones.  We also run events like translation sprints where many people are working at once.  This means that there is likely to be many people working on the same tasks on Pootle all at once.
 
 Using websockets allows us to update stats on each translators webbrowser.  Communicate to each when translations have been completed so that they aren't translating a string that someone else is currently working on.
 
-Skills needed: JS
+
+Skills needed: JS, Python, HTML5
