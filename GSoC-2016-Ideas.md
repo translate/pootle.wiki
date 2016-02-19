@@ -29,3 +29,10 @@ Using websockets allows us to update stats on each translators webbrowser.  Comm
 
 
 Skills needed: JS, Python, HTML5
+
+
+# Supporting other version control systems
+
+We've implemented Pootle FS within Pootle that bring tight version control integration.  The current implementation works with Git.  But there are more version control systems that we'd like to support.  These include things like Mercurial, Subversion and even CVS.  Your work will involve expanding Pootle FS to cope with both DVCS and traditional VCS.
+
+Skills needed: Python, VCS experience
