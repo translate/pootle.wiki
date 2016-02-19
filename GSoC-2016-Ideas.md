@@ -47,5 +47,6 @@ Translate Toolkit currently tries to serve multiple purposes and thus it keeps s
 - Refactor Android translation format support in order to allow to use for conversion.
 - Refactor translation format classes to remove code duplication and reduce differences looking forward a single common class to support all formats through converter classes that convert to and from the single common class.
 - Consolidate all converters in a single one which accepts specifying any supported format.
+- Get Windows installer working again.
 
 Skills needed: Python, basic knowledge of translation formats and localization
