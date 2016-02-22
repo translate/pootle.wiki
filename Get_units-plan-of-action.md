@@ -3,7 +3,7 @@
 - [X] Refactor code against tests
 - [X] Add SearchForm validation of requests
 - [X] Add configurable backend to perform query
-- [ ] Add UnitResult class or similar to parse a values_list into a result
+- [X] Add UnitResult class or similar to parse a values_list into a result
 - [ ] Update backend/UI to work without massive uid lists
 - [ ] Optimize performance, eg:
       - denormalize suggestion/submission counts
