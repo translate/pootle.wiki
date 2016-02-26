@@ -11,7 +11,7 @@ Users fixtures:
 
 Languages:
 - en
-- langauge0
+- language0
 - language1
 
 If templates language is necessary, use the separate fixture.
