@@ -50,3 +50,18 @@ Translate Toolkit currently tries to serve multiple purposes and thus it keeps s
 - Get Windows installer working again.
 
 Skills needed: Python, basic knowledge of translation formats and localization
+
+
+# Pootle client-side library cleanup
+
+When Pootle was initially built, JS was barely used on the web. Along the way, we started pulling in some `<script>` tags, helped ourselves with jQuery, then built some interactions with jQuery-based plugins, afterwards added underscore and Backbone, and ultimately realized ES modules and React empower greater developer capabilities.
+In such a messy context, the objective of this project would be getting rid of the Backbone dependency and jQuery as much as possible.
+
+Skills needed: familiarity with JavaScript and the jQuery, Backbone and React libraries.
+
+# Single page browsing for Pootle
+
+Pootle currently has a consistent browsing UI across different contexts: language, project, and translation project views, as well as cross-language views. Browsing through these pages require a full page reload, although an internal API endpoint feeds the data.
+Since the data is there, this project would focus on refactoring the existing browsing code and converting it into a quick single-page experience.
+
+Skills needed: familiarity with JavaScript and React, or willingness to learn them.
