@@ -1,11 +1,4 @@
 ```
-- + Project: terminology
-  |- + TP: son/terminology
-  |  |- + Store: /son/terminology/essential.po
-  |  |  |- Unit abort/mun
-  |  |  |- Unit absolute/gaabunte
-  |  |  |- Unit abstract/miilante
-(pootle)phlax@aio:~/.virtualenvs/pootle/pootle$ cat pp_site.txt 
 - + Project: project0
   |- + TP: language0/project0
   |  |- + Store: /language0/project0/store0.po
