@@ -4,15 +4,15 @@
 #: These are the values for the 'type' field of Submission
 class SubmissionTypes(object):
     # None/0 = no information
-    NORMAL = 1  # Interactive web editing
-    REVERT = 2  # Revert action on the web
-    SUGG_ACCEPT = 3  # Accepting a suggestion
-    UPLOAD = 4  # Uploading an offline file
-    SYSTEM = 5  # Batch actions performed offline
-    MUTE_CHECK = 6  # Mute QualityCheck
+    NORMAL = 1        # Interactive web editing
+    REVERT = 2        # Revert action on the web
+    SUGG_ACCEPT = 3   # Accepting a suggestion
+    UPLOAD = 4        # Uploading an offline file
+    SYSTEM = 5        # Batch actions performed offline
+    MUTE_CHECK = 6    # Mute QualityCheck
     UNMUTE_CHECK = 7  # Unmute QualityCheck
-    SUGG_ADD = 8  # Add new Suggestion
-    SUGG_REJECT = 9  # Reject Suggestion
+    SUGG_ADD = 8      # Add new Suggestion
+    SUGG_REJECT = 9   # Reject Suggestion
     UNIT_CREATE = 10  # Create a Unit with translation
 ```
 
