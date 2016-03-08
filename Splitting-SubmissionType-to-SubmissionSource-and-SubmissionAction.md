@@ -42,6 +42,8 @@ class SubmissionActions(object):
     UNIT_CREATE = 10  # Create a Unit with translation
 ```
 
+***
+
 But ideally I'd like to proceed further.
 Currently we create 2 submissions when submission action affects two fields `target` and `state`. So we have to care about picking such pairs of submissions to build a proper timeline.
 I'd suggest to match all possible pair to one `action` field.
