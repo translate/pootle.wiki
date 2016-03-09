@@ -61,11 +61,19 @@ I'd suggest to match all possible pair to one `action` field.
 200 -> 50 (target can be changed here)
 200 -> 0 (target is set to empty)
 200 -> -100 (target can't be changed here)
+
+-100 -> 0 (target can be changed here)
+-100 -> 50 (target can be changed here)
+-100 -> 200 (target can be changed here)
 ```
 
 These are situations when both fields can be changed:
 - removing needs work and changing translation;
 - adding need work and changing translation;
+
+- resurrecting without translation;
+- resurrecting with fuzzy translation;
+- resurrecting with translation;
 
 ### Full list of submission actions can look as following:
 ```python
@@ -79,7 +87,10 @@ class SubmissionActions(object):
     REMOVE_TRANSLATION = 5  # Set target to empty string (state: `200 -> 0`)
     REMOVE_FUZZY_TRANSLATION = 6  # Set target to empty string (state: `50 -> 0`)
     REVIEW = 7  # state: `50 -> 200`
-    (REVIEW_AND_EDIT_TRANSLATION = 8  # state: `50 -> 200`)?
+    (REVIEW_AND_EDIT_TRANSLATION = 8  # state: `50 -> 200`,
+    #resurrecting without translation;
+    #resurrecting with fuzzy translation;
+    #resurrecting with translation)?
     SET_NEEDS_WORK = 9  # state: `200 -> 50` (only admins can do it, not sure if target can be changed here)
     SUGG_ADD = 10  # Add new Suggestion
     SUGG_ACCEPT = 11  # Accepting a suggestion
