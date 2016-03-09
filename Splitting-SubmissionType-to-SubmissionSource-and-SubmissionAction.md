@@ -21,8 +21,7 @@ There is a mess because different origin of data is kept here. So we need to sep
 ### SubmissionSource
 ```python
 class SubmissionSources(object):
-    NORMAL = 1  # Interactive web editing
-    REVERT = 2  # Revert action on the web
+    WEB = 1  # Interactive web editing
     UPLOAD = 3  # Uploading an offline file
     SYSTEM = 4  # Batch actions performed offline
 ```
