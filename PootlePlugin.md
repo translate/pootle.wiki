@@ -27,6 +27,19 @@ delegated_value = value_to_get.get(sender=self.__class__, self)
 - (gather_context_data)
 - @provider  / gather_context_data.gather()
 
+
+```
+@provider(value_to_gather, TPTranslateView)
+def example_value_provider(sender, **kwargs):
+    return "Foo"
+```
+
+```
+delegated_value = value_to_gather.gather(sender=self.__class__, self)
+```
+
+
+
 #### signal
   - emit to all handlers
   - (make_object_obsolete)
