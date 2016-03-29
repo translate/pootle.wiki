@@ -1,12 +1,26 @@
 
-3 types of delegation
+3 types of delegation - get, gather, signal
 ---
 
 - get
    - retrieve value(s) from first willing
    - stop iterating handlers
-   - (extract_path)
-   - @getter / extract_path.get()
+
+uses `getter` decorator for hooking up, eg
+
+```
+@getter(extracted_path, TPTranslateView)
+def extract_tp_path(sender, **kwargs):
+    return kwargs["view"].request_path
+```
+
+you can retrieve values in the relevant view as follows 
+
+```
+path, directory, path_extra = extracted_path.get(sender=TP)
+```
+
+
 
 - gather
   - retrieve values from all willing handlers
