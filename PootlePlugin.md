@@ -66,13 +66,38 @@ If a part of a path is significant to a plugin it can extract the relevant parts
 ##### senders:
 
 - `str`
-- `TPTranslateView`
+- `pootle_translationproject.views.TPTranslateView`
 
 ```
 @provider(extracted_path, sender=TPTranslateView)
 def extracted_path_provider(sender, **kwargs):
     instance = kwargs["instance"]
 ```
+
+
+####``pootle_plugin.getters.unit_priority``:
+
+Calculate the priority for a given unit
+
+##### returns:
+
+- `priority` - the priority of the unit
+
+##### provides arguments:
+
+- `instance` - the object for which the cache has been expired
+
+
+##### senders:
+
+- `pootle_store.models.Unit`
+
+```
+@provider(extracted_path, sender=TPTranslateView)
+def extracted_path_provider(sender, **kwargs):
+    instance = kwargs["instance"]
+```
+
 
 ## Pootle signals
 
