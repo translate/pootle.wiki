@@ -2,9 +2,10 @@
 3 types of delegation - get, gather, signal
 ---
 
-- get
-   - retrieve value(s) from first willing
-   - stop iterating handlers
+get
+^^^
+- retrieve value(s) from first willing
+- stop iterating handlers
 
 uses `getter` decorator for hooking up, eg
 
