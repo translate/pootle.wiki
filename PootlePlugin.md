@@ -49,8 +49,9 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
 
 ### getters
 
-``object_obsoleted``:
-  emitted when any object is obsoleted
+####``object_obsoleted``:
+  
+emitted when any object is obsoleted
 
 provides arguments:
 
@@ -62,17 +63,29 @@ eg to listen for Projects becoming obsolete
 @receiver(object_obsoleted, sender=Project)
 def project_obsolete_handler(sender, **kwargs):
     instance = kwargs["instance"]
+```
 
 
+####``cache_cleared``:
+  
+emitted when the cache is cleared for any object
 
+provides arguments:
 
+- `instance` - the object for which the cache has been expired
+- `parent` - True if parent objects have also had cache expired
+- `children` - True if child objects have also had cache expired
 
+senders:
 
+- `Store`
+- `Directory`
 
-
-
-
-
+```
+@receiver(cache_cleared, sender=Store)
+def store_cache_cleared_handler(sender, **kwargs):
+    instance = kwargs["instance"]
+```
 
 
 
