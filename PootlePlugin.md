@@ -45,9 +45,33 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
   - uses django signals
 
 
-## Pootle signals
 
-### getters
+## Pootle getters
+
+####``extracted_path``:
+
+If a part of a path is significant to a plugin it can extract the relevant parts and must return
+- `resource_path` - this should be the resource_path of a Pootle object (ie dir_path/filename)
+- `path_prefix` - any additional path that should be placed between context path (ie /language0/project0) and resource_path
+- `path_extra` - a dictionary containing any objects that the plugin has extracted - eg a virtualfolder
+
+##### provides arguments:
+
+- `instance` - the object for which the cache has been expired
+
+
+##### senders:
+
+- `str`
+- `TPTranslateView`
+
+```
+@provider(extracted_path, sender=TPTranslateView)
+def extracted_path_provider(sender, **kwargs):
+    instance = kwargs["instance"]
+```
+
+## Pootle signals
 
 ####``object_obsoleted``:
   
