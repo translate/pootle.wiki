@@ -18,7 +18,7 @@ def example_value_getter(sender, **kwargs):
 you can retrieve values in the relevant view as follows 
 
 ```
-path, directory, path_extra = value_to_get.get(sender=self.__class__, self)
+delegated_value = value_to_get.get(sender=self.__class__, self)
 ```
 
 
