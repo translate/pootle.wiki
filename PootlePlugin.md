@@ -48,7 +48,7 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
 
 ## Pootle getters
 
-####``extracted_path``:
+####``pootle_plugin.getters.extracted_path``:
 
 If a part of a path is significant to a plugin it can extract the relevant parts
 
@@ -76,7 +76,7 @@ def extracted_path_provider(sender, **kwargs):
 
 ## Pootle signals
 
-####``object_obsoleted``:
+####``pootle.core.signals.object_obsoleted``:
   
 emitted when any object is obsoleted
 
