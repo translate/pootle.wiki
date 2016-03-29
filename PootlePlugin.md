@@ -5,7 +5,7 @@
 #### get
 
 - retrieve value(s) from first willing
-- stop iterating handlers
+- stop iterating further handlers if non-None is returned
 
 uses `getter` decorator for hooking up, eg
 
@@ -42,7 +42,37 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
 
 #### signal
   - emit to all handlers
-  - (make_object_obsolete)
-  - @receiver / make_object_obsolete.send()
+  - uses django signals
+
+
+## Pootle signals
+
+### getters
+
+``object_obsoleted``:
+  emitted when any object is obsoleted
+
+provides arguments:
+
+- `instance` - the object being obsoleted
+
+eg to listen for Projects becoming obsolete
+
+```
+@receiver(object_obsoleted, sender=Project)
+def project_obsolete_handler(sender, **kwargs):
+    instance = kwargs["instance"]
+
+
+
+
+
+
+
+
+
+
+
+
 
 
