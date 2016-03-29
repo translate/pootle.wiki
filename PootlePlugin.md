@@ -9,15 +9,15 @@
 uses `getter` decorator for hooking up, eg
 
 ```
-@getter(extracted_path, TPTranslateView)
-def extract_tp_path(sender, **kwargs):
-    return kwargs["view"].request_path
+@getter(value_to_get, TPTranslateView)
+def example_value_getter(sender, **kwargs):
+    return "Foo"
 ```
 
 you can retrieve values in the relevant view as follows 
 
 ```
-path, directory, path_extra = extracted_path.get(sender=TP)
+path, directory, path_extra = value_to_get.get(sender=TP)
 ```
 
 
