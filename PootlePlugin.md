@@ -2,8 +2,8 @@
 3 types of delegation - get, gather, signal
 ---
 
-get
-^^^
+#### get
+
 - retrieve value(s) from first willing
 - stop iterating handlers
 
