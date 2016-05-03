@@ -184,3 +184,48 @@ Validating configuration before saving
    >>>     if conf.get_config(kwargs["key"]) is not None:
    >>>         return ValidationError(
    ...             "Config keys for '%s' must be unique" % kwargs["sender"])
+
+
+Storing JSON data
+-----------------
+
+.. code-block:: python
+
+   >>> config.get().set_config("jsonlist", [1, 2, 3])
+   >>> config.get().get_config("jsonlist")
+   [1, 2, 3]
+
+
+.. code-block:: python
+
+   >>> config.get().set_config("jsontuple", (4, 5, 6))
+   >>> config.get().get_config("jsontuple")
+   [4, 5, 6]
+
+
+.. code-block:: python
+
+   >>> config.get().set_config("jsondict", dict(a=1, b=2, c=3))
+   >>> config.get().get_config("jsondict")
+   OrderedDict([(u'a', 1), (u'c', 3), (u'b', 2)])
+
+
+.. code-block:: python
+
+   >>> from collections import OrderedDict
+   >>> 
+   >>> config.get().set_config("jsonorderdict", dict(a=1, b=2, c=3))
+   >>> config.get().get_config("jsonorderdict")
+   OrderedDict([(u'a', 1), (u'b', 2), (u'c', 3)])
+
+
+
+.. code-block:: python
+
+   >>> class Foo(object):
+   ...     pass
+   >>> 
+   >>> config.get().set_config("badjson", dict(foo=Foo()))
+   Traceback (most recent call last):
+   ...
+   TypeError: <Foo object at ...> is not JSON serializable
