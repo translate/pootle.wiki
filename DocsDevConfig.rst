@@ -164,8 +164,10 @@ Validating configuration before saving
    >>> 
    >>> @getter([config_should_not_be_set, config_should_not_be_appended])
    >>> def config_validator(**kwargs):
-   >>>     if not isinstance(kwargs["value"], list):
-   >>>         return ValidationError("Config '%s' must be a list" % kwargs["key"])
+   >>>     if kwargs["key"] == "foo":
+   >>>         if not isinstance(kwargs["value"], list):
+   >>>             return ValidationError(
+   ...                 "Config '%s' must be a list" % kwargs["key"])
 
 
 .. code-block:: python
@@ -174,5 +176,5 @@ Validating configuration before saving
    >>> 
    >>> @getter(config_should_not_be_appended, sender=Project)
    >>> def config_validator(**kwargs):
-   >>>     raise ValidationError(
+   >>>     return ValidationError(
    ...         "Config keys for '%s' must be unique" % kwargs["sender"])
