@@ -245,7 +245,7 @@ Catching Config object errors
 
 .. code-block:: python
 
-   >>> conf = config.get()
+   >>> conf = config.get(Project)
    >>> try:
    ...     conf.get_config("appended_foo")
    ... except conf.model.MultipleObjectsReturned as e:
