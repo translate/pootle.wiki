@@ -77,14 +77,14 @@ Object configuration
 
    $ pootle config pootle_project.project 1 -s foo bar
    $ pootle config pootle_project.project 1
-   pootle_project.project    foo                       bar
+   pootle_project.project[1] foo                       bar
 
 
 .. code-block:: bash
 
    $ pootle config pootle_project.project 1 -s foo bar2
    $ pootle config pootle_project.project 1
-   pootle_project.project    foo                       bar2
+   pootle_project.project[1] foo                       bar2
 
 
 .. code-block:: bash
@@ -122,6 +122,10 @@ Appending configurations
 
 Listing configurations
 ----------------------
+
+
+Clearing configurations
+-----------------------
 
 
 
