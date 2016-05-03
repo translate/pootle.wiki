@@ -76,14 +76,14 @@ Object configuration
 .. code-block:: bash
 
    $ pootle config pootle_project.project 1 -s foo bar
-   $ pootle config
+   $ pootle config pootle_project.project 1
    pootle_project.project    foo                       bar
 
 
 .. code-block:: bash
 
    $ pootle config pootle_project.project 1 -s foo bar2
-   $ pootle config
+   $ pootle config pootle_project.project 1
    pootle_project.project    foo                       bar2
 
 
@@ -106,10 +106,10 @@ Object configuration using non-pk field
 .. code-block:: bash
 
    $ pootle config pootle_project.project tutorial -o code -s foo bar
-   $ pootle config
+   $ pootle config pootle_project.project tutorial -o code
    pootle_project.project[tutorial]  foo                       bar
    $ pootle config pootle_project.project tutorial -o code -s foo bar2
-   $ pootle config
+   $ pootle config pootle_project.project tutorial -o code
    pootle_project.project[tutorial]  foo                       bar2
    $ pootle config pootle_project.project tutorial -o code -g foo
    bar2
