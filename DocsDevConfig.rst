@@ -92,10 +92,13 @@ Appending configuration
 
 .. code-block:: python
 
-   >>> config.get().append_config("appended_foo", "appending1")
-   >>> config.get().append_config("appended_foo", "appending1")
-   >>> config.get().append_config("appended_foo", "appending2")
-   >>> config.get().append_config("appended_foo", "appending3")
+   >>> config.get(Project).append_config("appended_foo", "appending1")
+   >>> config.get(Project).append_config("appended_foo", "appending1")
+
+.. code-block:: python
+
+   >>> config.get(Project).append_config("appended_foo", "appending2")
+   >>> config.get(Project).append_config("appended_foo", "appending3")
 
 
 Getting configuration
@@ -122,7 +125,10 @@ Getting configuration
 Listing configuration
 ---------------------
 
+.. code-block:: python
 
+   >>> config.get(Project).list_config("appended_foo")
+   [("appended_foo", "appending1"), ("appended_foo", "appending1"), ("appended_foo", "appending2"), ("appended_foo", "appending3")]
 
 
 Queryset chaining
@@ -163,7 +169,7 @@ Validating configuration before saving
    ...     config_should_not_be_set, config_should_not_be_appended)
    >>> 
    >>> @getter([config_should_not_be_set, config_should_not_be_appended])
-   >>> def config_validator(**kwargs):
+   >>> def list_config_validator(**kwargs):
    >>>     if kwargs["key"] == "foo":
    >>>         if not isinstance(kwargs["value"], list):
    >>>             return ValidationError(
@@ -172,10 +178,8 @@ Validating configuration before saving
 
 .. code-block:: python
 
-   >>> from pootle_project.models import Project
-   >>> 
    >>> @getter(config_should_not_be_appended, sender=Project)
-   >>> def config_validator(**kwargs):
+   >>> def unique_config_validator(**kwargs):
    >>>     conf = config.get(Project, instance=kwargs["instance"])
    >>>     if conf.get_config(kwargs["key"]) is not None:
    >>>         return ValidationError(
