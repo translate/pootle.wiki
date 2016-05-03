@@ -48,14 +48,14 @@ Model configuration
 
    $ pootle config pootle_project.project -s foo bar
    $ pootle config
-   Pootle                    foo                       bar
+   pootle_project.project    foo                       bar
 
 
 .. code-block:: bash
 
    $ pootle config pootle_project.project -s foo bar2
    $ pootle config
-   Pootle                    foo                       bar2
+   pootle_project.project    foo                       bar2
 
 
 .. code-block:: bash
@@ -64,5 +64,66 @@ Model configuration
    bar2
 
 
+Object configuration
+--------------------
+
+.. code-block:: bash
+
+   $ pootle config pootle_project.project 1
+   No configuration found
 
 
+.. code-block:: bash
+
+   $ pootle config pootle_project.project 1 -s foo bar
+   $ pootle config
+   pootle_project.project    foo                       bar
+
+
+.. code-block:: bash
+
+   $ pootle config pootle_project.project 1 -s foo bar2
+   $ pootle config
+   pootle_project.project    foo                       bar2
+
+
+.. code-block:: bash
+
+   $ pootle config pootle_project.project 1 -g foo
+   bar2
+
+
+
+Object configuration using non-pk field
+---------------------------------------
+
+.. code-block:: bash
+
+   $ pootle config pootle_project.project tutorial -o code
+   No configuration found
+
+
+.. code-block:: bash
+
+   $ pootle config pootle_project.project tutorial -o code -s foo bar
+   $ pootle config
+   pootle_project.project[tutorial]  foo                       bar
+   $ pootle config pootle_project.project tutorial -o code -s foo bar2
+   $ pootle config
+   pootle_project.project[tutorial]  foo                       bar2
+   $ pootle config pootle_project.project tutorial -o code -g foo
+   bar2
+
+
+Appending configurations
+------------------------
+
+
+
+Listing configurations
+----------------------
+
+
+
+Getting and setting JSON data
+-----------------------------
