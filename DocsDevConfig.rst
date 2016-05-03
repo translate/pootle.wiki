@@ -176,5 +176,7 @@ Validating configuration before saving
    >>> 
    >>> @getter(config_should_not_be_appended, sender=Project)
    >>> def config_validator(**kwargs):
-   >>>     return ValidationError(
-   ...         "Config keys for '%s' must be unique" % kwargs["sender"])
+   >>>     conf = config.get(Project, instance=kwargs["instance"])
+   >>>     if conf.get_config(kwargs["key"]) is not None:
+   >>>         return ValidationError(
+   ...             "Config keys for '%s' must be unique" % kwargs["sender"])
