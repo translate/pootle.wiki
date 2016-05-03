@@ -27,12 +27,14 @@ Retrieving a configuration object
 .. code-block:: python
 
    >>> from pootle.core.delegate import config
+   >>> 
    >>> config.get()
    []
 
 .. code-block:: python
 
    >>> from pootle_project.models import Project
+   >>> 
    >>> config.get(Project)
    []
 
@@ -121,3 +123,56 @@ Listing configuration
 ---------------------
 
 
+
+
+Queryset chaining
+-----------------
+
+.. code-block:: python
+
+   >>> config.get().set_config("global_foo", "bar")
+   >>> config.get().none().get_config("global_foo")
+   u"bar"
+
+.. code-block:: python
+
+   >>> config.get(Project).set_config("project_foo", "bar2")
+   >>> config.get(Project).none().get_config("project_foo")
+   u"bar2"
+
+.. code-block:: python
+
+   >>> config.get(Project).none().query_model
+   <class 'pootle_project.models.Project'>
+
+.. code-block:: python
+
+   >>> project == config.get(Project, instance=project).none().query_model
+   True
+
+
+Validating configuration before saving
+--------------------------------------
+
+.. code-block:: python
+
+   >>> from django.core.exceptions import ValidationError
+   >>> 
+   >>> from pootle.core.plugin import getter
+   >>> from pootle_config.delegate import (
+   ...     config_should_not_be_set, config_should_not_be_appended)
+   >>> 
+   >>> @getter([config_should_not_be_set, config_should_not_be_appended])
+   >>> def config_validator(**kwargs):
+   >>>     if not isinstance(kwargs["value"], list):
+   >>>         return ValidationError("Config '%s' must be a list" % kwargs["key"])
+
+
+.. code-block:: python
+
+   >>> from pootle_project.models import Project
+   >>> 
+   >>> @getter(config_should_not_be_appended, sender=Project)
+   >>> def config_validator(**kwargs):
+   >>>     raise ValidationError(
+   ...         "Config keys for '%s' must be unique" % kwargs["sender"])
