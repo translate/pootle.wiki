@@ -26,20 +26,31 @@ Retrieving a configuration object
    >>> from pootle.core.delegate import config
    >>> 
    >>> config.get()
-
+   []
 
 .. code-block:: python
 
    >>> from pootle_project.models import Project
    >>> 
    >>> config.get(Project)
-
+   []
 
 .. code-block:: python
 
    >>> project = Project.objects.first()
+   >>> 
    >>> config.get(Project, instance=project)
+   []
 
+.. code-block:: python
+  
+   >>> type(config.get())
+   <class 'pootle_config.managers.ConfigQuerySet'>
+
+.. code-block:: python
+
+   >>> config.get().filter(key="foo")
+   []
 
 
 Setting configuration
