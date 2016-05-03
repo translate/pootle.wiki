@@ -104,6 +104,14 @@ Appending configuration
 
 .. code-block:: python
 
+   >>> config.get(Project).get_config("appended_foo")
+   Traceback (most recent call last):
+   ...
+   MultipleObjectsReturned: get() returned more than one Config -- it returned 4!
+
+
+.. code-block:: python
+
    >>> config.get(Project).set_config("appended_foo", "something else")
    Traceback (most recent call last):
    ...
@@ -122,13 +130,6 @@ Getting configuration
    u'model bar'
    >>> config.get(Project, instance=project).get_config("foo")
    u'instance bar'
-
-.. code-block:: python
-
-   >>> config.get(Project).get_config("appended_foo")
-   Traceback (most recent call last):
-   ...
-   MultipleObjectsReturned: get() returned more than one Config -- it returned 4!
 
 
 
