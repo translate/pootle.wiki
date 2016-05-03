@@ -237,3 +237,14 @@ Storing JSON data
    Traceback (most recent call last):
    ...
    TypeError: <Foo object at ...> is not JSON serializable
+
+
+
+Catching Config object errors
+-----------------------------
+
+   >>> conf = config.get()
+   >>> try:
+   ...     conf.get_config("appended_foo")
+   ... except conf.model.MultipleObjectsReturned as e:
+   ...     raise e
