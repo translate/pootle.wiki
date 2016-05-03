@@ -243,6 +243,8 @@ Storing JSON data
 Catching Config object errors
 -----------------------------
 
+.. code-block:: python
+
    >>> conf = config.get()
    >>> try:
    ...     conf.get_config("appended_foo")
