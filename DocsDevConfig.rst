@@ -218,13 +218,10 @@ Storing JSON data
    >>> config.get().set_config("jsondict", dict(a=1, b=2, c=3))
    >>> config.get().get_config("jsondict")
    OrderedDict([(u'a', 1), (u'c', 3), (u'b', 2)])
-
-
-.. code-block:: python
-
+   >>> 
    >>> from collections import OrderedDict
    >>> 
-   >>> config.get().set_config("jsonorderdict", dict(a=1, b=2, c=3))
+   >>> config.get().set_config("jsonorderdict", OrderedDict(a=1, b=2, c=3))
    >>> config.get().get_config("jsonorderdict")
    OrderedDict([(u'a', 1), (u'b', 2), (u'c', 3)])
 
