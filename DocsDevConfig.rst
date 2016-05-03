@@ -61,7 +61,7 @@ Setting configuration
 .. code-block:: python
 
    >>> config.get().set_config("foo", "global bar")
-   >>> config.get(Project).get_config("foo")
+   >>> config.get().get_config("foo")
    u'global bar'
 
 
@@ -95,10 +95,20 @@ Appending configuration
    >>> config.get(Project).append_config("appended_foo", "appending1")
    >>> config.get(Project).append_config("appended_foo", "appending1")
 
+
 .. code-block:: python
 
    >>> config.get(Project).append_config("appended_foo", "appending2")
    >>> config.get(Project).append_config("appended_foo", "appending3")
+
+
+.. code-block:: python
+
+   >>> config.get(Project).set_config("appended_foo", "something else")
+   Traceback (most recent call last):
+   ...
+   MultipleObjectsReturned: get() returned more than one Config -- it returned 4!
+
 
 
 Getting configuration
@@ -106,7 +116,7 @@ Getting configuration
 
 .. code-block:: python
 
-   >>> config.get(Project).get_config("foo")
+   >>> config.get().get_config("foo")
    u'global bar'
    >>> config.get(Project).get_config("foo")
    u'model bar'
