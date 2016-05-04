@@ -530,7 +530,7 @@ Gets, sets, lists, appends and clears pootle configuration settings.
 
 .. django-admin-option:: -l <key>, --list <key>
 
-  List values for specified keys.
+  List values for specified key(s). This option can be specified multiple times.
 
 
 .. django-admin-option:: -s <key> <value>, --set <key> <value>
