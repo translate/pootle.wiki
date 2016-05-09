@@ -17,6 +17,7 @@ Translation paths are given in the format
 
    /path/to/my/translation/resources/<directory_path>/<lang>/<filename>.<ext>
 
+At a minimum a path must have a ``<lang>`` tag and end with ``.<ext>``
 
 Paths are matched using a regex, and the `directory_path`, `lang` and `filename`
 matches can be read from the results.
@@ -30,7 +31,7 @@ The finder should be given an absolute file path.
 .. code-block:: python
 
    >>> from pootle_fs.finder import TranslationFileFinder
-   >>> finder = TranslationFileFinder("/path/to/<lang>.po")
+   >>> finder = TranslationFileFinder("/path/to/<lang>.<ext>")
    >>> finder
    <pootle_fs.finder.TranslationFileFinder object at ...>
 
@@ -69,7 +70,7 @@ With the following examples, the matcher will look for a section to use in Pootl
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<lang>/<filename>.po")
+   >>> finder = TranslationFileFinder("/path/to/<lang>/<filename>.<ext>")
 
 This will not match, because it must match both the lang and filename.
 
@@ -90,7 +91,7 @@ Translation paths can be structured according to requirements
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<lang>/some/other/<filename>.po")
+   >>> finder = TranslationFileFinder("/path/to/<lang>/some/other/<filename>.<ext>")
 
    >>> finder.match_filepath("/path/to/foo/bar.po") is None
    True
@@ -103,14 +104,14 @@ The elements can appear in any order, and anywhere in the translation path.
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<filename>/some/<lang>/other.po")
+   >>> finder = TranslationFileFinder("/path/to/<filename>/some/<lang>/other.<ext>")
    >>> finder.match_filepath("/path/to/foo/some/bar/other.po")
    ('/path/to/foo/some/bar/other.po', {'lang': 'bar', 'ext': 'po', 'directory_path': '', 'filename': 'foo'})
 
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/some-<filename>/other-<lang>/filename.po")
+   >>> finder = TranslationFileFinder("/path/to/some-<filename>/other-<lang>/filename.<ext>")
    >>> finder.match_filepath("/path/to/some-foo/other-bar/filename.po")
    ('/path/to/some-foo/other-bar/filename.po', {'lang': 'bar', 'ext': 'po', 'directory_path': '', 'filename': 'foo'})
 
@@ -123,7 +124,7 @@ You can also match a directory path.
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<directory_path>/<lang>.po")
+   >>> finder = TranslationFileFinder("/path/to/<directory_path>/<lang>.<ext>")
    >>> finder.match_filepath("/path/to/some/foo.po")
    ('/path/to/some/foo.po', {'lang': 'foo', 'ext': 'po', 'filename': 'foo', 'directory_path': 'some'})
 
@@ -140,7 +141,7 @@ And you can match a filename at the same time
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<directory_path>/<lang>/translation-file.po")
+   >>> finder = TranslationFileFinder("/path/to/<directory_path>/<lang>/translation-file.<ext>")
    >>> finder.match_filepath("/path/to/some/foo/translation-file.po")
    ('/path/to/some/foo/translation-file.po', {'lang': 'foo', 'ext': 'po', 'filename': 'translation-file', 'directory_path': 'some'})
 
@@ -156,7 +157,7 @@ You can use glob style pattern matching to filter matches.
 .. code-block:: python
 
    >>> finder = TranslationFileFinder(
-   ...     "/path/to/<directory_path>/<lang>/translation-file.po",
+   ...     "/path/to/<directory_path>/<lang>/translation-file.<ext>",
    ...     filter_path="/path/to/dir1/*")
 
 
@@ -179,7 +180,7 @@ By default the matcher will match either ``.po`` or ``.pot``
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<lang>.po")
+   >>> finder = TranslationFileFinder("/path/to/<lang>.<ext>")
    
    >>> finder.match_filepath("/path/to/foo.po")
    ('/path/to/foo.po', {'lang': 'foo', 'ext': 'po', 'filename': 'foo', 'directory_path': ''})
@@ -191,7 +192,7 @@ But you can match alternate extensions if you require.
 
 .. code-block:: python
 
-   >>> finder = TranslationFileFinder("/path/to/<lang>.po", ext=["abc", "xyz"])
+   >>> finder = TranslationFileFinder("/path/to/<lang>.<ext>", ext=["abc", "xyz"])
 
    >>> finder.match_filepath("/path/to/foo.po") is None
    True
@@ -217,7 +218,7 @@ Lets create a temporary file
    >>> open(os.path.join(tmpdir, "foo.po"), "w").write("")
    >>> open(os.path.join(tmpdir, "bar.po"), "w").write("")
    >>> open(os.path.join(tmpdir, "baz.xliff"), "w").write("")
-   >>> finder = TranslationFileFinder(os.path.join(str(tmpdir), "<lang>.po"))
+   >>> finder = TranslationFileFinder(os.path.join(str(tmpdir), "<lang>.<ext>"))
 
 The finder with ascertain the file root, ie the directory that it should look in.
 
@@ -253,6 +254,75 @@ It should just find the 2 po files
    2
 
    >>> os.path.basename(list(finder.find())[0][0])
-   "bar.po"
+   'bar.po'
 
 
+
+Reverse matching
+----------------
+
+Given a ``language``, and optionally ``directory_path``, ``filename``, and ``ext`` the finder
+can provide a reverse path according to its translation_path
+
+It will use the first ext from the extension list, the default is ``.po``
+
+.. code-block:: python
+
+
+   >>> finder = TranslationFileFinder("/path/to/<lang>.<ext>")
+
+   >>> finder.reverse_match("foo")
+   '/path/to/foo.po'
+
+
+You can map it to another extension in the finders extensions list, by default this includes ``.pot``
+
+.. code-block:: python
+
+   >>> finder.reverse_match("foo", ext="pot")
+   '/path/to/foo.pot'
+
+But you cant use an ext not in the finders list
+
+.. code-block:: python
+
+   >>> import pytest
+
+   >>> with pytest.raises(ValueError):
+   ...     finder.reverse_match("foo", ext="abc")
+
+
+If the translation_path includes ``filename`` but you don`t specify it
+the matcher will reuse the ``lang``
+
+.. code-block:: python
+
+   >>> finder = TranslationFileFinder("/path/to/<lang>/<filename>.<ext>")
+   >>> finder.reverse_match("foo")
+   '/path/to/foo/foo.po'
+
+Or you can set it as required
+
+.. code-block:: python
+
+   >>> finder.reverse_match("foo", filename="bar", ext="pot")
+   '/path/to/foo/bar.pot'
+
+
+And you can set the ``directory_path`` too
+
+.. code-block:: python
+
+   >>> finder = TranslationFileFinder("/path/to/<directory_path>/<lang>/<filename>.<ext>")
+
+
+Which is optional when reverse matching 
+
+
+.. code-block:: python
+
+   >>> finder.reverse_match("foo", filename="bar", ext="pot")
+   '/path/to/foo/bar.pot'
+
+   >>> finder.reverse_match("foo", filename="bar", ext="pot", directory_path="some/other")
+   '/path/to/some/other/foo/bar.pot'
