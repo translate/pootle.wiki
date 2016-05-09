@@ -5,14 +5,17 @@
 Translation File Finder
 =======================
 
+This tool provides a way of mapping translation files in a filesystem to pootle codes for
+``Language`` and ``Directory`` as well as ``filename`` and ``extension``.
 
-For a given translation path with scan a filesystem looking for matching files.
+For a given translation path it will scan a filesystem looking for matching files, and
+returning the match information.
 
 Translation paths are given in the format
 
 .. code-block::
 
-   /path/to/my/translation/resources/<directory_path>/<lang>/<filename>
+   /path/to/my/translation/resources/<directory_path>/<lang>/<filename>.<ext>
 
 
 Paths are matched using a regex, and the `directory_path`, `lang` and `filename`
@@ -174,6 +177,8 @@ File extensions
 
 By default the matcher will match either ``.po`` or ``.pot``
 
+.. code-block:: python
+
    >>> finder = TranslationFileFinder("/path/to/<lang>.po")
    
    >>> finder.match_filepath("/path/to/foo.po")
@@ -184,6 +189,7 @@ By default the matcher will match either ``.po`` or ``.pot``
 
 But you can match alternate extensions if you require.
 
+.. code-block:: python
 
    >>> finder = TranslationFileFinder("/path/to/<lang>.po", ext=["abc", "xyz"])
 
@@ -195,3 +201,58 @@ But you can match alternate extensions if you require.
 
    >>> finder.match_filepath("/path/to/foo.xyz")
    ('/path/to/foo.xyz', {'lang': 'foo', 'ext': 'xyz', 'filename': 'foo', 'directory_path': ''})
+
+
+
+Walking a filesystem
+--------------------
+
+Lets create a temporary file
+
+.. code-block:: python
+
+   >>> import os
+   >>> import tempfile
+   >>> tmpdir = tempfile.mkdtemp()
+   >>> open(os.path.join(tmpdir, "foo.po"), "w").write("")
+   >>> open(os.path.join(tmpdir, "bar.po"), "w").write("")
+   >>> open(os.path.join(tmpdir, "baz.xliff"), "w").write("")
+   >>> finder = TranslationFileFinder(os.path.join(str(tmpdir), "<lang>.po"))
+
+The finder with ascertain the file root, ie the directory that it should look in.
+
+.. code-block:: python
+
+   >>> finder.file_root == str(tmpdir)
+   True
+
+You can walk the filesystem from the finder.file_root. This will return the filepaths regardless
+of whether they match
+
+.. code-block:: python
+
+   >>> finder.walk()
+   <generator object walk at ...>
+
+   >>> list(finder.walk()) == [os.path.join(tmpdir, f) for f in ["bar.po", "baz.xliff", "foo.po"]]
+   True
+
+
+To find matching files, use finder.find
+
+.. code-block:: python
+
+   >>> finder.find()
+   <generator object find at ...>
+
+It should just find the 2 po files
+
+.. code-block:: python
+
+   >>> len(list(finder.find()))
+   2
+
+   >>> os.path.basename(list(finder.find())[0][0])
+   "bar.po"
+
+
