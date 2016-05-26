@@ -243,7 +243,7 @@ Common variables / formula parts:
 - ``S`` → suggestion added -- skip
 - ``SA`` → suggestion accepted (counted towards the suggestion author) -- if a new translation was added, see TA
 - ``SR`` → suggestion rejected (counted towards the suggestion author) -- skip
-- ``RA`` → 	reviewer accepted suggestion (counted towards the reviewer)
+- ``RA`` → reviewer accepted suggestion (counted towards the reviewer)
     if a new translation was added, and the suggestion was made by the translator himself, see TA, else:
     if the suggestion was added by someone else, see R, else:
     skip (filter out TX-like events when the suggestion is added on top of a previous translation done by the reviewer)
