@@ -1,15 +1,16 @@
-| state name         | pootle    | fs        | storefs     |
-|--------------------|-----------|-----------|-------------|
-| conflict           | changed   | changed   | yes         |
-| conflict_untracked | new       | new       | no          |
-| pootle_ahead       | changed   | unchanged | yes         |
-| pootle_untracked   | new       | no        | no          |
-| pootle_staged      | new       | no        | yes         |
-| pootle_removed     | removed   | unchanged | yes         |
-| fs_staged          | no        | new       | yes         |
-| fs_ahead           | unchanged | changed   | yes         |
-| fs_untracked       | no        | new       | no          |
-| fs_removed         | unchanged | removed   | yes         |
-| merge_pootle_wins  | changed   | changed   | pootle_wins |
-| merge_fs_wins      | changed   | changed   | fs_wins     |
-| remove             |           |           |             |
+| state              | store            | file             | storefs            | possible actions |
+|--------------------|------------------|------------------|--------------------|------------------|
+| conflict           | changed          | changed          | exists             |                  |
+| conflict_untracked | new              | new              | missing            |                  |
+| pootle_ahead       | changed          | unchanged        | exists             |                  |
+| pootle_untracked   | new              | missing          | missing            |                  |
+| pootle_staged      | new              | missing          | exists             |                  |
+| pootle_removed     | removed          | unchanged (any?) | exists             |                  |
+| fs_staged          | missing          | new              | exists             |                  |
+| fs_ahead           | unchanged        | changed          | exists             |                  |
+| fs_untracked       | missing          | new              | missing            |                  |
+| fs_removed         | unchanged (any?) | removed          | exists             |                  |
+|                    |                  |                  |                    |                  |
+| merge_pootle_wins  | changed          | changed          | pootle_wins        |                  |
+| merge_fs_wins      | changed          | changed          | fs_wins            |                  |
+| to_remove          | any              | any              | staged_for_removal |                  |
