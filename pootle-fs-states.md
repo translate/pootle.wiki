@@ -10,6 +10,6 @@
 | fs_ahead           | unchanged | changed   | yes         |
 | fs_untracked       | no        | new       | no          |
 | fs_removed         | unchanged | removed   | yes         |
-| merge_pootle       | changed   | changed   | pootle_wins |
-| merge_fs           | changed   | changed   | fs_wins     |
-| to_remove          |           |           |             |
+| merge_pootle_wins  | changed   | changed   | pootle_wins |
+| merge_fs_wins      | changed   | changed   | fs_wins     |
+| remove             |           |           |             |
