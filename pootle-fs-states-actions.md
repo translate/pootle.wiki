@@ -13,7 +13,5 @@
 |                    |                  |                  |                    |                  |                 |
 | merge_pootle_wins  | changed          | changed          | pootle_wins        | sync_merge       |                 |
 | merge_fs_wins      | changed          | changed          | fs_wins            | sync_merge       |                 |
-| remove             | any              | any              | staged_for_removal | ?                |                 |
+| remove             | any              | any              | staged for removal | ?                |                 |
 | both_removed       | missing          | missing          | exists             | rm               |                 |
-You can now import Markdown table code directly using File/Paste table data... dialog.
-
