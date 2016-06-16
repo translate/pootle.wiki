@@ -5,7 +5,8 @@
   * CLI
   * LanguageMapper
   * FileMapper
-* Store de/serialization
+  * Store de/serialization
+
 * Improved UI/stats reporting
 * JS improvements, move to React components
 * Configuration system
@@ -15,3 +16,4 @@
   * Massive improvement in test framework
   * Coverage increased from 55% to 88%
   * Code cleanup/linting pep8/pyflakes
+  * Triage meetings
