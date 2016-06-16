@@ -20,6 +20,7 @@
 * Comment system
 * New Machine Translation providers
 * Improved RQ usage and new management commands
+* Documentation updates
 * Developers
 
   * Massive improvement in test framework
