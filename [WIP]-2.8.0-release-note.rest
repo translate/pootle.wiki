@@ -18,6 +18,7 @@
 * Plugin framework
 * Comment system
 * New Machine Translation providers
+* Improved RQ usage and new management commands
 * Developers
 
   * Massive improvement in test framework
