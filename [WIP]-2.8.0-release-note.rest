@@ -25,3 +25,4 @@
   * Coverage increased from 55% to 88%
   * Code cleanup/linting pep8/pyflakes
   * Triage meetings
+  * Moved to tox
