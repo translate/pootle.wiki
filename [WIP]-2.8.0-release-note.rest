@@ -3,7 +3,7 @@
   * Moved to Django 1.8
 
 * Security audit
-* get_units
+* get_units and improved/pluggable search backend
 * Pootle FS
 
   * CLI
