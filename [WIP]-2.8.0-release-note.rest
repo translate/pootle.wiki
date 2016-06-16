@@ -1,0 +1,11 @@
+* Security audit
+* get_units
+* Pootle FS
+  * CLI
+  * LanguageMapper
+  * FileMapper
+* Configuration system
+* Plugin framework
+* Developers
+  * Massive improvement in test framework
+  * Coverage increased from 55% to 88%
