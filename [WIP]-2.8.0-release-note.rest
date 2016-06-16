@@ -8,6 +8,7 @@
   * Store de/serialization
 
 * Improved UI/stats reporting
+* Improved suggestion feedback
 * JS improvements, move to React components
 * Configuration system
 * Plugin framework
