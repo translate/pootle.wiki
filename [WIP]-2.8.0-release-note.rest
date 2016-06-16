@@ -24,6 +24,6 @@
 
   * Massive improvement in test framework
   * Coverage increased from 55% to 88%
-  * Code cleanup/linting pep8/pyflakes
+  * Code cleanup/linting pep8/pyflakes/pep257
   * Triage meetings
   * Moved to tox
