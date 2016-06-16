@@ -1,1 +1,0 @@
-We are wiping out the staticpages_agreement table on sqlite, so our sqlite users who happen to have legal pages will have to get real and use postgres.
