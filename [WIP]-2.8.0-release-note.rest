@@ -28,3 +28,4 @@
   * Code cleanup/linting pep8/pyflakes/pep257
   * Triage meetings
   * Moved to tox
+  * Travis caching and optimisations
