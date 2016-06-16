@@ -5,7 +5,7 @@
   * CLI
   * LanguageMapper
   * FileMapper
-
+* Store de/serialization
 * Configuration system
 * Plugin framework
 * Developers
