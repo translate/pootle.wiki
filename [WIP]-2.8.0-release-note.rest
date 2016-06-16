@@ -12,6 +12,7 @@
 * JS improvements, move to React components
 * Configuration system
 * Plugin framework
+* New Machine Translation providers
 * Developers
 
   * Massive improvement in test framework
