@@ -34,3 +34,4 @@
   * Moved to tox
   * Travis caching and optimisations
   * Moved all commands to argparse
+  * Move shortcuts to Mousetrap
