@@ -19,6 +19,10 @@
 * Plugin framework
 * Comment system
 * New Machine Translation providers
+
+  * Caighdeán - Irish
+  * Welsh
+
 * Improved RQ usage and new management commands
 * Documentation updates
 * Developers
