@@ -16,6 +16,7 @@
 * JS improvements, move to React components
 * Configuration system
 * Plugin framework
+* Comment system
 * New Machine Translation providers
 * Developers
 
