@@ -3,7 +3,8 @@
   * Moved to Django 1.8
 
 * Security audit
-* get_units and improved/pluggable search backend
+* Improved editor performance
+* Pluggable search backend
 * Pootle FS
 
   * CLI
@@ -19,7 +20,6 @@
 * Comment system
 * New Machine Translation providers
 * Improved RQ usage and new management commands
-* New django version
 * Developers
 
   * Massive improvement in test framework
