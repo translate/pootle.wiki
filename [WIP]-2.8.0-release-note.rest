@@ -14,3 +14,4 @@
 
   * Massive improvement in test framework
   * Coverage increased from 55% to 88%
+  * Code cleanup/linting pep8/pyflakes
