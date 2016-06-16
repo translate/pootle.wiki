@@ -6,6 +6,7 @@
   * LanguageMapper
   * FileMapper
 * Store de/serialization
+* Improved UI/stats reporting
 * Configuration system
 * Plugin framework
 * Developers
