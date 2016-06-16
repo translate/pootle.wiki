@@ -7,6 +7,7 @@
   * FileMapper
 * Store de/serialization
 * Improved UI/stats reporting
+* JS improvements, move to React components
 * Configuration system
 * Plugin framework
 * Developers
