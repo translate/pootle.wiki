@@ -4,7 +4,6 @@
 
 ## Get translations from PLO
 
-- Get into dev virtualenv
 - `make get-translations`
 - `git add pootle/locale/*/*.po`
 - `git commit`
@@ -13,7 +12,6 @@
 
 ## Create new POT files
 
-- Get into dev virtualenv
 - `make pot`
 - `git add pootle/locale/templates/*.pot`
 - `git commit`
