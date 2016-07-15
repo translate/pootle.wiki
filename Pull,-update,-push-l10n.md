@@ -1,3 +1,6 @@
+Prerequisits
+
+- We're using Gettext v0.19.7 or greater, this fixes some reflow issues and is needed for some extraction types.  Anything older and we get massive noise from reflow.
 
 Get translations from PLO
 
