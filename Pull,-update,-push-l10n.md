@@ -1,8 +1,8 @@
-Prerequisits
+## Prerequisites
 
 - We're using Gettext v0.19.7 or greater, this fixes some reflow issues and is needed for some extraction types.  Anything older and we get massive noise from reflow.
 
-Get translations from PLO
+## Get translations from PLO
 
 - Get into dev virtualenv
 - `make get-translations`
@@ -11,7 +11,7 @@ Get translations from PLO
 - `git push`
 
 
-Create new POT files
+## Create new POT files
 
 - Get into dev virtualenv
 - `make pot`
@@ -20,7 +20,7 @@ Create new POT files
 - `git push`
 
 
-Update translations in PLO against new templates
+## Update translations in PLO against new templates
 
 We commit these to VCS because we want template updates in one batch and want to be able to see user translations clearly from template updates.
 
