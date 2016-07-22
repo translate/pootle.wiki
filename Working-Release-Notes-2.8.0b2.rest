@@ -30,7 +30,7 @@ If you want to try it, check one of the following:
 - Upload:
 
   - Disabled upload for non-PO projects as conflict handling currently only works in PO
-  - Admins can upload translations as other user
+  - Admins can upload translations as another user
 
 - Added zlib1g-dev to system requirements for correct building of lxml
 - Addressed unlocalised parts of Pootle and updated translations
