@@ -1,0 +1,44 @@
+=================================
+Welcome to the new Pootle 2.8.0b2
+=================================
+
+*Released on 21 July 2016*
+
+Beta for major release.
+
+If you want to try it, check one of the following:
+
+- :doc:`Installation instructions </server/installation>`
+- :doc:`Upgrading instructions </server/upgrading>`
+
+
+2.8.0b2 vs 2.8.0b1
+==================
+
+- Several JavaScript bugfixes, performance and memory leakage fixes
+- Extensive fixes in RTL layout
+- Improved i18n support for Pootle, and updated translations
+- Browse pages:
+
+  - Leaderboard exposes more data
+  - Visual tweaks for statistics table
+  - Less intrusive and more helpful statistics refresh notice 
+
+- Commands:
+
+  - Rewrote ``contributors`` command from scratch
+  - Added :djadmin:`init_fs_project`
+
+- Upload:
+
+  - Disabled upload for non-PO projects
+  - Admins can upload translations as other user
+
+- Added zlib1g-dev to system requirements, for lxml
+
+
+Changes in Requirements
+=======================
+
+- Django>=1.8.13,<1.9
+- Added zlib1g-dev to system requirements, for lxml
