@@ -41,3 +41,24 @@ Mirrored TPs
 - way less efficient
 - requires far less work to implement
 - could be converted to shadowed approach once stable
+
+
+Template versioning
+---
+
+- when templates are significant there are some advantages to retaining a copy of the template at a particular sync/revision
+- in the mlo case there is a desire to preserve formatting (present in the template) in the target lang files, so having a stored copy of template will make it easier to do so
+
+
+pootle_fs/project_tree
+---
+
+- initial focus is on getting pootle_fs to (be able to) do things in the right order and delegating to correct authority
+- not clear what (if any) changes to project_tree codepath would be required to make it work - may be just a matter of documentation
+- disable monolingual formats for non-pootle_fs ?
+
+
+source_language authority
+---
+
+- still need to resolve relationship between named `templates` tp and linked `source_language` for a given project
