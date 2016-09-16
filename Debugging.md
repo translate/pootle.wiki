@@ -1,6 +1,6 @@
 Debug tests with
 
-```
+```console
 py.test -vv --debug-tests mytest.log
 ```
 
