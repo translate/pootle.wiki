@@ -26,4 +26,6 @@ Pull your files into pootle
 Optionally give pootle keys to the repo, make changes and push
 --------------------------------------------------------------
 
+No need for keys if there is no repo (regular FS).
+
  
