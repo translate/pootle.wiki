@@ -17,7 +17,7 @@ To re-sync ``Stores`` and files:
 
 .. code-block:: bash
 
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject sync
 
 
 Pulling new translation files from the filesystem to Pootle
@@ -27,8 +27,8 @@ The workflow for bringing new translations from the filesystem into Pootle is:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject fetch_translations
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject fetch
+   (env) $ pootle fs myproject sync
 
 Where ``fetch_translations`` will stage the new translations, and
 ``sync_translations`` will actually sync to the database.
@@ -45,8 +45,8 @@ The workflow for sending translations from Pootle to the filesystem:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject add_translations
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject add
+   (env) $ pootle fs myproject sync
 
 Where ``add_translations`` will stage the new translations, and
 ``sync_translations`` will actually sync to the filesystem.
@@ -74,8 +74,8 @@ discarding all changes in Pootle, you can do the following:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject fetch_translations --force
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject fetch --force
+   (env) $ pootle fs myproject sync
 
 
 
@@ -87,8 +87,8 @@ discarding all changes in the filesystem, you can do the following:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject add_translations --force
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject add --force
+   (env) $ pootle fs myproject sync
 
 
 Resolving conflicts - merging
@@ -98,8 +98,8 @@ In order to merge the changes made in both Pootle and the filesystem, you can:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject merge_translations
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject merge
+   (env) $ pootle fs myproject sync
 
 When merging if there are conflicts in translation units the default behaviour
 is to keep the filesystem version, and make the Pootle version into a suggestion.
@@ -108,8 +108,8 @@ You can reverse this behaviour as follows:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject merge_translations --pootle-wins
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject merge --pootle-wins
+   (env) $ pootle fs myproject sync
 
 
 Removing files/Stores
@@ -122,7 +122,7 @@ You can remove ``Stores`` or files that do not have a corresponding match:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject rm_translations
-   (env) $ pootle fs myproject sync_translations
+   (env) $ pootle fs myproject rm
+   (env) $ pootle fs myproject sync
 
 This will not affect any other ``Stores`` or files.
