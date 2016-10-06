@@ -11,6 +11,8 @@ Not needed if only regular FS is being used.
 Set the pootle_fs tmp dir (should this default to something ?)
 --------------------------------------------------------------
 
+It already has a default value.
+
 Create a project with "none" treestyle
 --------------------------------------
 
