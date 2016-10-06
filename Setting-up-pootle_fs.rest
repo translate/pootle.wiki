@@ -1,4 +1,5 @@
-## Add pootle_fs to your installed apps
+Add pootle_fs to your installed apps
+---
 
 ## Install and add a plugin to your installed apps
 
