@@ -67,7 +67,6 @@ Possible status
   staged for removal.
 
 
-------
 Not implemented
 ^^^^^^^^^^^^^^^
 
