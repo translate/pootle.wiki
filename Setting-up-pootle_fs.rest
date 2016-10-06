@@ -1,6 +1,8 @@
 Add pootle_fs to your installed apps
 ------------------------------------
 
+Not necessary anymore if pootle_fs enabled by default.
+
 Install and add a plugin to your installed apps
 -----------------------------------------------
 
