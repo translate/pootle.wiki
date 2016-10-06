@@ -12,6 +12,9 @@ Set the pootle_fs tmp dir (should this default to something ?)
 Create a project with "none" treestyle
 --------------------------------------
 
+Curiously choosing pootle_fs doesn't work.
+
+
 Create the configuration
 ------------------------
 
