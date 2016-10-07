@@ -40,6 +40,10 @@ No need for keys if there is no repo (local_fs).
 Pull your files into pootle
 ---------------------------
 
+```console
+pootle fs fetch MYPROJECT
+```
+
 
 Optionally make changes and push to repo
 ----------------------------------------
