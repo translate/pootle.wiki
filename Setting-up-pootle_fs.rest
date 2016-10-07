@@ -22,6 +22,16 @@ Curiously choosing pootle_fs doesn't work.
 Create the configuration
 ------------------------
 
+
+```console
+pootle config pootle_project.project MYPROJECT -o code -s plugin localfs
+pootle config pootle_project.project MYPROJECT -o code -s url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
+pootle config pootle_project.project MYPROJECT -o code -s translation_path "<language_code>/<filename>.<ext>"
+
+```
+
+
+
 Pull your files into pootle
 ---------------------------
 
