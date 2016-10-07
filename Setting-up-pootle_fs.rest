@@ -21,11 +21,12 @@ Choose pootle_fs treestyle when creating project.
 Create the configuration
 ------------------------
 
+Too complex. We need UI for this.
 
 ```console
-pootle config pootle_project.project MYPROJECT -o code -s plugin localfs
-pootle config pootle_project.project MYPROJECT -o code -s url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
-pootle config pootle_project.project MYPROJECT -o code -s translation_path "<language_code>/<dir_path>/<filename>.<ext>"
+pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_type localfs
+pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
+pootle config pootle_project.project MYPROJECT -o code -j -s pootle_fs.translation_paths '{"default": "<language_code>/<dir_path>/<filename>.<ext>"}'
 
 ```
 
