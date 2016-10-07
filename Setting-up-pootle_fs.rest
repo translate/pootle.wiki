@@ -25,7 +25,7 @@ Create the configuration
 ```console
 pootle config pootle_project.project MYPROJECT -o code -s plugin localfs
 pootle config pootle_project.project MYPROJECT -o code -s url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
-pootle config pootle_project.project MYPROJECT -o code -s translation_path "<language_code>/<filename>.<ext>"
+pootle config pootle_project.project MYPROJECT -o code -s translation_path "<language_code>/<dir_path>/<filename>.<ext>"
 
 ```
 
