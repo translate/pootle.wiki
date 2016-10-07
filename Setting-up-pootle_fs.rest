@@ -30,13 +30,18 @@ pootle config pootle_project.project MYPROJECT -o code -s translation_path "<lan
 ```
 
 
+Optionally give pootle keys to the repo
+---------------------------------------
+
+No need for keys if there is no repo (local_fs).
+
+
 
 Pull your files into pootle
 ---------------------------
 
-Optionally give pootle keys to the repo, make changes and push
---------------------------------------------------------------
 
-No need for keys if there is no repo (local_fs).
+Optionally make changes and push to repo
+----------------------------------------
 
- 
+No need if there is no repo (local_fs).
