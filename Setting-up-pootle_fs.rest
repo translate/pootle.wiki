@@ -39,12 +39,11 @@ There are two ways to accomplish this:
 
 - Using the console (complex):
 
-```console
-pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_type localfs
-pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
-pootle config pootle_project.project MYPROJECT -o code -j -s pootle_fs.translation_paths '{"default": "<language_code>/<dir_path>/<filename>.<ext>"}'
-
-```
+  ```console
+  pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_type localfs
+  pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
+  pootle config pootle_project.project MYPROJECT -o code -j -s pootle_fs.translation_paths '{"default": "<language_code>/<dir_path>/<filename>.<ext>"}'
+  ```
 
 
 Optionally give pootle keys to the repo
