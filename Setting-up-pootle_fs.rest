@@ -1,19 +1,19 @@
 Add pootle_fs to your installed apps
 ------------------------------------
 
-Not necessary anymore if pootle_fs enabled by default.
+Not necessary anymore since ``pootle_fs`` is enabled by default.
 
 
 Set the pootle_fs tmp dir (should this default to something ?)
 --------------------------------------------------------------
 
-It already has a default value.
+Not necessary anymore since the ``POOTLE_FS_WORKING_PATH`` already has a default value.
 
 
 Install and add a plugin to your installed apps
 -----------------------------------------------
 
-Not needed if only regular FS is being used.
+No need if there is no repo (``localfs``).
 
 
 Create a project with "pootle_fs" treestyle
