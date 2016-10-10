@@ -51,6 +51,14 @@ Optionally give pootle keys to the repo
 
 No need for keys if there is no repo (``localfs``).
 
+- Create SSH key:
+
+  ```console
+  sudo -u user-server-run-as ssh-keygen -b 4096
+  ```
+
+- Tell your repo in GitHub which key should be allowed to push.
+
 
 
 Pull your files into pootle
