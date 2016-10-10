@@ -19,13 +19,25 @@ Not needed if only regular FS is being used.
 Create a project with "pootle_fs" treestyle
 --------------------------------------
 
-Choose pootle_fs treestyle when creating project.
+Choose ``pootle_fs`` treestyle when creating project.
 
 
 Create the configuration
 ------------------------
 
-Too complex. We need UI for this.
+There are two ways to accomplish this:
+
+- Using the UI (simpler):
+
+  - Click on the ``Filesystems`` link below the project edit form in the admin UI
+  - Fill and save the form:
+
+    - Set ``localfs`` type
+    - Set ``/home/user/Desktop/pootle/pootle/translations/MYPROJECT/`` as URL (this is ``POOTLE_TRANSLATION_DIRECTORY`` + project code)
+    - Set ``<language_code>/<dir_path>/<filename>.<ext>`` as translation path mapping.
+
+
+- Using the console (complex):
 
 ```console
 pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_type localfs
