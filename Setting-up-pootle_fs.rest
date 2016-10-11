@@ -54,6 +54,7 @@ Pull your files into pootle
 
 ```console
 pootle fs fetch MYPROJECT
+pootle fs sync MYPROJECT
 ```
 
 
