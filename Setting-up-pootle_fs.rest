@@ -1,15 +1,3 @@
-Add pootle_fs to your installed apps
-------------------------------------
-
-Not necessary anymore since ``pootle_fs`` is enabled by default.
-
-
-Set the pootle_fs tmp dir (should this default to something ?)
---------------------------------------------------------------
-
-Not necessary anymore since the ``POOTLE_FS_WORKING_PATH`` already has a default value.
-
-
 Install and add a plugin to your installed apps
 -----------------------------------------------
 
