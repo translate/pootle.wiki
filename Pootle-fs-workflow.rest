@@ -1,7 +1,7 @@
 .. _workflow:
 
-Pootle filesystem Workflow
---------------------------
+Pootle_fs Workflow
+------------------
 
 
 Syncing previously synced Stores/files
@@ -17,7 +17,7 @@ To re-sync ``Stores`` and files:
 
 .. code-block:: bash
 
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs sync myproject
 
 
 Pulling new translation files from the filesystem to Pootle
@@ -28,14 +28,13 @@ The workflow for bringing new translations from the filesystem into Pootle is:
 .. code-block:: bash
    
    (env) $ pootle fs fetch myproject
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs sync myproject
 
-Where ``fetch_translations`` will stage the new translations, and
-``sync_translations`` will actually sync to the database.
+Where ``fetch`` will stage the new translations, and ``sync`` will actually
+synchronize to the database.
 
 .. note:: You can fetch/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to fetch_translations and
-	  sync_translations.
+	  using the ``-P`` and ``-p`` options to ``fetch`` and ``sync``.
 
 
 Pushing new translation files from Pootle to the filesystem
@@ -45,11 +44,11 @@ The workflow for sending translations from Pootle to the filesystem:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject add
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs add myproject
+   (env) $ pootle fs sync myproject
 
-Where ``add_translations`` will stage the new translations, and
-``sync_translations`` will actually sync to the filesystem.
+Where ``add`` will stage the new translations, and
+``sync`` will actually synchronize to the filesystem.
 
 .. note:: You can add/sync specific ``Stores`` or files, or groups of them
 	  using the ``-P`` and ``-p`` options to add_translations and
@@ -74,8 +73,8 @@ discarding all changes in Pootle, you can do the following:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject fetch --force
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs fetch --force myproject
+   (env) $ pootle fs sync myproject
 
 
 
@@ -87,8 +86,8 @@ discarding all changes in the filesystem, you can do the following:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject add --force
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs add --force myproject
+   (env) $ pootle fs sync myproject
 
 
 Resolving conflicts - merging
@@ -98,18 +97,18 @@ In order to merge the changes made in both Pootle and the filesystem, you can:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject merge
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs merge myproject
+   (env) $ pootle fs sync myproject
 
-When merging if there are conflicts in translation units the default behaviour
+When merging if there are conflicts in translation units the default behavior
 is to keep the filesystem version, and make the Pootle version into a suggestion.
 
-You can reverse this behaviour as follows:
+You can reverse this behavior as follows:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject merge --pootle-wins
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs merge --pootle-wins myproject
+   (env) $ pootle fs sync myproject
 
 
 Removing files/Stores
@@ -122,7 +121,7 @@ You can remove ``Stores`` or files that do not have a corresponding match:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject rm
-   (env) $ pootle fs myproject sync
+   (env) $ pootle fs rm myproject
+   (env) $ pootle fs sync myproject
 
 This will not affect any other ``Stores`` or files.
