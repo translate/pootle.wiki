@@ -51,8 +51,8 @@ Where ``add`` will stage the new translations, and
 ``sync`` will actually synchronize to the filesystem.
 
 .. note:: You can add/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to add_translations and
-	  sync_translations.
+	  using the ``-P`` and ``-p`` options to ``add`` and
+	  ``sync``.
 
 
 Resolving conflicts
