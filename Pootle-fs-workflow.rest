@@ -27,7 +27,7 @@ The workflow for bringing new translations from the filesystem into Pootle is:
 
 .. code-block:: bash
    
-   (env) $ pootle fs myproject fetch
+   (env) $ pootle fs fetch myproject
    (env) $ pootle fs myproject sync
 
 Where ``fetch_translations`` will stage the new translations, and
