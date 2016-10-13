@@ -103,7 +103,7 @@ In order to merge the changes made in both Pootle and the filesystem, you can:
 When merging if there are conflicts in translation units the default behavior
 is to keep the filesystem version, and make the Pootle version into a suggestion.
 
-You can reverse this behavior as follows:
+You can reverse this behavior as follows (filesystem version is made a suggestion and Pootle version is kept as translation):
 
 .. code-block:: bash
    
