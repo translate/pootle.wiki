@@ -34,7 +34,9 @@ Where ``fetch`` will stage the new translations, and ``sync`` will actually
 synchronize to the database.
 
 .. note:: You can fetch/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to ``fetch`` and ``sync``.
+	  using the ``-P`` and ``-p`` options to ``fetch`` and ``sync``. Note
+          paths should be Pootle paths even if referring to files on disk, e.g.
+          ``/gl/firefox/directory/new_file.po`` or ``/gl/firefox/new_directory/``.
 
 
 Pushing new translation files from Pootle to the filesystem
@@ -51,8 +53,9 @@ Where ``add`` will stage the new translations, and
 ``sync`` will actually synchronize to the filesystem.
 
 .. note:: You can add/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to ``add`` and
-	  ``sync``.
+	  using the ``-P`` and ``-p`` options to ``add`` and ``sync``. Note
+          paths should be Pootle paths even if referring to files on disk, e.g.
+          ``/gl/firefox/directory/new_file.po`` or ``/gl/firefox/new_directory/``.
 
 
 Resolving conflicts
