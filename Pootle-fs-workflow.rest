@@ -30,8 +30,8 @@ the staged items by specifying those same options to the pootle_fs
 
 .. _using_pootle_fs#sync_tracked:
 
-Syncing tracked Stores/files
-----------------------------
+Syncing tracked stores or files
+-------------------------------
 
 When a store and corresponding file have been synced previously, they are
 automatically staged for syncing if either changes. This is not the case
