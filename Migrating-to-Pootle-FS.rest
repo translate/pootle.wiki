@@ -28,7 +28,7 @@ Setup Pootle FS
 
 2. Click on the ``Filesystems`` link below the project edit form and set the following:
 
-  .. image:: ../_static/pootle_fs_link.png
+   .. image:: ../_static/pootle_fs_link.png
 
    * *Filesystem backend* to ``localfs``
    * *Backend URL or path* the value of :setting:`POOTLE_TRANSLATION_DIRECTORY` + MYPROJECT, e.g. :file:`/path/to/pootle/translations/MYPROJECT`
