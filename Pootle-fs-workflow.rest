@@ -1,130 +1,175 @@
-.. _workflow:
+.. _using_pootle_fs:
 
-Pootle_fs Workflow
-------------------
+Using Pootle FS
+===============
+
+In this page you can learn which commands need to be run for each of the
+possible scenarios when using pootle_fs.
+
+In this page some terms are used which might need to be explained so you fully
+understand what is going on. A ``file`` means a translation file on disk, while
+a ``store`` is a representation for a file on the Pootle database. Files and
+stores are usually associated, but there might be files with no store (the
+store for a new file has not yet been created on Pootle database), and stores
+with no file (the file has been removed from disk).
+
+pootle_fs works in two phases, firs the changed items are staged with an action
+to perform on them and then that action is performed on the staged items.
+
+Files that have not being synced yet are untracked, and thus they need to be
+explicitly staged. Files previously synced are tracked, and thus automatically
+staged when any changes. In case of conflict (changes both in disk and Pootle)
+it is also necessary to manually stage specifying which version prevails.
+
+When staging changed items it is possible to specify specific stores or files,
+or groups of them using the ``-P`` and ``-p`` options when calling the
+pootle_fs commands. It is also possible to only perform the action on part of
+the staged items by specifying those same options to the pootle_fs
+:djadmin:`sync` command.
 
 
-Syncing previously synced Stores/files
-======================================
+.. _using_pootle_fs#sync_tracked:
 
-When a ``Store`` and corresponding file have been synced previously, they are
-automatically staged for syncing if either changes.
+Syncing tracked Stores/files
+----------------------------
 
-This is not the case however if both have changed - see resolving conflicts
+When a store and corresponding file have been synced previously, they are
+automatically staged for syncing if either changes. This is not the case
+however if both have changed, see :ref:`using_pootle_fs#resolve_conflicts`
 section for further information.
 
-To re-sync ``Stores`` and files:
+To re-sync stores and files just run:
 
-.. code-block:: bash
+.. code-block:: console
 
-   (env) $ pootle fs sync myproject
+   (env) $ pootle fs sync MYPROJECT
 
 
-Pulling new translation files from the filesystem to Pootle
-===========================================================
+.. _using_pootle_fs#pull_new_files:
+
+Pulling new files from the filesystem to Pootle
+-----------------------------------------------
 
 The workflow for bringing new translations from the filesystem into Pootle is:
 
-.. code-block:: bash
+.. code-block:: console
    
-   (env) $ pootle fs fetch myproject
-   (env) $ pootle fs sync myproject
-
-Where ``fetch`` will stage the new translations, and ``sync`` will actually
-synchronize to the database.
-
-.. note:: You can fetch/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to ``fetch`` and ``sync``. Note
-          paths should be Pootle paths even if referring to files on disk, e.g.
-          ``/gl/firefox/directory/new_file.po`` or ``/gl/firefox/new_directory/``.
+   (env) $ pootle fs fetch MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
 
 
-Pushing new translation files from Pootle to the filesystem
-===========================================================
+Where :djadmin:`fetch` will stage the new previously untracked files, and
+:djadmin:`sync` will actually synchronize to the database.
 
-The workflow for sending translations from Pootle to the filesystem:
+.. note:: You can fetch/sync specific stores or files, or groups of them using
+   the ``-P`` and ``-p`` options to :djadmin:`fetch` and :djadmin:`sync`.
 
-.. code-block:: bash
+
+.. _using_pootle_fs#push_new_stores:
+
+Pushing new stores from Pootle to the filesystem
+------------------------------------------------
+
+In order to send translations from Pootle to the filesystem run the following:
+
+.. code-block:: console
    
-   (env) $ pootle fs add myproject
-   (env) $ pootle fs sync myproject
+   (env) $ pootle fs add MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
 
-Where ``add`` will stage the new translations, and
-``sync`` will actually synchronize to the filesystem.
 
-.. note:: You can add/sync specific ``Stores`` or files, or groups of them
-	  using the ``-P`` and ``-p`` options to ``add`` and ``sync``. Note
-          paths should be Pootle paths even if referring to files on disk, e.g.
-          ``/gl/firefox/directory/new_file.po`` or ``/gl/firefox/new_directory/``.
+Where :djadmin:`add` will stage the new translations, and :djadmin:`sync` will
+actually synchronize to the filesystem.
 
+.. note:: You can add/sync specific stores or files, or groups of them
+   using the ``-P`` and ``-p`` options to :djadmin:`add` and :djadmin:`sync`.
+
+
+.. _using_pootle_fs#remove_files_stores:
+
+Removing files/stores
+---------------------
+
+Sometimes a store or file is unmatched on the other side, either because it
+is newly added or because a store or file has been removed. In order to remove
+stores or files that do not have a corresponding match:
+
+.. code-block:: console
+   
+   (env) $ pootle fs rm MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
+
+
+This will not affect any other stores or files.
+
+
+.. _using_pootle_fs#resolve_conflicts:
 
 Resolving conflicts
-===================
+-------------------
 
-Conflicts can occur if both a Pootle ``Store`` and the corresponding file have
-changed.
+Conflicts can occur if both a Pootle store and the corresponding file have
+changed. Conflict can also arise if a new Pootle store is added and a matching
+file has been added in the filesystem.
 
-Conflict can also arise if a new Pootle ``Store`` is added and a matched file
-has been added in the filesystem.
+There are four possibilities to resolve a conflict:
 
 
-Resolving conflicts - overwriting Pootle with filesystem version
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _using_pootle_fs#resolve_conflict_overwrite_pootle:
 
-If you wish to keep the version that is currently on the filesystem,
-discarding all changes in Pootle, you can do the following:
+Overwriting Pootle with filesystem version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: bash
+If you want to keep the version that is currently on the filesystem, discarding
+all changes in Pootle, you can do the following:
+
+.. code-block:: console
    
-   (env) $ pootle fs fetch --force myproject
-   (env) $ pootle fs sync myproject
+   (env) $ pootle fs fetch --force MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
 
 
+.. _using_pootle_fs#resolve_conflict_overwrite_filesystem:
 
-Resolving conflicts - overwriting filesystem with Pootle version
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Overwriting filesystem with Pootle version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If you wish to keep the version that is currently in Pootle,
-discarding all changes in the filesystem, you can do the following:
+If you wish to keep the version that is currently in Pootle, discarding all
+changes in the filesystem do the following:
 
-.. code-block:: bash
+.. code-block:: console
    
-   (env) $ pootle fs add --force myproject
-   (env) $ pootle fs sync myproject
+   (env) $ pootle fs add --force MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
 
 
-Resolving conflicts - merging
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. _using_pootle_fs#resolve_conflict_pootle_suggestion:
 
-In order to merge the changes made in both Pootle and the filesystem, you can:
+Convert Pootle version to suggestion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: bash
+If you prefer not to loose any of the versions you can merge the changes made
+in both Pootle and the filesystem. When merging, if there are conflicts in
+translation units the default behavior is to keep the filesystem version and
+convert the Pootle version into a suggestion:
+
+.. code-block:: console
    
-   (env) $ pootle fs merge myproject
-   (env) $ pootle fs sync myproject
+   (env) $ pootle fs merge MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
 
-When merging if there are conflicts in translation units the default behavior
-is to keep the filesystem version, and make the Pootle version into a suggestion.
 
-You can reverse this behavior as follows (filesystem version is made a suggestion and Pootle version is kept as translation):
+.. _using_pootle_fs#resolve_conflict_filesystem_suggestion:
 
-.. code-block:: bash
+Convert filesystem version to suggestion
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If you prefer not to loose any of the versions you can merge the changes made
+in both Pootle and the filesystem. If there are conflicts in translation units
+and you want to reverse the default behavior (filesystem version is made a
+suggestion and Pootle version is kept as translation) run the following:
+
+.. code-block:: console
    
-   (env) $ pootle fs merge --pootle-wins myproject
-   (env) $ pootle fs sync myproject
-
-
-Removing files/Stores
-^^^^^^^^^^^^^^^^^^^^^
-
-Sometimes a ``Store`` or file is unmatched on the other side, either because it
-is newly added or because a ``Store`` or file has been removed.
-
-You can remove ``Stores`` or files that do not have a corresponding match:
-
-.. code-block:: bash
-   
-   (env) $ pootle fs rm myproject
-   (env) $ pootle fs sync myproject
-
-This will not affect any other ``Stores`` or files.
+   (env) $ pootle fs merge --pootle-wins MYPROJECT
+   (env) $ pootle fs sync MYPROJECT
