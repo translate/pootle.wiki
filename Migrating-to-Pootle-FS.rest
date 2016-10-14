@@ -70,9 +70,9 @@ Migrating to version control
 1. Make sure you have installed the needed Pootle FS plugin for the version control backend you are using.
 2. (optional but recommended) Disable the project.
 3. Ensure you have synchronized all your files and committed them to your version control system.
-3. Instead of ``localfs``, set the backend appropriately.
-4. Set the URL to your version control repository.
-5. Synchronize as follows:
+4. Instead of ``localfs``, set the backend appropriately.
+5. Set the URL to your version control repository.
+6. Synchronize as follows:
 
    .. code:: console
 
