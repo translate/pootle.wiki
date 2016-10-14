@@ -36,10 +36,10 @@ simplest way and is outlined here:
 
 - Add the ``Backend configuration``:
 
-  - Set the *Filesystem backend* to ``localfs`` as we are working against files stored on the
-    local filesystem.
-  - Set the *Backend URL or path* to point to the translation files on Pootle's local
-    filesystem, e.g. ``/home/user/pootle/pootle/translations/MYPROJECT/``
+  - Set the *Filesystem backend* to ``localfs`` as we are working against files
+    stored on the local filesystem.
+  - Set the *Backend URL or path* to point to the translation files on Pootle's
+    local filesystem, e.g. ``/home/user/pootle/pootle/translations/MYPROJECT/``
   - Set the *Translation path* mapping for your project, for example
     ``<language_code>/<dir_path>/<filename>.<ext>``
 
