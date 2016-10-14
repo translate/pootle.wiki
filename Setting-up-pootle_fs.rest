@@ -3,15 +3,20 @@
 Setup Pootle FS
 ===============
 
-Pootle FS will works out of the box when configured to synchronize with the local file system.  In order to synchronize against any version control system it requires some :ref:`additional packages and configuration <pootle_fs_setup_vcs>`.
+Pootle FS will work out of the box when configured to synchronize with the
+local file system. In order to synchronize against any version control system
+it requires some :ref:`additional packages and configuration
+<pootle_fs_setup_vcs>`.
 
-The following steps outline the setup of a Pootle FS based project working against the local filesystem:
+The following steps outline the setup of a Pootle FS based project working
+against the local filesystem:
 
 
-Create a project with "pootle_fs" treestyle
+Create a project to be managed by Pootle FS
 -------------------------------------------
 
-Create a project as usual, setting the treestyle to ``pootle_fs``.
+Create a project as usual, setting the treestyle to
+``Allow Pootle FS to manage filesystems``.
 
 
 .. image:: ../_static/set_project_pootle_fs.png
@@ -20,32 +25,34 @@ Create a project as usual, setting the treestyle to ``pootle_fs``.
 Provide Pootle FS configuration for the project
 -----------------------------------------------
 
-With the project created it is necessary to configure Pootle FS. You can accomplish
-this with the command line or the web UI.  The UI is by far the simplest way and is outlined here:
+With the project created it is necessary to configure Pootle FS. You can
+accomplish this with the command line or the web UI. The UI is by far the
+simplest way and is outlined here:
 
-- Click on the ``Filesystems`` link below the project edit form in the project admin UI
+- Click on the ``Filesystems`` link below the project edit form in the project
+  admin UI.
 
   .. image:: ../_static/pootle_fs_link.png
 
 - Add the ``Backend configuration``:
 
-  - Set the *Type* to ``localfs`` as we're working against files stored on the local filesystem.
-  - Set the *URL* to point to the translation files on Pootle's local filesystem, e.g.
-    ``/home/user/pootle/pootle/translations/MYPROJECT/``
+  - Set the *Type* to ``localfs`` as we are working against files stored on the
+    local filesystem.
+  - Set the *URL* to point to the translation files on Pootle's local
+    filesystem, e.g. ``/home/user/pootle/pootle/translations/MYPROJECT/``
   - Set the *Translation path* mapping for your project, for example
     ``<language_code>/<dir_path>/<filename>.<ext>``
 
-- If not all of your project's language codes match those available in Pootle, then add
-  language mapping configurations for those languages. For example match
-  ``fr_FR`` on your filesystem to ``fr`` on Pootle.
+- If not all of your project's language codes match those available in Pootle,
+  then add language mapping configurations for those languages. For example
+  match ``fr_FR`` on your filesystem to ``fr`` on Pootle.
 
 
 Pull the translations into Pootle
 ---------------------------------
 
-Once the project is created and properly set up we can pull the translations from the filesystem into Pootle.
-
-Run the following commands to achieve that:
+Once the project is created and properly set up we can pull the translations
+from the filesystem into Pootle. Run the following commands to achieve that:
 
 .. code-block:: console
 
@@ -56,4 +63,6 @@ Run the following commands to achieve that:
 Next steps
 ----------
 
-Your project is now ready to use Pootle FS.  In order to keep Pootle and the filesystem synchronised in future you will need to learn how to :ref:`use Pootle FS <using_pootle_fs>`.
+Your project is now ready to use Pootle FS. In order to keep Pootle and the
+filesystem synchronised in future you will need to learn how to
+:ref:`use Pootle FS <using_pootle_fs>`.
