@@ -1,31 +1,31 @@
 .. _pootle_fs_setup:
 
-Setup pootle_fs
+Setup Pootle FS
 ===============
 
-Pootle requires no settings changes in order to use pootle_fs with no VCS, but
+Pootle requires no settings changes in order to use Pootle FS with no VCS, but
 it requires to do some extra configuration for each project you want to use
-pootle_fs for.
+Pootle FS for.
 
-.. note:: If you want to use pootle_fs with VCS integration please check
+.. note:: If you want to use Pootle FS with VCS integration please check
    :ref:`pootle_fs_setup_vcs`.
 
 
 Create a project with "pootle_fs" treestyle
 -------------------------------------------
 
-When creating a project where you want to use pootle_fs for you must choose
+When creating a project where you want to use Pootle FS for you must choose
 ``pootle_fs`` treestyle on the project edit form.
 
 
 .. image:: ../_static/set_project_pootle_fs.png
 
 
-Provide pootle_fs configuration for the project
+Provide Pootle FS configuration for the project
 -----------------------------------------------
 
 Once the project is created it is necessary to set some configuration so
-pootle_fs knows how to work for that project. There are two ways to accomplish
+Pootle FS knows how to work for that project. There are two ways to accomplish
 this, but using the UI is by far the simplest way, so that is the only way
 explained here:
 
@@ -49,7 +49,7 @@ explained here:
 Pull the translations into Pootle
 ---------------------------------
 
-Once the project is created and properly set up for pootle_fs to work, it is
+Once the project is created and properly set up for Pootle FS to work, it is
 necessary that the translation files for your project are pulled into Pootle.
 Run the following commands to achieve that:
 
@@ -62,5 +62,5 @@ Run the following commands to achieve that:
 Next steps
 ----------
 
-Your project is now ready to use pootle_fs. You will want to check out
-:ref:`how to use pootle_fs <using_pootle_fs>`.
+Your project is now ready to use Pootle FS. You will want to check out
+:ref:`how to use Poole FS <using_pootle_fs>`.
