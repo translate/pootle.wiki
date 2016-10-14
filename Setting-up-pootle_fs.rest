@@ -1,64 +1,66 @@
-Install and add a plugin to your installed apps
------------------------------------------------
+.. _pootle_fs_setup:
 
-No need if there is no repo (``localfs``).
+Setup pootle_fs
+===============
+
+Pootle requires no settings changes in order to use pootle_fs with no VCS, but
+it requires to do some extra configuration for each project you want to use
+pootle_fs for.
+
+.. note:: If you want to use pootle_fs with VCS integration please check
+   :ref:`pootle_fs_setup_vcs`.
 
 
 Create a project with "pootle_fs" treestyle
---------------------------------------
+-------------------------------------------
 
-Choose ``pootle_fs`` treestyle when creating project.
-
-
-Create the configuration
-------------------------
-
-There are two ways to accomplish this:
-
-- Using the UI (simpler):
-
-  - Click on the ``Filesystems`` link below the project edit form in the admin UI
-  - Fill and save the form:
-
-    - Set ``localfs`` type
-    - Set ``/home/user/Desktop/pootle/pootle/translations/MYPROJECT/`` as URL (this is ``POOTLE_TRANSLATION_DIRECTORY`` + project code)
-    - Set ``<language_code>/<dir_path>/<filename>.<ext>`` as translation path mapping.
+When creating a project where you want to use pootle_fs for you must choose
+``pootle_fs`` treestyle on the project edit form.
 
 
-- Using the console (complex):
-
-  ```console
-  pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_type localfs
-  pootle config pootle_project.project MYPROJECT -o code -s pootle_fs.fs_url /home/user/Desktop/pootle/pootle/translations/MYPROJECT/
-  pootle config pootle_project.project MYPROJECT -o code -j -s pootle_fs.translation_paths '{"default": "<language_code>/<dir_path>/<filename>.<ext>"}'
-  ```
+.. image:: ../_static/set_project_pootle_fs.png
 
 
-Optionally give pootle keys to the repo
----------------------------------------
+Provide pootle_fs configuration for the project
+-----------------------------------------------
 
-No need for keys if there is no repo (``localfs``).
+Once the project is created it is necessary to set some configuration so
+pootle_fs knows how to work for that project. There are two ways to accomplish
+this, but using the UI is by far the simplest way, so that is the only way
+explained here:
 
-- Create SSH key:
+- Click on the ``Filesystems`` link below the project edit form in the admin UI
 
-  ```console
-  sudo -u user-server-run-as ssh-keygen -b 4096
-  ```
+  .. image:: ../_static/pootle_fs_link.png
 
-- Tell your repo in GitHub which key should be allowed to push.
+- Fill and save the ``Backend configuration`` form:
 
+  - Set the type to ``localfs``
+  - Set the URL to :setting:`POOTLE_TRANSLATION_DIRECTORY` + project code, for
+    example ``/home/user/pootle/pootle/translations/MYPROJECT/``
+  - Set the translation path mapping for your project, for example
+    ``<language_code>/<dir_path>/<filename>.<ext>``
 
-
-Pull your files into pootle
----------------------------
-
-```console
-pootle fs fetch MYPROJECT
-pootle fs sync MYPROJECT
-```
+- If not all of your project's language codes match those in Pootle, then add
+  some language mapping configuration for your language. For example match
+  ``fr_FR`` to ``fr``.
 
 
-Optionally make changes and push to repo
-----------------------------------------
+Pull the translations into Pootle
+---------------------------------
 
-No need if there is no repo (``localfs``).
+Once the project is created and properly set up for pootle_fs to work, it is
+necessary that the translation files for your project are pulled into Pootle.
+Run the following commands to achieve that:
+
+.. code-block:: console
+
+  (env) $ pootle fs fetch MYPROJECT
+  (env) $ pootle fs sync MYPROJECT
+
+
+Next steps
+----------
+
+Your project is now ready to use pootle_fs. You will want to check out
+:ref:`how to use pootle_fs <using_pootle_fs>`.
