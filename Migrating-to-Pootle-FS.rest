@@ -5,14 +5,14 @@ Migrating to Pootle FS
 
 While Pootle will continue to support :djadmin:`update_stores` and :djadmin:`sync_stores` this will eventually be deprecated.  Thus it makes sense to migrate your projects to Pootle FS.
 
-These steps will convert a project currently hosted in `POOTLE_TRANSLATION_DIRECTORY` into a Pootle FS localfs project.
+These steps will convert a project currently hosted in :setting:`POOTLE_TRANSLATION_DIRECTORY` into a Pootle FS localfs project.
 
 
 Preparation
 -----------
 
 1. (optional) Disable the project to prevent translators working on the stores. You can also, quite safely, perform the migration live.
-2. Run :djadmin:`sync_stores` to ensure that all translations in Pootle are on the filesystem.  The filesystem and Pootle should now have exactly the same data.
+2. Run :djadmin:`sync_stores` to ensure that all translations in Pootle are on the filesystem. The filesystem and Pootle should now have exactly the same data.
 
    .. code:: console
 
@@ -31,7 +31,7 @@ Setup Pootle FS
   .. image:: ../_static/pootle_fs_link.png
 
    * *Filesystem backend* to ``localfs``
-   * *Backend URL or path* the value of POOTLE_TRANSLATION_DIRECTORY + MYPROJECT, e.g. :file:`/path/to/pootle/transaltions/MYPROJECT`
+   * *Backend URL or path* the value of :setting:`POOTLE_TRANSLATION_DIRECTORY` + MYPROJECT, e.g. :file:`/path/to/pootle/translations/MYPROJECT`
 
 
 First synchronization
