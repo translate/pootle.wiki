@@ -43,7 +43,7 @@ this with the command line or the web UI.  The UI is by far the simplest way and
 Pull the translations into Pootle
 ---------------------------------
 
-Once the project is created and properly set up we can pull the translations from th filesystem into Pootle.
+Once the project is created and properly set up we can pull the translations from the filesystem into Pootle.
 
 Run the following commands to achieve that:
 
