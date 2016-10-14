@@ -87,8 +87,8 @@ actually synchronize to the filesystem.
 
 .. _using_pootle_fs#remove_files_stores:
 
-Removing files/stores
----------------------
+Removing files or stores
+------------------------
 
 Sometimes a store or file is unmatched on the other side, either because it
 is newly added or because a store or file has been removed. In order to remove
