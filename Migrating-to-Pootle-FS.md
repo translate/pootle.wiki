@@ -1,0 +1,7 @@
+- sync_store to get all Pootle translations onto FS or update_store to get things in sync
+- Setup Pootle FS
+  - Convert to pootle fs in the UI
+  - Set path to TRANSLATION_DIR
+- First sync
+  - pootle fs fetch --force
+  - pootle fs sync
