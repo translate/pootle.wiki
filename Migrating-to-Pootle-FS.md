@@ -1,3 +1,4 @@
+- (optional) Disable the project to prevent activity while you're migrating
 - sync_store to get all Pootle translations onto FS or update_store to get things in sync
 - Setup Pootle FS
   - Convert to pootle fs in the UI
