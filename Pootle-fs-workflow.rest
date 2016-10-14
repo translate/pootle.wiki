@@ -74,7 +74,7 @@ Pushing new stores from Pootle to the filesystem
 When new stores have appeared on Pootle that we want to push to the filesystem we use `add`::
 
 .. code-block:: console
-
+   
    (env) $ pootle fs add MYPROJECT
    (env) $ pootle fs sync MYPROJECT
 
