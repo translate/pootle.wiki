@@ -3,12 +3,7 @@
 Setup Pootle FS
 ===============
 
-Pootle requires no settings changes in order to use Pootle FS with no VCS, but
-it requires to do some extra configuration for each project you want to use
-Pootle FS for.
-
-.. note:: If you want to use Pootle FS with VCS integration please check
-   :ref:`pootle_fs_setup_vcs`.
+Pootle FS will works out of the box when configured to synchronize with the local file system.  In order to synchronize against any version control system it requires some :ref:`additional packages and configuration <pootle_fs_setup_vcs>`.
 
 
 Create a project with "pootle_fs" treestyle
