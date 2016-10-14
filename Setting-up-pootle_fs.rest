@@ -5,12 +5,13 @@ Setup Pootle FS
 
 Pootle FS will works out of the box when configured to synchronize with the local file system.  In order to synchronize against any version control system it requires some :ref:`additional packages and configuration <pootle_fs_setup_vcs>`.
 
+The following steps outline the setup of a Pootle FS based project working against the local filesystem:
+
 
 Create a project with "pootle_fs" treestyle
 -------------------------------------------
 
-When creating a project where you want to use Pootle FS for you must choose
-``pootle_fs`` treestyle on the project edit form.
+Create a project as usual, setting the treestyle to ``pootle_fs``.
 
 
 .. image:: ../_static/set_project_pootle_fs.png
@@ -19,26 +20,24 @@ When creating a project where you want to use Pootle FS for you must choose
 Provide Pootle FS configuration for the project
 -----------------------------------------------
 
-Once the project is created it is necessary to set some configuration so
-Pootle FS knows how to work for that project. There are two ways to accomplish
-this, but using the UI is by far the simplest way, so that is the only way
-explained here:
+With the project created it is necessary to configure Pootle FS. You can accomplish
+this with the command line or the web UI.  The UI is by far the simplest way and is outlined here:
 
-- Click on the ``Filesystems`` link below the project edit form in the admin UI
+- Click on the ``Filesystems`` link below the project edit form in the project admin UI
 
   .. image:: ../_static/pootle_fs_link.png
 
-- Fill and save the ``Backend configuration`` form:
+- Add the ``Backend configuration``:
 
-  - Set the type to ``localfs``
-  - Set the URL to :setting:`POOTLE_TRANSLATION_DIRECTORY` + project code, for
-    example ``/home/user/pootle/pootle/translations/MYPROJECT/``
-  - Set the translation path mapping for your project, for example
+  - Set the *Type* to ``localfs`` as we're working against files stored on the local filesystem.
+  - Set the *URL* to point to the translation files on Pootle's local filesystem, e.g.
+    ``/home/user/pootle/pootle/translations/MYPROJECT/``
+  - Set the *Translation path* mapping for your project, for example
     ``<language_code>/<dir_path>/<filename>.<ext>``
 
-- If not all of your project's language codes match those in Pootle, then add
-  some language mapping configuration for your language. For example match
-  ``fr_FR`` to ``fr``.
+- If not all of your project's language codes match those available in Pootle, then add
+  language mapping configurations for those languages. For example match
+  ``fr_FR`` on your filesystem to ``fr`` on Pootle.
 
 
 Pull the translations into Pootle
