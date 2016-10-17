@@ -29,7 +29,7 @@ Pootle FS action and execution commands take the `-p` and `-P` options which all
 
 .. django-admin-option:: -p --fs_path
 
-  Only affect files whose path matches a given glob. 
+  Only affect files whose filesystem path matches a given glob. 
   
 
   .. code-block:: console
@@ -37,13 +37,13 @@ Pootle FS action and execution commands take the `-p` and `-P` options which all
      (env) $ pootle fs add --fs_path MYPROJECT/af/directory/file.po MYPROJECT
 
 
-  .. note:: The path should be relative to Pootle FS' URL setting for the
+  .. note:: The path should be relative to the Pootle FS URL setting for the
      project.
 
 
 .. django-admin-option:: -P --pootle_path
 
-  Only affect files whose ``pootle_path`` matches a given glob.
+  Only affect files whose Pootle path matches a given glob.
 
   .. code-block:: console
 
