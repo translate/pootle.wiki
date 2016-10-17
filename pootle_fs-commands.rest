@@ -1,11 +1,24 @@
 
 
-``fs`` command
---------------
+``fs``
+------
 
-This command allows to interact with Pootle FS through its multiple
-subcommands.
+To interact with Pootle FS we use multiple subcommands:
 
+* Admin
+  * `info` - filesystem info
+  * `state` - current state
+* Action
+  * `add` - add a Store from Pootle to the filesystem
+  * `fetch` - add a file from the filesystem to Pootle
+  * `rm` - remove a Store and file from both Pootle and the filesystem
+  * `unstage` - revert a staged action
+* Execute
+  * `sync` - execute staged actions
+
+
+Common options
+^^^^^^^^^^^^^^
 
 .. django-admin:: add
 
