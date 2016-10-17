@@ -208,10 +208,9 @@ List the status of stores in Pootle and files on the filesystem.
    (env) $ pootle fs state MYPROJECT
 
 
-.. django-admin-option:: --type -t
+.. django-admin-option:: -t --type
 
-  Restrict to specified status. Check the :ref:`Pootle FS status list
-  <pootle_fs_statuses>` to know which values to filter on.
+  Restrict to specified :ref:`Pootle FS status <pootle_fs_statuses>`.
 
   .. code-block:: console
 
