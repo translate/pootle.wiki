@@ -61,8 +61,7 @@ fs add
 .. versionadded:: 2.8.0
 
 
-Stage for adding any new or changed store from Pootle to the filesystem, using
-optional argument to filter which stores to add:
+Stage for adding any new or changed stores from Pootle to the filesystem:
 
 .. code-block:: console
 
@@ -73,7 +72,7 @@ This command is the functional opposite of the :djadmin:`fetch` command.
 
 .. django-admin-option:: --force
 
-  Stage conflicting files in filesystem to be overwritten with the Pootle
+  Conflicting files on the filesystem will be staged to be overwritten by the Pootle
   store.
 
   .. code-block:: console
@@ -93,8 +92,7 @@ fs fetch
 .. versionadded:: 2.8.0
 
 
-Stage for fetching any new or changed file from the filesystem to Pootle, using
-optional argument to filter which files to fetch:
+Stage for fetching any new or changed files from the filesystem to Pootle:
 
 .. code-block:: console
 
@@ -105,7 +103,7 @@ This command is the functional opposite of the :djadmin:`add` command.
 
 .. django-admin-option:: --force
 
-  Stage conflicting stores in Pootle to be overwritten with the filesystem
+  Conflicting stores in Pootle to be overwritten with the filesystem
   file.
 
   .. code-block:: console
@@ -120,7 +118,7 @@ fs info
 
 .. versionadded:: 2.8.0
 
-Get the filesystem info for a project.
+Retrieve the filesystem info for a project.
 
 .. code-block:: console
 
@@ -134,11 +132,18 @@ fs merge
 
 .. versionadded:: 2.8.0
 
-Stage for merging any matched Stores/files that have either been added both in
-filesystem and Pootle or that have been updated both in Pootle and filesystem.
+Stage for merging any Stores/files that have either been:
+
+1. Independently added both on the filesystem and on Pootle, or
+2. That have been updated both in Pootle and filesystem.
+
 When merging, if there are conflicts in any specific translation unit the
 default behavior is to keep the filesystem version and convert the Pootle
-version into a suggestion:
+version into a suggestion.
+
+Suggestions can then we reviewed by translators to ensure any corrections are correctly incorporated.
+
+When there are no conflicts in unit `merge` will handle the merge without user input:
 
 .. code-block:: console
 
@@ -147,8 +152,8 @@ version into a suggestion:
 
 .. django-admin-option:: --pootle-wins
 
-  This tells to alter the default behavior to resolve conflicts by using the
-  Pootle version as translation and converting the filesystem version into a
+  Alter the default conflict resolution of filesystem winning to instead use the
+  Pootle version as the correct translation and converting the filesystem version into a
   suggestion.
 
   .. code-block:: console
@@ -156,8 +161,8 @@ version into a suggestion:
     (env) $ pootle fs merge --pootle-wins MYPROJECT
 
 
-.. note:: This command does not merge any conflicting file or store, for that
-   you need to run :djadmin:`sync` after this command.
+.. note:: This command only stages the merge of any conflicting file or store, for
+   executing you need to run :djadmin:`sync`.
 
 
 .. django-admin:: rm
@@ -196,7 +201,7 @@ fs state
 
 .. versionadded:: 2.8.0
 
-List the status of files in Pootle and stores in filesystem.
+List the status of stores in Pootle and files on the filesystem.
 
 .. code-block:: console
 
@@ -220,8 +225,8 @@ fs sync
 
 .. versionadded:: 2.8.0
 
-Commit any staged change effectively synchronizing filesystem and Pootle. This
-command is usually run after other Pootle FS command used to stage changes.
+Commit any staged changes, effectively synchronizing the filesystem and Pootle. This
+command is run after other Pootle FS commands have been used to stage changes.
 
 .. code-block:: console
 
@@ -235,7 +240,7 @@ fs unstage
 
 .. versionadded:: 2.8.0
 
-Unstage Pootle FS staged actions.
+Unstage any staged Pootle FS actions.  This allows you to remove any staged actions which you might have added erroneously.
 
 .. code-block:: console
 
