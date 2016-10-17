@@ -12,8 +12,8 @@ To interact with Pootle FS we use multiple subcommands:
 
 * Action
 
+  * `fetch` - add a file from the filesystem to Pootle  
   * `add` - add a Store from Pootle to the filesystem
-  * `fetch` - add a file from the filesystem to Pootle
   * `rm` - remove a Store and file from both Pootle and the filesystem
   * `unstage` - revert a staged action
 
