@@ -20,15 +20,19 @@ to resolve them:
 
 
 ``conflict``
-  Both the Pootle store and the filesystem file have changed. You can either
-  use :option:`fetch --force <fetch --force>` or :option:`add --force
-  <add --force>` to keep the filesystem version or Pootle version respectively.
+  Both the Pootle store and the filesystem file have changed. To resolve this
+  conflict use :djadmin:`merge` to merge the two and manage conflict
+  resolution. Or if you wish to discard one or the other use :option:`fetch
+  --force <fetch --force>` or :option:`add --force <add --force>` to keep the
+  filesystem version or Pootle version respectively.
 
 ``conflict_untracked``
-  Conflict can also arise if both an untracked store and an untracked file are
-  created. Use either :option:`fetch --force <fetch --force>` or :option:`add
-  --force <add --force>` depending on whether you want to keep the filesystem
-  file or the Pootle store.
+  Conflict can also arise if both the store and file are untracked. In this
+  case you can use :djadmin:`merge` to combine the translation and manage
+  conflict resolution for each unit. Or to force taking the whole file or store
+  use either :option:`fetch --force <fetch --force>` or :option:`add --force
+  <add --force>` depending on whether you want to keep the filesystem file or
+  the Pootle store.
 
 ``pootle_untracked``
   A new store has been added in Pootle but does not have any matching file on
