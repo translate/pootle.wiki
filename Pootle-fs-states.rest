@@ -1,76 +1,76 @@
-Pootle FS status
-----------------
+.. _pootle_fs_statuses:
 
-Possible status
+Pootle FS statuses
+==================
+
+Pootle FS uses a set of statuses for the files or stores it manages, so is able
+to find out what to do on each scenario.
+
+
+Unstaged statuses
+-----------------
+
+These statuses reflect changes that need an action to be specified in order to
+handle them:
+
 
 ``conflict``
-  Both the pootle revision has changed since last sync and the latest_hash of
-  the file has changed. The next step would be to ``fetch_translations``
-  or ``add_translations`` using ``--force`` to keep the FS version or Pootle
-  version respectively.
+  Both the Pootle revision has changed since last sync and the latest_hash of the file has changed. The next step would be to :djadmin:`fetch` with :option:`--force <fetch --force>` or :djadmin:`add` using :option:`--force <add --force>` to keep the filesystem version or Pootle version respectively.
 
 ``conflict_untracked``
-  A conflict can also arise if a file on the FS has status ``fs_untracked`` and a
-  matching ``Store`` has status ``pootle_untracked`` in this case you can use either
-  ``fetch_translations`` or ``add_translations`` with ``--force`` depending on
-  whether you want to keep the FS file or the ``Store``.
+  A conflict can also arise if a file on the filesystem has status ``fs_untracked`` and a matching store has status ``pootle_untracked`` in this case you can use either :djadmin:`fetch` with :option:`--force <fetch --force>` or :djadmin:`add` with :option:`--force <add --force>` depending on whether you want to keep the filesystem file or the Pootle store.
 
 ``pootle_untracked``
-  A new store has been added in Pootle and matches a ``translation_path`` in
-  ``.pootle.ini``, but does not have any ``StoreFS`` sync configuration. The
-  next step would be to use ``add_translations`` to add a configuration.
-
-``pootle_added``
-  A new ``Store`` has been created in Pootle and has been staged using
-  ``add_translations``. It has not yet been synced and does not exist in the FS.
-  The next step would be to ``sync_translations`` to sync this ``Store``
-
-``pootle_changed``
-  A ``Store`` has changed in Pootle since the last sync. The next step would be
-  to use ``sync_translations`` to push these changes to the FS.
+  A new store has been added in Pootle but does not have any matching file on the filesystem. The next step would be to use :djadmin:`add` to create the file on the filesystem and push the translations on the store to it.
 
 ``pootle_removed``
-  A previously synced ``Store`` has been removed. The next step is would be to
-  either use ``fetch_translations --force`` to restore the FS version, or to use
-  ``rm_translations`` to stage for removal from FS.
+  A previously synced store has been removed. The next step would be to either use :djadmin`fetch` with :option:`--force <fetch --force>` to restore the filesystem version, or to use :djadmin:`rm` to stage for removal from filesystem.
 
 ``fs_untracked``
   A new file has been added in FS and matches a ``translation_path`` in
-  ``.pootle.ini``, but does not have any ``StoreFS`` sync configuration. The
-  next step would be to use ``fetch_translations`` to add a configuration.
-  Alternatively, you can use ``rm_translations`` to stage for removal from FS.
+  :file:`.pootle.ini`, but does not have any ``StoreFS`` sync configuration. The
+  next step would be to use :djadmin:`fetch` to add a configuration.
+  Alternatively, you can use :djadmin:`rm` to stage for removal from filesystem.
 
-``fs_added``
-  A new file has been created in FS and has been staged using
-  ``fetch_translations``. It has not yet been synced. The next step would be to
-  ``sync_translations`` to create and sync this ``Store``
-
-``fs_changed``
-  A file has changed in FS since the last sync. The next step would be
-  to use ``sync_translations`` to push these changes to the FS.
 
 ``fs_removed``
-  A previously synced file has been removed from the FS. The next step is would be to
-  either use ``add_translations --force`` to restore the Pootle version, or to use
-  ``rm_translations`` to stage for removal from Pootle.
-
-``merge_fs``
-  Merge Stores/files that have both been updated. If there are conflicting units
-  use the translation target from the FS.
-
-``merge_pootle``
-  Merge Stores/files that have both been updated. If there are conflicting units
-  use the translation target from the Pootle.
-
-``to_remove``
-  A file or Store that does not have a corresponding Store/file that has been
-  staged for removal.
+  A previously synced file has been removed from the filesystem. The next step is would be to either use :djadmin:`add` with :option:`--force <add --force>` to restore the Pootle version, or to use :djadmin:`rm` to stage for removal from Pootle.
 
 
-Not implemented
-^^^^^^^^^^^^^^^
+Staged statuses
+---------------
+
+These statuses reflect changes that can be either unstaged by using
+:djadmin:`unstage` or executed with :djadmin:`sync`:
+
+``pootle_ahead``
+  A Pootle store has changed since the last synchronization. Running
+  :djadmin:`sync` will push the changes to the filesystem.
+
+``pootle_staged``
+  A new store (with no associated file on the filesystem) has been created in
+  Pootle and has been staged to be added to the filesystem. Running
+  :djadmin:`sync` will create the file on the filesystem.
+
+``fs_ahead``
+  A file has changed in the filesystem since the last synchronization. Running
+  :djadmin:`sync` will pull the changes to Pootle.
+
+``fs_staged``
+  A new file has been created in the filesystem and has been staged using :djadmin:`fetch`. It has not yet been synced. The next step would be to :djadmin:`sync` to create and sync the associated store.
+
+``merge_pootle_wins``
+  Merge stores or files that have both been updated. If there are conflicts use the translation from Pootle.
+
+``merge_fs_wins``
+  Merge stores or files that have both been updated. If there are conflicts use the translation from the filesystem.
+
+``remove``
+  A file or store, whose corresponding store or file is missing, has been
+  staged for removal. Running :djadmin:`sync` will remove the file or store.
 
 ``both_removed``
-  A previously synced file has been removed from the FS and Pootle - effectively
-  orphaned. We may be able to use some kind of garbage collection to prevent this
-  happening.
+  A previously tracked file has been staged to be removed from both the
+  filesystem and Pootle. Running :djadmin:`sync` will remove both the file and
+  store.
+
