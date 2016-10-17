@@ -22,7 +22,7 @@ Common options
 
 Pootle FS action and execution command with take the `-p` and `-P` options which allow you to specify a glob to limit which filesystem of Pootle paths are affected by the command.
 
-.. django-admin-option:: --fs_path -p
+.. django-admin-option:: -p --fs_path
 
   Only affect files whose path matches a given glob. 
   
@@ -36,7 +36,7 @@ Pootle FS action and execution command with take the `-p` and `-P` options which
      project.
 
 
-.. django-admin-option:: --pootle_path -P
+.. django-admin-option:: -P --pootle_path
 
   Only affect files whose ``pootle_path`` matches a given glob.
 
