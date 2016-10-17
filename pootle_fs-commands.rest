@@ -20,6 +20,34 @@ To interact with Pootle FS we use multiple subcommands:
 Common options
 ^^^^^^^^^^^^^^
 
+Pootle FS action and execution command with take the `-p` and `-P` options which allow you to specify a glob to limit which filesystem of Pootle paths are affected by the command.
+
+.. django-admin-option:: --fs_path -p
+
+  Only affect files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs add --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only affect files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs add --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
 .. django-admin:: add
 
 fs add
@@ -46,32 +74,6 @@ This command is the functional opposite of the :djadmin:`fetch` command.
   .. code-block:: console
 
      (env) $ pootle fs add --force MYPROJECT
-
-
-.. django-admin-option:: --fs_path -p
-
-  Only affect files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs add --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only affect files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs add --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
 
 
 .. note:: This command does not push any store from Pootle to the filesystem,
