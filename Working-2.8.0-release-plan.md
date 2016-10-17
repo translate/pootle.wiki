@@ -15,7 +15,7 @@
 
 * 2.8.N - bug fix releases
 
-# 3.0.0 release
+# 3.0.0
 
 * 3.0.0 - got to semantic versioning - this is a stable release - look at 6 month cadence
   * Pootle FS is official
