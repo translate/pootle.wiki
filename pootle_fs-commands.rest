@@ -1,152 +1,383 @@
-Pootle FS commands
-------------------
-
-Pootle FS commands
 
 
 ``fs`` command
 --------------
 
-Get FS info for all projects
-
-.. code-block:: bash
-
-   pootle fs
+This command allows to interact with Pootle FS through its multiple
+subcommands.
 
 
-``set_fs`` subcommand
----------------------
+.. django-admin:: add
 
-Set the FS for a project. Project must exist in Pootle.
+fs add
+^^^^^^
 
-.. code-block:: bash
-
-   pootle fs myproject set_fs git git@github.com:translate/myprojrepo
+.. versionadded:: 2.8.0
 
 
-``info`` subcommand
--------------------
+Stage for adding any new or changed store from Pootle to the filesystem, using
+optional argument to filter which stores to add:
 
-Get the FS info for a project. This is the default command - so ``info`` can
-be ommitted.
+.. code-block:: console
 
-.. code-block:: bash
-
-   pootle fs myproject info
-
-or...
-
-.. code-block:: bash
-
-   pootle fs myproject
+   (env) $ pootle fs add MYPROJECT
 
 
-``config`` subcommand
----------------------
+This command is the functional opposite of the :djadmin:`fetch` command.
 
-Print out the project FS configuration
+.. django-admin-option:: --force
 
-.. code-block:: bash
+  Stage conflicting files in filesystem to be overwritten with the Pootle
+  store.
 
-   pootle fs myproject config
+  .. code-block:: console
 
-:option:`--update -u`
-  Update the configuration from the FS .pootle.ini file
-
-
-``status`` subcommand
----------------------
-
-List the status of files in Pootle and FS
-
-.. code-block:: bash
-
-   pootle fs myproject status
+     (env) $ pootle fs add --force MYPROJECT
 
 
-``fetch_translations`` subcommand
----------------------------------
+.. django-admin-option:: --fs_path -p
 
-Pull the FS repository if required, and on reading the ``.pootle.ini``
-configuration file, create `FSStore` objects to track the associations.
+  Only affect files whose path matches a given glob. 
+  
 
-.. code-block:: bash
+  .. code-block:: console
 
-   pootle fs myproject fetch_translations
-
-This command is the functional opposite of the ``add_translations`` command.
-
-This command does not add any translation files in the FS - for that you need to
-``sync_translations``.
-
-:option:`--force`
-  Stage files from FS that are conflicting
+     (env) $ pootle fs add --fs_path MYPROJECT/af/directory/file.po MYPROJECT
 
 
-``add_translations`` subcommand
--------------------------------
-
-Add translations from Pootle into FS, using an optional ``pootle_path``
-argument to filter which translations to add.
-
-This command is the functional opposite of the ``fetch_translations`` command.
-
-If you use the ``--force`` option it will add new translations from Pootle that
-are already present in the FS.
-
-This command does not add any translation files in the FS - for tht you need to
-``push_translations``.
-
-:option:`--force`
-  Stage files from Pootle that are conflicting
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
 
 
-``merge_translations`` subcommand
--------------------------------
+.. django-admin-option:: --pootle_path -P
 
-Stage for merging any matched Stores/files that have either both been added or
-have both been updated
+  Only affect files whose ``pootle_path`` matches a given glob.
 
-.. code-block:: bash
+  .. code-block:: console
 
-   pootle fs myproject merge_translations
-
-:option:`--pootle-wins`
-   Use the Pootle version for units that have conflicting changes.
+     (env) $ pootle fs add --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
 
 
-``rm_translations`` subcommand
--------------------------------
-
-Stage for removal any matched Stores/files that do not have a corresponding
-Store/file in Pootle/FS.
-
-.. code-block:: bash
-
-   pootle fs myproject rm_translations
+  .. note:: Keep in mind that Pootle paths always start with `/`.
 
 
-``sync_translations`` subcommand
---------------------------------
-
-Synchronize translations between FS and Pootle:
-
-- Create stores in Pootle where they dont exist already
-- Update exisiting stores from FS translation file
-- Create files where not present
-- Update existing files where Stores have changed
-- Remove files/Stores staged for removal
-
-.. code-block:: bash
-
-   pootle fs myproject sync_translations
+.. note:: This command does not push any store from Pootle to the filesystem,
+   for that you need to run :djadmin:`sync` after this command.
 
 
-Path options
-------------
+.. django-admin:: fetch
 
-:option:`--pootle_path -P`
-  Only show/affect files where the pootle_path matches a given file glob.
+fs fetch
+^^^^^^^^
 
-:option:`--path -p`
-  Only show/affect files where the FS path matches a given file glob.
+.. versionadded:: 2.8.0
+
+
+Stage for fetching any new or changed file from the filesystem to Pootle, using
+optional argument to filter which files to fetch:
+
+.. code-block:: console
+
+   (env) $ pootle fs fetch MYPROJECT
+
+
+This command is the functional opposite of the :djadmin:`add` command.
+
+.. django-admin-option:: --force
+
+  Stage conflicting stores in Pootle to be overwritten with the filesystem
+  file.
+
+  .. code-block:: console
+
+     (env) $ pootle fs fetch --force MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only affect files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs fetch --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only affect files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs fetch --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
+.. note:: This command does not pull any file from the filesystem to Pootle,
+   for that you need to run :djadmin:`sync` after this command.
+
+
+.. django-admin:: info
+
+fs info
+^^^^^^^
+
+.. versionadded:: 2.8.0
+
+Get the filesystem info for a project.
+
+.. code-block:: console
+
+   (env) $ pootle fs info MYPROJECT
+
+
+.. django-admin:: merge
+
+fs merge
+^^^^^^^^
+
+.. versionadded:: 2.8.0
+
+Stage for merging any matched Stores/files that have either been added both in
+filesystem and Pootle or that have been updated both in Pootle and filesystem.
+When merging, if there are conflicts in any specific translation unit the
+default behavior is to keep the filesystem version and convert the Pootle
+version into a suggestion:
+
+.. code-block:: console
+
+   (env) $ pootle fs merge MYPROJECT
+
+
+.. django-admin-option:: --pootle-wins
+
+  This tells to alter the default behavior to resolve conflicts by using the
+  Pootle version as translation and converting the filesystem version into a
+  suggestion.
+
+  .. code-block:: console
+
+    (env) $ pootle fs merge --pootle-wins MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only affect files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs merge --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only affect files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs merge --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
+.. note:: This command does not merge any conflicting file or store, for that
+   you need to run :djadmin:`sync` after this command.
+
+
+.. django-admin:: rm
+
+fs rm
+^^^^^
+
+.. versionadded:: 2.8.0
+
+Remove any matched:
+
+- Store that do not have a corresponding file in filesystem.
+- File that do not have a corresponding store in Pootle.
+
+.. code-block:: console
+
+   (env) $ pootle fs rm MYPROJECT
+
+
+.. django-admin-option:: --force
+
+  This tells to stage for removal conflicting/untracked files and/or stores
+
+  .. code-block:: console
+
+    (env) $ pootle fs rm --force MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only affect files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs rm --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only affect files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs rm --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
+.. note:: You still need to run :djadmin:`sync` after this command.
+
+
+.. django-admin:: state
+
+fs state
+^^^^^^^^
+
+.. versionadded:: 2.8.0
+
+List the status of files in Pootle and stores in filesystem.
+
+.. code-block:: console
+
+   (env) $ pootle fs state MYPROJECT
+
+
+.. django-admin-option:: --type -t
+
+  Restrict to specified status. Check the :ref:`Pootle FS status list
+  <pootle_fs_statuses>` to know which values to filter on.
+
+  .. code-block:: console
+
+     (env) $ pootle fs state -t pootle_changed MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only show files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs state --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only show files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs state --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
+.. django-admin:: sync
+
+fs sync
+^^^^^^^
+
+.. versionadded:: 2.8.0
+
+Commit any staged change effectively synchronizing filesystem and Pootle. This
+command is usually run after other Pootle FS command used to stage changes.
+
+.. code-block:: console
+
+   (env) $ pootle fs sync MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only affect files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs sync --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only affect files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs sync --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
+
+.. django-admin:: unstage
+
+fs unstage
+^^^^^^^^^^
+
+.. versionadded:: 2.8.0
+
+Unstage Pootle FS staged actions.
+
+.. code-block:: console
+
+   (env) $ pootle fs unstage MYPROJECT
+
+
+.. django-admin-option:: --fs_path -p
+
+  Only show files whose path matches a given glob. 
+  
+
+  .. code-block:: console
+
+     (env) $ pootle fs unstage --fs_path MYPROJECT/af/directory/file.po MYPROJECT
+
+
+  .. note:: The path should be relative to Pootle FS' URL setting for the
+     project.
+
+
+.. django-admin-option:: --pootle_path -P
+
+  Only show files whose ``pootle_path`` matches a given glob.
+
+  .. code-block:: console
+
+     (env) $ pootle fs unstage --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
+
+
+  .. note:: Keep in mind that Pootle paths always start with `/`.
+
