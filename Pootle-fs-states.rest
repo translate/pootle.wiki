@@ -15,7 +15,7 @@ There are two groups of statuses:
 Unstaged statuses
 -----------------
 
-Statuses that need an action to be specified in order to Pootle FS to be able
+Statuses that need an action to be specified in order for Pootle FS to be able
 to resolve them:
 
 
