@@ -108,36 +108,6 @@ This command is the functional opposite of the :djadmin:`add` command.
      (env) $ pootle fs fetch --force MYPROJECT
 
 
-.. django-admin-option:: --fs_path -p
-
-  Only affect files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs fetch --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only affect files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs fetch --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
-
-.. note:: This command does not pull any file from the filesystem to Pootle,
-   for that you need to run :djadmin:`sync` after this command.
-
-
 .. django-admin:: info
 
 fs info
@@ -181,32 +151,6 @@ version into a suggestion:
     (env) $ pootle fs merge --pootle-wins MYPROJECT
 
 
-.. django-admin-option:: --fs_path -p
-
-  Only affect files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs merge --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only affect files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs merge --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
-
 .. note:: This command does not merge any conflicting file or store, for that
    you need to run :djadmin:`sync` after this command.
 
@@ -237,32 +181,6 @@ Remove any matched:
     (env) $ pootle fs rm --force MYPROJECT
 
 
-.. django-admin-option:: --fs_path -p
-
-  Only affect files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs rm --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only affect files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs rm --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
-
 .. note:: You still need to run :djadmin:`sync` after this command.
 
 
@@ -290,32 +208,6 @@ List the status of files in Pootle and stores in filesystem.
      (env) $ pootle fs state -t pootle_changed MYPROJECT
 
 
-.. django-admin-option:: --fs_path -p
-
-  Only show files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs state --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only show files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs state --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
-
 .. django-admin:: sync
 
 fs sync
@@ -331,32 +223,6 @@ command is usually run after other Pootle FS command used to stage changes.
    (env) $ pootle fs sync MYPROJECT
 
 
-.. django-admin-option:: --fs_path -p
-
-  Only affect files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs sync --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only affect files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs sync --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
-
 .. django-admin:: unstage
 
 fs unstage
@@ -369,30 +235,3 @@ Unstage Pootle FS staged actions.
 .. code-block:: console
 
    (env) $ pootle fs unstage MYPROJECT
-
-
-.. django-admin-option:: --fs_path -p
-
-  Only show files whose path matches a given glob. 
-  
-
-  .. code-block:: console
-
-     (env) $ pootle fs unstage --fs_path MYPROJECT/af/directory/file.po MYPROJECT
-
-
-  .. note:: The path should be relative to Pootle FS' URL setting for the
-     project.
-
-
-.. django-admin-option:: --pootle_path -P
-
-  Only show files whose ``pootle_path`` matches a given glob.
-
-  .. code-block:: console
-
-     (env) $ pootle fs unstage --pootle_path /af/MYPROJECT/directory/file.po MYPROJECT
-
-
-  .. note:: Keep in mind that Pootle paths always start with `/`.
-
