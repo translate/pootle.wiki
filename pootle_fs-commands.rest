@@ -25,7 +25,7 @@ To interact with Pootle FS we use multiple subcommands:
 Common options
 ^^^^^^^^^^^^^^
 
-Pootle FS action and execution command with take the `-p` and `-P` options which allow you to specify a glob to limit which filesystem of Pootle paths are affected by the command.
+Pootle FS action and execution commands take the `-p` and `-P` options which allow you to specify a glob to limit which filesystem of Pootle paths are affected by the command.
 
 .. django-admin-option:: -p --fs_path
 
