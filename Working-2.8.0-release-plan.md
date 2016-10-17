@@ -6,7 +6,7 @@
 * rc1 - we’re feature complete
   * Pootle FS git plugin
 
-* rcN
+* rcN - as needed to fix identified issues
 
 * 2.8.0 - first release, not for production unless you’re aware
   * Pootle FS is beta
