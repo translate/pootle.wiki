@@ -23,9 +23,8 @@ To interact with Pootle FS we use multiple subcommands:
   * :djadmin:`sync` - Execute staged actions
 
 
-.. note:: Note that the **action** commands do require to run the
-   :djadmin:`sync` command afterwards in order to perform the actions.
-
+.. note:: The **action** staging commands require that you run
+   :djadmin:sync in order to actually perform the staged actions.
 
 Common options
 ^^^^^^^^^^^^^^
