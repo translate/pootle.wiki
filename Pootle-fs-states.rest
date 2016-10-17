@@ -3,8 +3,8 @@
 Pootle FS statuses
 ==================
 
-Pootle FS uses a set of statuses for the files or stores it manages, so is able
-to find out what to do on each scenario.
+Pootle FS uses a set of statuses for the files or stores it manages, using these it is able
+to determine what to do to resolve the scenario.
 
 
 Unstaged statuses
