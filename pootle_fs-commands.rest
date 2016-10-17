@@ -1,4 +1,5 @@
 
+
 ``fs``
 ------
 
@@ -11,8 +12,9 @@ To interact with Pootle FS we use multiple subcommands:
 
 * Action:
 
-  * :djadmin:`fetch` - Add a file from the filesystem to Pootle  
+  * :djadmin:`fetch` - Add a file from the filesystem to Pootle
   * :djadmin:`add` - Add a store from Pootle to the filesystem
+  * :djadmin:`merge` - Handle conflicts in stores and files
   * :djadmin:`rm` - Remove a store and file from both Pootle and the filesystem
   * :djadmin:`unstage` - Revert a staged action
 
@@ -21,11 +23,16 @@ To interact with Pootle FS we use multiple subcommands:
   * :djadmin:`sync` - Execute staged actions
 
 
+.. note:: Note that the **action** commands do require to run the
+   :djadmin:`sync` command afterwards in order to perform the actions.
+
+
 Common options
 ^^^^^^^^^^^^^^
 
-Pootle FS action and execution commands take the :option:`-p` and :option:`-P`
-options which allow you to specify a glob to limit which filesystem of Pootle paths are affected by the command.
+Pootle FS **action** and **execution commands** take the :option:`-p` and
+:option:`-P` options which allow you to specify a glob to limit which files or
+stores are affected by the command.
 
 .. django-admin-option:: -p --fs_path
 
@@ -72,16 +79,12 @@ This command is the functional opposite of the :djadmin:`fetch` command.
 
 .. django-admin-option:: --force
 
-  Conflicting files on the filesystem will be staged to be overwritten by
-  the Pootle store.
+  Conflicting files on the filesystem will be staged to be overwritten by the
+  Pootle store.
 
   .. code-block:: console
 
      (env) $ pootle fs add --force MYPROJECT
-
-
-.. note:: This command does not push any store from Pootle to the filesystem,
-   for that you need to run :djadmin:`sync` after this command.
 
 
 .. django-admin:: fetch
@@ -108,10 +111,6 @@ This command is the functional opposite of the :djadmin:`add` command.
   .. code-block:: console
 
      (env) $ pootle fs fetch --force MYPROJECT
-
-
-.. note:: This command only stages the fetch of files from the filesystem,
-   for executing you need to run :djadmin:`sync`.
 
 
 .. django-admin:: info
@@ -144,11 +143,11 @@ When merging, if there are conflicts in any specific translation unit the
 default behavior is to keep the filesystem version and convert the Pootle
 version into a suggestion.
 
-Suggestions can then we reviewed by translators to ensure any corrections
-are correctly incorporated.
+Suggestions can then we reviewed by translators to ensure any corrections are
+correctly incorporated.
 
-When there are no conflicts in unit :djadmin:`merge` will handle the
-merge without user input:
+When there are no conflicts in unit :djadmin:`merge` will handle the merge
+without user input:
 
 .. code-block:: console
 
@@ -157,17 +156,13 @@ merge without user input:
 
 .. django-admin-option:: --pootle-wins
 
-  Alter the default conflict resolution of filesystem winning to instead use the
-  Pootle version as the correct translation and converting the filesystem version into a
-  suggestion.
+  Alter the default conflict resolution of filesystem winning to instead use
+  the Pootle version as the correct translation and converting the filesystem
+  version into a suggestion.
 
   .. code-block:: console
 
     (env) $ pootle fs merge --pootle-wins MYPROJECT
-
-
-.. note:: This command only stages the merge of any conflicting file or store,
-   for executing you need to run :djadmin:`sync`.
 
 
 .. django-admin:: rm
@@ -189,14 +184,11 @@ Remove any matched:
 
 .. django-admin-option:: --force
 
-  This tells to stage for removal conflicting/untracked files and/or stores
+  Stage for removal conflicting/untracked files and/or stores.
 
   .. code-block:: console
 
     (env) $ pootle fs rm --force MYPROJECT
-
-
-.. note:: You still need to run :djadmin:`sync` after this command.
 
 
 .. django-admin:: state
@@ -229,9 +221,9 @@ fs sync
 
 .. versionadded:: 2.8.0
 
-Commit any staged changes, effectively synchronizing the filesystem and
-Pootle. This command is run after other Pootle FS commands have been used
-to stage changes.
+Commit any staged changes, effectively synchronizing the filesystem and Pootle.
+This command is run after other Pootle FS commands have been used to stage
+changes.
 
 .. code-block:: console
 
@@ -251,3 +243,4 @@ actions which you might have added erroneously.
 .. code-block:: console
 
    (env) $ pootle fs unstage MYPROJECT
+
