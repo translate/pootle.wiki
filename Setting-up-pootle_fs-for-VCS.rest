@@ -1,0 +1,112 @@
+.. _pootle_fs_setup_vcs:
+
+Setup Pootle FS for VCS
+=======================
+
+Pootle FS is capable of working with different VCS systems, but it requires
+some additional packages and configuration. If you don't require a VCS you can
+also choose the simpler :ref:`local file system synchronization
+<pootle_fs_setup>`.
+
+The following steps outline the setup of a Pootle FS based project working
+against the **git** Version Control System:
+
+
+Install the Pootle FS plugin for the VCS
+----------------------------------------
+
+Pootle FS provides support for different VCS systems by using plugins, so in
+order to work with a specific VCS it is necessary to install its plugin:
+
+- Go to :file:`requirements/_pootle_fs.txt` in the Pootle code.
+- Uncomment the lines for the plugins for the VCS you want to use.
+- Run the following command:
+
+  .. code-block:: console
+
+    (env) $ pip install
+
+
+- Add to your settings the apps for the plugins you want to enable. For example
+  for ``git``:
+
+  .. code-block:: python
+
+    INSTALLED_APPS += ['pootle_fs_git']
+
+
+This is done once for the whole Pootle server.
+
+
+Create a project to be managed by Pootle FS
+-------------------------------------------
+
+Create a project as usual, setting the *Project Tree Style* to
+``Allow Pootle FS to manage filesystems``.
+
+
+.. image:: ../_static/set_project_pootle_fs.png
+
+
+Provide Pootle FS configuration for the project
+-----------------------------------------------
+
+With the project created it is necessary to configure Pootle FS. You can
+accomplish this with the command line or the web UI. The UI is by far the
+simplest way and is outlined here:
+
+- Click on the ``Filesystems`` link below the project edit form in the project
+  admin UI.
+
+  .. image:: ../_static/pootle_fs_link.png
+
+- Add the ``Backend configuration``:
+
+  - Set the *Filesystem backend* to the backend for the chosen VCS.
+  - Set the *Backend URL or path* to point to the repository, e.g.
+    ``git@github.com:user/repo.git``
+  - Set the *Translation path* mapping for your project, for example
+    ``/<language_code>/<dir_path>/<filename>.<ext>``
+
+- If not all of your project's language codes match those available in Pootle,
+  then add language mapping configurations for those languages. For example
+  match ``fr_FR`` on your filesystem to ``fr`` on Pootle.
+
+
+Connect Pootle FS with VCS repository
+-------------------------------------
+
+- Create a SSH key:
+
+  .. code-block:: console
+
+    $ sudo -u USER-POOTLE-RUN-AS ssh-keygen -b 4096
+
+- Tell your repo in GitHub which key should be allowed to push.
+
+  - Either put the public key as a deployment key for the repository on GitHub
+  - Or (preferred) put the public key in your GitHub user's *SSH and GPG Keys*
+
+
+Pull the translations into Pootle
+---------------------------------
+
+Once the project is created and properly set up we can pull the translations
+from the filesystem into Pootle. Run the following commands to achieve that:
+
+.. code-block:: console
+
+  (env) $ pootle fs fetch MYPROJECT
+  (env) $ pootle fs sync MYPROJECT
+
+
+The first command will clone your repository and the second one will push the
+translations into Pootle.
+
+
+Next steps
+----------
+
+Your project is now ready to use Pootle FS. In order to keep Pootle and the
+filesystem synchronised in future you will need to learn how to
+:ref:`use Pootle FS <using_pootle_fs>`.
