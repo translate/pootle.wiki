@@ -12,23 +12,21 @@ The following steps outline the setup of a Pootle FS based project working
 against the **git** Version Control System:
 
 
-Install the Pootle FS plugin for the VCS
-----------------------------------------
+Install the Pootle FS plugin for your VCS
+-----------------------------------------
 
-Pootle FS provides support for different VCS systems by using plugins, so in
+Pootle FS provides support for different VCS systems by using plugins.  So in
 order to work with a specific VCS it is necessary to install its plugin:
 
-- Go to :file:`requirements/_pootle_fs.txt` in the Pootle code.
-- Uncomment the lines for the plugins for the VCS you want to use.
-- Run the following command:
+- In :file:`requirements/_pootle_fs.txt` uncomment the VCS plugins you want to use.
+- Run the following command to install the plugins:
 
   .. code-block:: console
 
-    (env) $ pip install
+    (env) $ pip install -r requirements/_pootle_fs.txt
 
 
-- Add to your settings the apps for the plugins you want to enable. For example
-  for ``git``:
+- Add the enabled plugins to your settings. For example for ``git``:
 
   .. code-block:: python
 
@@ -73,19 +71,25 @@ simplest way and is outlined here:
   match ``fr_FR`` on your filesystem to ``fr`` on Pootle.
 
 
-Connect Pootle FS with VCS repository
--------------------------------------
+Connect Pootle FS with the VCS repository
+-----------------------------------------
 
-- Create a SSH key:
+It is important for Pootle FS to be able to commit to your VCS repository without any human intervention.  In other words the user running your Pootle server must be able to commit to VCS without needing to enter a password.
+
+We enable passwordless commits by setting up ssh:
+
+- Create an SSH key:
 
   .. code-block:: console
 
-    $ sudo -u USER-POOTLE-RUN-AS ssh-keygen -b 4096
+    $ sudo -u USER-THAT-RUNS-POOTLE ssh-keygen -b 4096
 
-- Tell your repo in GitHub which key should be allowed to push.
+- Give your repo the public key.
+  
+  - In GitHub you can do one of the following:
 
-  - Either put the public key as a deployment key for the repository on GitHub
-  - Or (preferred) put the public key in your GitHub user's *SSH and GPG Keys*
+    - Either use the public key as a deployment key for the repository on GitHub
+    - Or (preferred) add the public key in a GitHub user's *SSH and GPG Keys*.  Preferably a special Pootle user.
 
 
 Pull the translations into Pootle
