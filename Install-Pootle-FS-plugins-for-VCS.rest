@@ -7,8 +7,8 @@ Pootle FS is capable of working with different VCS systems, but it requires
 some additional packages and configuration to be added.
 
 
-Install the Pootle FS plugin for the VCS
-----------------------------------------
+Install the Pootle FS plugins
+-----------------------------
 
 Pootle FS provides support for different VCS systems by using plugins, so in
 order to work with a specific VCS it is necessary to install its plugin:
