@@ -91,7 +91,8 @@ These two commands still exist but we will be phasing these out in the long
 term to make everything use Pootle FS.
 
 You can find an outline of how to use Pootle FS on your existing Pootle
-projects :ref:`using the localfs filesystem <pootle_fs_setup>`.
+projects on the :ref:`adding a Pootle FS managed project <pootle_fs_setup>`
+instructions.
 
 Once you are familiar with Pootle FS you can start :ref:`migrating your
 projects to Pootle FS <migrate_to_pootle_fs>`.
