@@ -1,7 +1,7 @@
-.. _pootle_fs_setup:
+.. _pootle_fs_add_project:
 
-Setup Pootle FS
-===============
+Add a Pootle FS managed project
+===============================
 
 Pootle FS is capable of working with different VCS systems as well as with the
 local file system.
