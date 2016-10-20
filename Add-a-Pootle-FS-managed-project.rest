@@ -3,7 +3,7 @@
 Add a Pootle FS managed project
 ===============================
 
-Pootle FS is capable of working with different VCS systems as well as with the
+Pootle FS can work with different VCS systems as well as with the
 local file system.
 
 The following steps outline the setup of a Pootle FS based project:
@@ -33,7 +33,7 @@ Create a project as usual, setting the *Project Tree Style* to
 Provide Pootle FS configuration for the project
 -----------------------------------------------
 
-With the project created it is necessary to configure Pootle FS. You can
+Once the project is created you need to configure Pootle FS. You can
 accomplish this with the command line or the web UI. The UI is by far the
 simplest way and is outlined here:
 
@@ -47,14 +47,13 @@ simplest way and is outlined here:
   - Set the *Filesystem backend* to ``localfs`` as we are working against files
     stored on the local filesystem.
   - Set the *Backend URL or path* to point to the translation files on Pootle's
-    local filesystem, e.g. ``/home/user/pootle/pootle/translations/MYPROJECT/``
+    local filesystem, e.g. ``/path/to/translations/MYPROJECT/``
   - Set the *Translation path* mapping for your project, for example
     ``/<language_code>/<dir_path>/<filename>.<ext>``
 
-  .. note:: If you are setting up Pootle FS for a VCS then set the
-     configuration as follows:
+  .. note:: If you are setting up Pootle FS for a VCS ten configure as follows:
 
-     - Set the *Filesystem backend* to the backend for the chosen VCS.
+     - Set the *Filesystem backend* to the required VCS backend.
      - Set the *Backend URL or path* to point to the repository, e.g.
        ``git@github.com:user/repo.git``
 
@@ -75,21 +74,22 @@ Connect Pootle FS with VCS repository
 
   .. code-block:: console
 
-    $ sudo -u USER-POOTLE-RUN-AS ssh-keygen -b 4096
+    $ sudo -u USER-RUNNING-POOTLE ssh-keygen -b 4096
 
-- Tell your repo in GitHub which key should be allowed to push.
+- Tell your upstream repo about the public key, allowing Pootle to be able to push to the repo.
+   
+  - In GitHub:
 
-  - Either put the public key as a deployment key for the repository on GitHub,
-  - Or (**preferred**) put the public key in your GitHub user's *SSH and GPG
-    Keys*.
+    - Either use the public key as a deployment key for the repository on GitHub,
+    - Or (**preferred**) add the public key to a GitHub user's *SSH and GPG
+      Keys*. In most cases you want to create a specific Pootle github user.
 
 
 Pull the translations into Pootle
 ---------------------------------
 
 Once the project is created and properly set up we can pull the translations
-into Pootle from the filesystem or VCS. Run the following commands to achieve
-that:
+into Pootle:
 
 .. code-block:: console
 
@@ -101,5 +101,5 @@ Next steps
 ----------
 
 Your project is now ready to use Pootle FS. In order to keep Pootle and the
-filesystem or VCS synchronised in future you will need to learn how to
+filesystem or VCS synchronised you will need to learn how to
 :ref:`use Pootle FS <using_pootle_fs>`.
