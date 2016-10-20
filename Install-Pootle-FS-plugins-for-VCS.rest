@@ -3,27 +3,25 @@
 Install Pootle FS plugins for VCS
 =================================
 
-Pootle FS is capable of working with different VCS systems, but it requires
-some additional packages and configuration to be added.
+To work with VCS systems Pootle FS requires
+some additional packages and configuration.
 
 
 Install the Pootle FS plugins
 -----------------------------
 
-Pootle FS provides support for different VCS systems by using plugins, so in
+Pootle FS provides support for different VCS systems through plugins, so in
 order to work with a specific VCS it is necessary to install its plugin:
 
-- Go to :file:`requirements/_pootle_fs.txt` in the Pootle code.
-- Uncomment the lines for the plugins for the VCS you want to use.
+- In :file:`requirements/_pootle_fs.txt` uncomment the lines for the required VCS plugins that you want to enable.
 - Run the following command:
 
   .. code-block:: console
 
-    (env) $ pip install
+    (env) $ pip install -r requirements/_pootle_fs.txt
 
 
-- Add to your settings the apps for the plugins you want to enable. For example
-  for ``git``:
+- In your settings add the plugin apps to `INSTALLED_APPS`, e.g. for ``git``:
 
   .. code-block:: python
 
@@ -36,5 +34,5 @@ This is done once for the whole Pootle server.
 Next steps
 ----------
 
-Your project is now ready to use Pootle FS for the chosen VCS systems, you can
-now proceed with :ref:`adding a Pootle FS managed project <pootle_fs_setup>`.
+Your project is now ready to use Pootle FS with the chosen VCS systems, you can
+now proceed to :ref:`add a Pootle FS managed project <pootle_fs_setup>`.
