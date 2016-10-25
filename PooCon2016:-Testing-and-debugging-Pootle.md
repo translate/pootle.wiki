@@ -3,6 +3,7 @@
 - py.test
 - high test coverage facilitates rapid dev
 - machine linting
+- some doctests
 
 ## Linting tools
 
