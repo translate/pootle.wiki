@@ -2,6 +2,22 @@
 - coverage is up to around 93%
 - py.test
 - high test coverage facilitates rapid dev
+- machine linting
+
+## Linting tools
+
+- `flake8` - combined `pep8` and `pyflakes`
+- `pylint`
+- `csslint`
+- `eslint`
+- `isort`
+- commands:
+
+```
+make lint-python
+make lint-css
+make lint-js
+``` 
 
 ## CI tools
 
