@@ -28,7 +28,13 @@
   - `show create table ...`
   - `alter table ... add index ...`
 
-## debugging tests
+## debugging tests and optimizing
 
 - `py.test -vv --debug.tests my-timings.txt`
+- drill down to time-consuming tests and debug_sql
+- common optimizations
+  - preventing duplicate calls
+  - adding `select_related` or pre-initializing related objects
+  - prefetching
+  - `values_list` - sometimes with a `ProxyAdapter` (also `Queryset.only()` ?)
 
