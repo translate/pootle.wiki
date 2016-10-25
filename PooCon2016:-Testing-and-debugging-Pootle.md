@@ -23,6 +23,7 @@
 
 - usually the most important part of optimization
 - debug lines of django code with `debug_sql`
+  - https://github.com/translate/pootle/wiki/Debugging-sql
 - use the sql in `dbshell` and experiment
   - `describe select ...`
   - `show create table ...`
