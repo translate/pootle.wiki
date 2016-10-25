@@ -7,7 +7,7 @@
 
 ## Linting tools
 
-- `flake8` - combined `pep8` and `pyflakes`
+- `flake8` - combined `pycodestyle` (was `pep8`) and `pyflakes`
 - `pylint`
 - `csslint`
 - `eslint`
