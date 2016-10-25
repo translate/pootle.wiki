@@ -60,6 +60,10 @@ make lint-js
   - combining sql
   - splitting sql
 
+## Debugging views
+
+- we have a simple bit of middleware to debug log view sql and provide timings
+
 ## The test environment
 
 - `pytest_pootle.env`
