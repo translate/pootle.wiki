@@ -55,6 +55,7 @@ make lint-js
   - adding `select_related` or pre-initializing related objects
   - prefetching
   - `values_list` - sometimes with a `ProxyAdapter` (also `Queryset.only()` ?)
+  - iterator
 
 ## The test environment
 
