@@ -56,6 +56,8 @@ make lint-js
   - prefetching
   - `values_list` - sometimes with a `ProxyAdapter` (also `Queryset.only()` ?)
   - iterator
+  - combining sql
+  - splitting sql
 
 ## The test environment
 
