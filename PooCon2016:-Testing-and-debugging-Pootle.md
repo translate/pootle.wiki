@@ -35,6 +35,7 @@ make lint-js
 - introspect local vars and test code
 - `import pdb; pdb.set_trace()`
 - `import inspect; inspect.stack()[10]`
+- https://github.com/translate/pootle/wiki/Debugging-with-pdb
 
 ## sql debugging
 
