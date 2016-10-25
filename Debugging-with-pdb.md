@@ -2,7 +2,7 @@
 
 To use pdb you will need to run pootle in the foreground
 
-```
+```console
 pootle runserver
 ```
 
@@ -12,7 +12,7 @@ You can also use pdb in tests or commands, or any other code that runs from the 
 
 You can add a breakpoint anywhere in python code
 
-```
+```python
 def some_function():
     do_something()
     import pdb; pdb.set_trace()
@@ -39,7 +39,7 @@ You can find what code called a particularly method or function using `inspect`
 
 When doing this inside pdb - you need to move up the stack beyond the pdb code
 
-```
+```python
 import inspect
 inspect.stack()[10]
 ```
