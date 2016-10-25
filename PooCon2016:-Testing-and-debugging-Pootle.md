@@ -56,3 +56,9 @@ make lint-js
   - prefetching
   - `values_list` - sometimes with a `ProxyAdapter` (also `Queryset.only()` ?)
 
+## The test environment
+
+- `pytest_pootle.env`
+- `project0`, `language0`, `tp0`, `store0`, `vfolder0`
+- default users - admin, system, default, member, member2
+- matrix of translation projects, stores, units, suggestions, submissions
