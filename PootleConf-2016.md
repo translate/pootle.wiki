@@ -10,3 +10,4 @@
   * Documenting
 * Class documentation using doctests
 * Review of participants plans
+* Share some recent UI experiments and changes
