@@ -18,3 +18,4 @@
 * `/af/firefox/browser/` - for not logged in users
   * Progress bars all show 100%
   * Needs translated are all showing exactly the same count as number of words
+* `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, why not 2 years?
