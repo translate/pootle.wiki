@@ -5,7 +5,7 @@
     - [X] Language - http://dev.translatehouse.org:8005/af/
     - [ ] TP - http://dev.translatehouse.org:8005/af/firefox/
   - [X] "Last updated"
-  - Progress bar
+  - [X] Progress bar
 - [X] Suggestions: **apart from existing issue #5495 i think this is fixed**
   * Suggestion link with 1 suggestion links to no content ref `cy` (ref https://github.com/translate/pootle/issues/5495)
   * Suggestion link takes you back to same browse page not into editor `/af/firefox/` NOTE this is the suggestion link in the browse table, NOT the vfolder table
