@@ -7,7 +7,7 @@
   * Suggestion link takes you back to same browse page not into editor `/af/firefox/` NOTE this is the suggestion link in the browse table, NOT the vfolder table
 - [ ] Lozenges in navbar are present with ZERO ref `/cy/firefox/browser/chrome/browser/` they should simply not be present
 - [ ] Last updated for `pootle-terminology.po` on `cy/firefox/` has a dict not a date
-- [X] Lots of whitespace at bottom of screen ref `/cy/firefox/` - this is caused by sidebar - we can think about separately
+- [X] Lots of whitespace at bottom of screen ref `/cy/firefox/` - **this is caused by sidebar - we can think about separately**
 - [ ] Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
 - [ ] Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
 - [ ] translate links in subdirs
@@ -17,5 +17,5 @@
 - [ ] `/af/firefox/browser/` - for not logged in users
   - [X] Progress bars all show 100% <-- **in vfolders**
   - [X] Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate. <-- **in vfolders**
-- [ ] `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, live shows 2 years ago, limitation of `natural` maybe?
+- [X] `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, live shows 2 years ago, limitation of `natural` maybe? - **we can set resolution of natural to handle this - also fixed incorrect dt**
 - [ ] On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
