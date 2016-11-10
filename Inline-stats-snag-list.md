@@ -4,7 +4,7 @@
     - [ ] Project - http://dev.translatehouse.org:8005/projects/firefox/
     - [X] Language - http://dev.translatehouse.org:8005/af/
     - [ ] TP - http://dev.translatehouse.org:8005/af/firefox/
-  - "Last updated"
+  - [X] "Last updated"
   - Progress bar
 - [X] Suggestions: **apart from existing issue #5495 i think this is fixed**
   * Suggestion link with 1 suggestion links to no content ref `cy` (ref https://github.com/translate/pootle/issues/5495)
