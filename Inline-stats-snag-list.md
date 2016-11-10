@@ -25,7 +25,7 @@
 - [X] On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
 - Timestamps
   - Use grey styling where they were used in concatenated string previously.  "Last Activity" column and expanded stats
-    - [ ] "Last updated" is grey should be black
-    - [ ] "Last Activity" is black should be grey
+    - [X] "Last updated" is grey should be black
+    - [X] "Last Activity" is black should be grey
     - [X] Expanded view:Translations:Last action - should be grey
     - [ ] Expanded view:Update:Last action - black should be grey
