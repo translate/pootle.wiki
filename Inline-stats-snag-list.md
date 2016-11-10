@@ -15,7 +15,7 @@
 - [ ] Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
   * This works correctly on live
 - [ ] `/af/firefox/browser/` - for not logged in users
-  * Progress bars all show 100%
-  * Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate.
+  - [X] Progress bars all show 100% <-- **in vfolders**
+  - [ ] Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate.
 - [ ] `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, live shows 2 years ago, limitation of `natural` maybe?
 - [ ] On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
