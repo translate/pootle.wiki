@@ -1,4 +1,4 @@
-- [ ] Order by in table headings:
+- [X] Order by in table headings:
   * "Last updated" column sorting is also broken (2weeks, 5 days, 6 weeks) ref `/cy`
   * Also "Last Activity"
   * Progress bar
