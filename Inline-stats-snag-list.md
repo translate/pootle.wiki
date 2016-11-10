@@ -1,10 +1,10 @@
 - [X] Order by in table headings:
-  - "Last updated" column sorting is also broken (2weeks, 5 days, 6 weeks) ref `/cy`
+  - "Last Acivity" column sorting is also broken (2weeks, 5 days, 6 weeks) ref `/cy`
     - [ ] All projects - http://dev.translatehouse.org:8005/projects/
     - [ ] Project - http://dev.translatehouse.org:8005/projects/firefox/
     - [X] Language - http://dev.translatehouse.org:8005/af/
     - [ ] TP - http://dev.translatehouse.org:8005/af/firefox/
-  - Also "Last Activity"
+  - "Last updated"
   - Progress bar
 - [X] Suggestions: **apart from existing issue #5495 i think this is fixed**
   * Suggestion link with 1 suggestion links to no content ref `cy` (ref https://github.com/translate/pootle/issues/5495)
