@@ -28,4 +28,4 @@
     - [X] "Last updated" is grey should be black
     - [X] "Last Activity" is black should be grey
     - [X] Expanded view:Translations:Last action - should be grey
-    - [ ] Expanded view:Update:Last action - black should be grey
+    - [X] Expanded view:Update:Last action - black should be grey **this one is currently broken on mlo, but this does ~same as EN which is not**
