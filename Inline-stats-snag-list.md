@@ -13,3 +13,4 @@
 * Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
 * Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
   * This works correctly on live
+* Progress bars all show 100%
