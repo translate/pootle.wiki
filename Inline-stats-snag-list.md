@@ -6,7 +6,7 @@
   * Suggestion link with 1 suggestion links to no content ref `cy` (ref https://github.com/translate/pootle/issues/5495)
   * Suggestion link takes you back to same browse page not into editor `/af/firefox/` NOTE this is the suggestion link in the browse table, NOT the vfolder table
 - [X] Lozenges in navbar are present with ZERO ref `/cy/firefox/browser/chrome/browser/` they should simply not be present
-- [ ] Last updated for `pootle-terminology.po` on `cy/firefox/` has a dict not a date
+- [X] Last updated for `pootle-terminology.po` on `cy/firefox/` has a dict not a date
 - [X] Lots of whitespace at bottom of screen ref `/cy/firefox/` - **this is caused by sidebar - we can think about separately**
 - [X] Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
 - [ ] Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
