@@ -8,11 +8,11 @@
 - [X] Lozenges in navbar are present with ZERO ref `/cy/firefox/browser/chrome/browser/` they should simply not be present
 - [ ] Last updated for `pootle-terminology.po` on `cy/firefox/` has a dict not a date
 - [X] Lots of whitespace at bottom of screen ref `/cy/firefox/` - **this is caused by sidebar - we can think about separately**
-- [ ] Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
+- [X] Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
 - [ ] Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
 - [ ] translate links in subdirs
 - [X] Link to 'last update' in header expanded view
-- [ ] Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
+- [X] Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
   * This works correctly on live
 - [X] `/af/firefox/browser/` - for not logged in users
   - [X] Progress bars all show 100% <-- **in vfolders**
