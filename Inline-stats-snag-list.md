@@ -11,6 +11,8 @@
 * Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
 * more/less doesnt work correctly for checks
 * Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
+* translate links in subdirs
+* link to last update in header dropdown
 * Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
   * This works correctly on live
 * Progress bars all show 100%
