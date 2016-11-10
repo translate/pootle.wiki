@@ -1,9 +1,9 @@
 - [X] Order by in table headings:
   - "Last Acivity" column sorting is also broken (2weeks, 5 days, 6 weeks) ref `/cy`
-    - [ ] All projects - http://dev.translatehouse.org:8005/projects/
-    - [ ] Project - http://dev.translatehouse.org:8005/projects/firefox/
+    - [X] All projects - http://dev.translatehouse.org:8005/projects/
+    - [X] Project - http://dev.translatehouse.org:8005/projects/firefox/
     - [X] Language - http://dev.translatehouse.org:8005/af/
-    - [ ] TP - http://dev.translatehouse.org:8005/af/firefox/
+    - [X] TP - http://dev.translatehouse.org:8005/af/firefox/
   - [X] "Last updated"
   - [X] Progress bar
 - [X] Suggestions: **apart from existing issue #5495 i think this is fixed**
