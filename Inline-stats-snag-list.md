@@ -19,3 +19,4 @@
   * Progress bars all show 100%
   * Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate.
 * `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, why not 2 years?
+* On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
