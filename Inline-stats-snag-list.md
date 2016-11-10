@@ -14,7 +14,7 @@
 - [ ] link to last update in header dropdown
 - [ ] Submitted a change following "Double quotes" check, simple fix.  Returning to expanded stats, the failure count for the check is not adjusted, also the "Translations:Last action" does not point to my change. "Last activity" on the browse table is also not updated.
   * This works correctly on live
-- [ ] `/af/firefox/browser/` - for not logged in users
+- [X] `/af/firefox/browser/` - for not logged in users
   - [X] Progress bars all show 100% <-- **in vfolders**
   - [X] Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate. <-- **in vfolders**
 - [X] `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, live shows 2 years ago, limitation of `natural` maybe? - **we can set resolution of natural to handle this - also fixed incorrect dt**
