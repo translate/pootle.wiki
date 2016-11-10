@@ -9,7 +9,6 @@
 - [ ] Last updated for `pootle-terminology.po` on `cy/firefox/` has a dict not a date
 - [ ] Lots of whitespace at bottom of screen ref `/cy/firefox/`
 - [ ] Checks in `af/firefox/?details` have critical printf and Placeholder.  Follow printf and the first unit has printf, Placeholder and Newline errors. i.e. Newline was not in the expanded list
-- [ ] more/less doesnt work correctly for checks
 - [ ] Expanded stats see `af/firefox/?details` in checks.  Less... and More... are inverted.
 - [ ] translate links in subdirs
 - [ ] link to last update in header dropdown
