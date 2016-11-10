@@ -18,6 +18,6 @@
   - [X] Progress bars all show 100% <-- **in vfolders**
   - [X] Needs translated are all showing exactly the same count as number of words, for logged in users these are complete.  Thus in this anon view you bounce back unexpectedly, I assume because there actually isn't anything to translate. <-- **in vfolders**
 - [X] `/af/firefox/browser/` vfolder `other-firefox` -- Last Activity shows 114 weeks, live shows 2 years ago, limitation of `natural` maybe? - **we can set resolution of natural to handle this - also fixed incorrect dt**
-- [ ] On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
+- [X] On `/af/firefox/browser/` and try incomplet for `defines.inc.po` notic we are directed to URL `/af/firefox/browser/defines.inc.potranslate/#filter=incomplete` <- Notice missing slash before `translate`
 - Timestamps
   - [ ] Use grey styling where they were used in concatenated string previously.  "Last Activity" column and expanded stats
