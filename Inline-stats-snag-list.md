@@ -30,4 +30,4 @@
     - [X] Expanded view:Translations:Last action - should be grey
     - [X] Expanded view:Update:Last action - black should be grey **this one is currently broken on mlo, but this does ~same as EN which is not**
   - [ ] We've lost the tooltip showing the exact date when we however over the humane dates
-- [ ] Refreshing the page forgets the sort orders, current will remember between refreshses and between visits.  Some cookie reuse missing I think
+
