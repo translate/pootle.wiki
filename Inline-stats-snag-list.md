@@ -29,3 +29,4 @@
     - [X] "Last Activity" is black should be grey
     - [X] Expanded view:Translations:Last action - should be grey
     - [X] Expanded view:Update:Last action - black should be grey **this one is currently broken on mlo, but this does ~same as EN which is not**
+  - [ ] We've lost the tooltip showing the exact date when we however over the humane dates
