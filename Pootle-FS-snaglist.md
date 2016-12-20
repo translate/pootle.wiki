@@ -2,10 +2,12 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 
 * pootle fs state - should do nothing if you haven’t fetch’ed
 * pootle fs fetch isn’t implemented for localfs, should fail more elegantly
+  - not sure about this - localfs has fetch (fka pull) but the base plugin does not
 * pootle fs
     * lists the available fs projects, we should document
     * Lots of warning noise with this command, should eliminate is possible
 * Cache doesn’t seem to expire after a pootle fs sync
+  - not sure if this is a localfs thing - worth testing this again
 * Header
     * Meta info has not been updated, i.e. PO-Revision, etc
     * Includes X-Pootle-Path and X-Pootle-Revision which is noise only needed for download
@@ -13,10 +15,12 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
     * It simply says “Added suggestion” in timeline and nothing in the actual suggestion, would be good to indicate why the suggestion was added because of a conflict created from Pootle FS
 * poodle fs rm - doesn’t seem to work
 * Looks like fetch subcommand still exists
+  - this is now what was fka pull
 * Stats are wrong
     * Even after flushing cache
     * Added files, removed and moved and ended up wth just the one file
     * Stats are double
+      - need some more context here - these should be correct
 * Probably want a pager on poodle fs state, or more compact representation of files
 * Sync takes ages on Pootle/locale/*/*.po
 * No way to import langs that are missing in Pootle (well not easily from command line)
