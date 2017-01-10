@@ -20,3 +20,14 @@ pootle project move --source-project foo --source-language bar --target-project 
 ```
 pootle project update --source-project foo --source-language bar --target-project baz
 ```
+
+## Actions that are needed on units
+
+* Template actions:
+  * Add missing units from source to target
+  * Remove units missing in source from target
+  * Adjust source of a unit in target
+* Target translation actions:
+  * Copy translations from source unit to target unit
+    * Copy only if blank
+    * Copy only if source unit is newer than target unit
