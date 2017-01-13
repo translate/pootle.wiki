@@ -1,5 +1,14 @@
 Another list of snags.  Just throw it away when we're mostly fixed. Don't get yourself attached to the list.
 
+# Newer list
+
+* 'Filesystem backend' dropdown is not sorted alphabetically
+
+
+# Previous list
+
+Haven't rechecked these
+
 * pootle fs state - should do nothing if you haven’t fetch’ed
 * pootle fs fetch isn’t implemented for localfs, should fail more elegantly
   - not sure about this - localfs has fetch (fka pull) but the base plugin does not
