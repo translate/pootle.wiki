@@ -14,7 +14,9 @@ Plan of Action
 ==============
 
 1. Get it running
-2. Land things in this order:
+2. Decisions:
+   1. What do with with Unicode literals
+3. Land things in this order:
    1. Backports with regression protection
    2. Six related and compatibility changes with py3 testing
-3. Remove py2 support when needed
+4. Remove py2 support when needed
