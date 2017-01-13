@@ -5,6 +5,7 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 * 'Filesystem backend' dropdown is not sorted alphabetically
 * Command order:
   * pootle fs state mozilla.org_pootle_fs, pootle fs fetch mozilla.org_pootle_fs -- would it not be better to do: pootle fs mozilla.org_pootle_fs fetch, pootle fs mozilla.org_pootle_fs state - much easier on the typing
+* Adding missing language codes.  Once you've selected the language code you can't press Tab to go to the FS code, you have to use the mouse.
 
 # Previous list
 
