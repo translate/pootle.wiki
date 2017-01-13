@@ -3,7 +3,8 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 # Newer list
 
 * 'Filesystem backend' dropdown is not sorted alphabetically
-
+* Command order:
+  * pootle fs state mozilla.org_pootle_fs, pootle fs fetch mozilla.org_pootle_fs -- would it not be better to do: pootle fs mozilla.org_pootle_fs fetch, pootle fs mozilla.org_pootle_fs state - much easier on the typing
 
 # Previous list
 
