@@ -76,7 +76,7 @@ dirsync finished in 0.03 seconds.
 
 ```
 
-* Adding `be@latin` to Pootle languages does not allow state to pick up `be@latin` as needing `sync`
+* Adding `be@latin` to Pootle languages does not allow state to pick up `be@latin` as needing `sync`. Even though it has been copied to Pootle FS working dir.
 
 ```
 (pootle)~/dev/demo-small-lang (master)$ ls
@@ -91,6 +91,8 @@ dirsync finished in 0.05 seconds.
 2017-01-16 17:35:59,831 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
 
 
+(pootle)~/dev/demo-small-lang (master)$ ls ../pootle/pootle/.pootle_fs/tmp/small-lang/
+README.rst af         be@latin   fr         kab        templates
 ```
 
 ## Adding files
