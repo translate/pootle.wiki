@@ -20,6 +20,18 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * That makes it pretty easy to import languages
   * But does require that we have access to language name or that users go and update language
   * Maybe better from a GUI
+* Adding a missing language doesn't raise any error
+
+```console
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:47:25,848 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 15:47:26,666 WARNING Could not import files for languages: kab
+
+
+(pootle)~/dev/demo-small-lang (master)$ pootle fs add -P /kab/ small-lang
+2017-01-16 15:47:42,339 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+No changes made
+```
 
 ## Adding files
 
