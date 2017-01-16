@@ -12,6 +12,15 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * Does not show es-ES in the list
   * Only appears if you do add,sync,state
 
+## Adding files
+
+* When you first setup a project you cannot filter what gets added
+  * fetch,state
+  * add -P /af/
+  * Lists that all files have been added, not just the ones you filtered down to
+  * sync
+  * Everything gets sync'd i.e. your filter has no impact
+
 # Newer list
 
 * 'Filesystem backend' dropdown is not sorted alphabetically
