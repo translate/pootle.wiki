@@ -34,3 +34,84 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * `fr` listed
   * pootle fs add -P /es/small-lang/one.lang small-lang
   * All `fr` files are listed as added
+
+# Removing a TP
+
+* Remove `es` from Pootle
+
+```console
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:40:53,159 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+Removed from Pootle (2)
+-----------------------
+Stores that have been removed from Pootle
+
+  (/es/small-lang/one.lang)
+   <-->  /es-ES/one.lang
+  (/es/small-lang/subdir/two.lang)
+   <-->  /es-ES/subdir/two.lang
+
+
+(pootle)~/dev/demo-small-lang (master)$ pootle fs rm -P /es/small-lang/one.lang small-lang
+2017-01-16 15:41:08,471 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+Staged for removal (1)
+----------------------
+Files or Stores staged for removal where the corresponding file/Store is missing
+
+  (/es/small-lang/one.lang)
+   <-->  /es-ES/one.lang
+
+
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:41:14,203 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 15:41:15,395 WARNING Could not import files for languages: kab
+Staged for removal (1)
+----------------------
+Files or Stores that have been staged or removal on sync
+
+  (/es/small-lang/one.lang)
+   <-->  /es-ES/one.lang
+
+Removed from Pootle (1)
+-----------------------
+Stores that have been removed from Pootle
+
+  (/es/small-lang/subdir/two.lang)
+   <-->  /es-ES/subdir/two.lang
+
+
+(pootle)~/dev/demo-small-lang (master)$ pootle fs sync small-lang
+2017-01-16 15:41:19,730 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+Traceback (most recent call last):
+  File "/Users/dwayne/dev/envs/pootle/bin/pootle", line 11, in <module>
+    load_entry_point('Pootle', 'console_scripts', 'pootle')()
+  File "/Users/dwayne/dev/pootle/pootle/runner.py", line 317, in main
+    django_settings_module='pootle.settings')
+  File "/Users/dwayne/dev/pootle/pootle/runner.py", line 297, in run_app
+    management.execute_from_command_line(command)
+  File "/Users/dwayne/dev/envs/pootle/lib/python2.7/site-packages/django/core/management/__init__.py", line 367, in execute_from_command_line
+    utility.execute()
+  File "/Users/dwayne/dev/envs/pootle/lib/python2.7/site-packages/django/core/management/__init__.py", line 359, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+  File "/Users/dwayne/dev/pootle/pootle/core/management/subcommands.py", line 164, in run_from_argv
+    return self.subcommands[known.subcommand]().run_from_argv(argv)
+  File "/Users/dwayne/dev/envs/pootle/lib/python2.7/site-packages/django/core/management/base.py", line 294, in run_from_argv
+    self.execute(*args, **cmd_options)
+  File "/Users/dwayne/dev/envs/pootle/lib/python2.7/site-packages/django/core/management/base.py", line 345, in execute
+    output = self.handle(*args, **options)
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/management/commands/__init__.py", line 107, in handle
+    display = self.display(**options)
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/management/commands/__init__.py", line 88, in display
+    self.handle_api(**options))
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/management/commands/__init__.py", line 82, in handle_api
+    return api_method(**self.handle_api_options(options))
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/decorators.py", line 58, in method_wrapper
+    return f(self, state, response, **kwargs)
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/plugin.py", line 501, in sync
+    state, response, fs_path=fs_path, pootle_path=pootle_path)
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/decorators.py", line 58, in method_wrapper
+    return f(self, state, response, **kwargs)
+  File "/Users/dwayne/dev/pootle/pootle/apps/pootle_fs/plugin.py", line 486, in sync_rm
+    store_fs.store_id] = store_fs.store.data.max_unit_revision
+AttributeError: 'NoneType' object has no attribute 'data'
+```
