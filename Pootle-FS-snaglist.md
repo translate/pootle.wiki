@@ -33,7 +33,7 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 No changes made
 ```
 
-* Adding a `be@latin` doesn't appear in state
+* Adding a `be@latin` to FS with no Pootle lang present doesn't then appear in state
 
 ```console
 (pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
@@ -73,6 +73,23 @@ dirsync finished in 0.03 seconds.
 2017-01-16 15:49:58,204 INFO 
 (pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
 2017-01-16 15:50:02,586 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+
+```
+
+* Adding `be@latin` to Pootle languages does not allow state to pick up `be@latin` as needing `sync`
+
+```
+(pootle)~/dev/demo-small-lang (master)$ ls
+README.rst af         be@latin   fr         kab        templates
+(pootle)~/dev/demo-small-lang (master)$ pootle fs fetch small-lang
+2017-01-16 17:35:54,439 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 17:35:56,267 INFO 
+dirsync finished in 0.05 seconds.
+2017-01-16 17:35:56,267 INFO 83 directories parsed, 0 files copied
+2017-01-16 17:35:56,267 INFO 
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 17:35:59,831 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+
 
 ```
 
