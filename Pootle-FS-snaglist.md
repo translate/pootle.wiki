@@ -20,6 +20,11 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * Lists that all files have been added, not just the ones you filtered down to
   * sync
   * Everything gets sync'd i.e. your filter has no impact
+* If you subsequently add a TP and issue the completely wrong path
+  * Added `fr` to FS, fetch, state
+  * `fr` listed
+  * pootle fs add -P /es/small-lang/one.lang small-lang
+  * All `fr` files are listed as added
 
 # Newer list
 
