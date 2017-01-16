@@ -11,6 +11,10 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * state
   * Does not show es-ES in the list
   * Only appears if you do add,sync,state
+* After the first warning there is no way to know what languages aren't mapped
+  * YOu get `WARNING Could not import files for languages: es-ES, kab` after first state
+  * But subsequently there is no warning
+  * We should highlight missing languages always when we issue state, as its a state of the filesystem
 
 ## Adding files
 
