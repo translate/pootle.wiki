@@ -33,6 +33,49 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 No changes made
 ```
 
+* Adding a `be@latin` doesn't appear in state
+
+```console
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:49:22,554 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+
+
+(pootle)~/dev/demo-small-lang (master)$ cp -rp templates be@latin
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:49:35,715 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+
+
+(pootle)~/dev/demo-small-lang (master)$ pootle fs fetch small-lang
+2017-01-16 15:49:39,451 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 15:49:40,208 INFO 
+dirsync finished in 0.05 seconds.
+2017-01-16 15:49:40,209 INFO 83 directories parsed, 2 files copied
+2017-01-16 15:49:40,209 INFO 1 directories were created.
+2017-01-16 15:49:40,209 INFO 
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:49:43,041 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 15:49:43,848 WARNING Could not import files for languages: kab
+
+
+(pootle)~/dev/demo-small-lang (master)$ ls -l
+total 8
+-rw-r--r--  1 dwayne  staff  382 15 Jan 03:54 README.rst
+drwxr-xr-x  4 dwayne  staff  136 16 Jan 13:48 af
+drwxr-xr-x  4 dwayne  staff  136 15 Jan 03:58 be@latin
+drwxr-xr-x  4 dwayne  staff  136 15 Jan 03:58 fr
+drwxr-xr-x  4 dwayne  staff  136 15 Jan 04:03 kab
+drwxr-xr-x  4 dwayne  staff  136 15 Jan 03:58 templates
+(pootle)~/dev/demo-small-lang (master)$ pootle fs fetch small-lang
+2017-01-16 15:49:57,164 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+2017-01-16 15:49:58,203 INFO 
+dirsync finished in 0.03 seconds.
+2017-01-16 15:49:58,203 INFO 83 directories parsed, 0 files copied
+2017-01-16 15:49:58,204 INFO 
+(pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
+2017-01-16 15:50:02,586 INFO Loading custom settings from '/Users/dwayne/.pootle/pootle.conf'...
+
+```
+
 ## Adding files
 
 * When you first setup a project you cannot filter what gets added
