@@ -1,5 +1,17 @@
 Another list of snags.  Just throw it away when we're mostly fixed. Don't get yourself attached to the list.
 
+# New newer list
+
+## Language mappings
+
+* Adding a new mapping leave mappings stuck in cached state:
+  * fetch, state
+  * `WARNING Could not import files for languages: es-ES, kab`
+  * Add mapping `es<>es-ES`
+  * state
+  * Does not show es-ES in the list
+  * Only appears if you do add,sync,state
+
 # Newer list
 
 * 'Filesystem backend' dropdown is not sorted alphabetically
