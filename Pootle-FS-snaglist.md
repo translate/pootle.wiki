@@ -15,6 +15,11 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
   * YOu get `WARNING Could not import files for languages: es-ES, kab` after first state
   * But subsequently there is no warning
   * We should highlight missing languages always when we issue state, as its a state of the filesystem
+* Adding a missing locale code requires us adding this in admin then doing stuff in cli
+  * Should we not have an option to create the language code?
+  * That makes it pretty easy to import languages
+  * But does require that we have access to language name or that users go and update language
+  * Maybe better from a GUI
 
 ## Adding files
 
