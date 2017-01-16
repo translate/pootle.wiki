@@ -38,6 +38,7 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 # Removing a TP
 
 * Remove `es` from Pootle
+* state (see two removed files, rm (jsut the one), state (see one to be removed, one still to be resolved), sync (TB)
 
 ```console
 (pootle)~/dev/demo-small-lang (master)$ pootle fs state small-lang
