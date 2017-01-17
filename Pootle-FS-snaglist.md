@@ -2,6 +2,22 @@ Another list of snags.  Just throw it away when we're mostly fixed. Don't get yo
 
 # New newer list
 
+## Format synchronisations
+
+That is what is broken when we write to FS
+
+* .lang loses its headers - just tested with `## active ##`
+  * If an `## active ##` header exists it is removed
+  * See https://github.com/dwaynebailey/demo-small-lang/commit/39009c3bf1f17782efed4b2a3bcc369a9ee7a616
+  * Options/thoughts:
+    * PO format header is just a special unit (first unit if msgid id is blank)
+    * We either need to break that out and have a concept of headers for a Store
+    * Or we hack .lang to use its own pseudo unit in the same way
+    * PO header are just a `key: value;` store, so we could just store them as such
+    * `## active ##` is just boolean so interesting would be to expose in Pootle UI the ability for an admin to make a Store active.
+* PO garbles the headers
+  * sync_stores does not do this but `sync` does - so somehow the paths to the final PO are slightly different
+
 ## Language mappings
 
 * Adding a new mapping leave mappings stuck in cached state:
