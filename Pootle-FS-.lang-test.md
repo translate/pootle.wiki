@@ -16,3 +16,11 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
 6. More detailed unit changes
    1. Make a suggestion - nothing should sync
    2. Accept a suggestion - unit should sync
+
+
+Snags
+=====
+
+Add anything here that's a bug/wishlist item
+
+* Adding a new file attributes Pootle instead of the initial committer
