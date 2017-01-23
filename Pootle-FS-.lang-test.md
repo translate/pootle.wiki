@@ -11,6 +11,8 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
 5. Header changes
    1. Make a file `## active ##` on github - should sync correctly.  Then translate on Pootle - should sync back.  Check that header is unimpacted.
    2. Do the above in reverse to deactivate
+   3. Test other tags, `## tag ##`, also ## NOTE might be updated (start from a demo server, then move to the official dev server) - check that roundtrip does not lost any of these.
+
 6. More detailed unit changes
    1. Make a suggestion - nothing should sync
    2. Accept a suggestion - unit should sync
