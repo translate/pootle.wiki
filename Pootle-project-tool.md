@@ -10,18 +10,17 @@
 ## Command suggestions
 
 ```
-pootle project clone --source-project foo --source-language bar --target-project baz
+pootle project clone --source-project=foo --target-project=baz [--language=…]*
 ```
 
 ```
-pootle project move --source-project foo --source-language bar --target-project baz
-```
-
-```
-pootle project update --source-project foo --source-language bar --target-project baz
+pootle project move --source-project=foo --target-project=baz [--language=…]*
 ```
 
 ## Actions that are needed on units
+```
+pootle project update --source-project=foo --target-project=baz [--language=…]*
+```
 
 * Template actions:
   * Add missing units from source to target
@@ -29,8 +28,10 @@ pootle project update --source-project foo --source-language bar --target-projec
   * Adjust source of a unit in target
 
 default behaviour makes everything, all options like (`--no-add, --no-remove`)restricts default behaviour
+
+option `--translations` can't be used with other options
 ```
-pootle project update ...
+pootle project update --translations ...
 ```
 
 * Target translation actions:
@@ -38,7 +39,3 @@ pootle project update ...
     * Copy only if blank
     * Copy only if source unit is newer than target unit
 
-option `--translations` can't be used with other options
-```
-pootle project update --translations ...
-```
