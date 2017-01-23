@@ -9,8 +9,8 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
 3. Remove file from github - removed from Pootle
 4. Add file to github - added to Pootle
 5. Header changes
-   1. Make a file `## active ##` on github - should sync correctly.  Then translate on Pootle - should sync back.  Check that header is unimpacted.
-   2. Do the above in reverse to deactivate
+   1. Make a file `## active ##` on github - should sync to Pootle correctly.  Then translate on Pootle - should sync back to FS.  Check that header still have `## active ##`.
+   2. Do the above in reverse to deactivate.  Remove `## active ##`, sync up to Pootle, translate, sync down to FS.  Check that file is still inactive.
    3. Test other tags, `## tag ##`, also ## NOTE might be updated (start from a demo server, then move to the official dev server) - check that roundtrip does not lost any of these.
 
 6. More detailed unit changes
