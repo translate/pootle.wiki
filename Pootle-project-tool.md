@@ -29,10 +29,11 @@ pootle project update --source-project=foo --target-project=baz [--language=…]
 
 default behaviour makes everything, all options like (`--no-add, --no-remove`)restricts default behaviour
 
-option `--translations` can't be used with other options
+
 ```
 pootle project update --translations ...
 ```
+option `--translations` can't be used with other options
 
 * Target translation actions:
   * Copy translations from source unit to target unit
