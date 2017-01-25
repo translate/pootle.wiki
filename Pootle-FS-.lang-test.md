@@ -17,6 +17,9 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
    1. Make a suggestion - nothing should sync
    2. Accept a suggestion - unit should sync
 
+7. Change order of units - Pootle gets new order
+8. Add new unit - Pootle gets new unit
+
 
 Snags
 =====
