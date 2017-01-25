@@ -4,7 +4,7 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
    1. Single user adds a translation - commit is attributed to author and pushed by Pootle bot
    2. Two users add translations within 5 minute Window - commit should be Pootle bot with two authors in commit message.
 2. Change on github
-   1. Single change - Pootle should pull this is and credit correctly
+   1. Single change - Pootle should pull this in and credit correctly
    2. Two user change - different files and each user should be attributed correctly. Same file and last user is attributed.
 3. Remove file from github - removed from Pootle
 4. Add file to github - added to Pootle
