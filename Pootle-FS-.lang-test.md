@@ -24,6 +24,4 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
 Snags
 =====
 
-Add anything here that's a bug/wishlist item
-
-* Adding a new file attributes Pootle instead of the initial committer
+Add anything here that's a bug/wishlist item:
