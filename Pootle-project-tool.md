@@ -27,7 +27,8 @@ pootle project update --source-project=foo --target-project=baz [--language=…]
   * Remove units missing in source from target
   * Adjust source of a unit in target
 
-default behaviour makes everything, all options like (`--can-create`, `--can-obsolete`) restricts default behaviour
+default behaviour makes everything
+`--translations` restricts default behaviour to update translations only
 
 * Target translation actions:
   * Copy translations from source unit to target unit
