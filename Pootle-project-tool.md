@@ -10,16 +10,16 @@
 ## Command suggestions
 
 ```
-pootle project clone --source-project=foo --target-project=baz [--language=…]*
+pootle project clone --source=foo --target=baz [--language=…]*
 ```
 
 ```
-pootle project move --source-project=foo --target-project=baz [--language=…]*
+pootle project move --source=foo --target=baz [--language=…]*
 ```
 
 ## Actions that are needed on units
 ```
-pootle project update --source-project=foo --target-project=baz [--language=…]*
+pootle project update --source=foo --target=baz [--language=…]*
 ```
 
 * Template actions:
@@ -35,3 +35,8 @@ default behaviour makes everything
     * Copy only if blank
     * Copy only if source unit is newer than target unit
 
+
+Ryan's suggestion:
+```
+pootle project update foo --source-lang templates --target-lang bar
+```
