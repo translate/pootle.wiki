@@ -3,3 +3,4 @@
     - This raises the point about what to do if a previous project was already there. I guess a `--force` or such should be provided to allow copying a TP to an already existing proj.
 
 - Cloning of TPs fails if there is a filled PO_DIRECTORY for a project
+- Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
