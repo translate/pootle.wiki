@@ -7,19 +7,19 @@
 - clone projects
 - move projects
 
-## Command suggestions
+## Commands
 
 ```
-pootle project clone --source=foo --target=baz [--language=…]*
+pootle project clone foo --target-project=baz [--language=…]*
 ```
 
 ```
-pootle project move --source=foo --target=baz [--language=…]*
+pootle project move foo --target-project=baz [--language=…]*
 ```
 
 ## Actions that are needed on units
 ```
-pootle project update --source=foo --target=baz [--language=…]*
+pootle project update foo --target-project=baz [--language=…]*
 ```
 
 * Template actions:
@@ -30,13 +30,21 @@ pootle project update --source=foo --target=baz [--language=…]*
 default behaviour makes everything
 `--translations` restricts default behaviour to update translations only
 
+```
+pootle project update foo --target-project=baz --translations [--language=…]*
+```
+This command will update `baz` project with translation from `foo` project.
+
+
 * Target translation actions:
   * Copy translations from source unit to target unit
     * Copy only if blank
     * Copy only if source unit is newer than target unit
 
 
-Ryan's suggestion:
+Next steps:
+
+* Add `--source-language`, `--target-language` options:
 ```
-pootle project update foo --source-lang templates --target-lang bar
+pootle project update foo --source-language templates --target-language bar
 ```
