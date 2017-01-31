@@ -1,0 +1,2 @@
+- Unable to clone any TP after project already created
+    - CommandError: {'code': [u'Project with this Code already exists.']}
