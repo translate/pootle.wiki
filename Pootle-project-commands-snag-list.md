@@ -1,5 +1,5 @@
-- [ ] Update can remove existing translations with empty strings
-- [ ] Unable to clone any TP after project already created
+- [x] Update can remove existing translations with empty strings
+- [x] Unable to clone any TP after project already created
     - CommandError: {'code': [u'Project with this Code already exists.']}
     - This raises the point about what to do if a previous project was already there. I guess a `--force` or such should be provided to allow copying a TP to an already existing proj.
 
