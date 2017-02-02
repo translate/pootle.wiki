@@ -5,3 +5,4 @@
 
 - [ ] Cloning of TPs fails if there is a filled PO_DIRECTORY for a project
 - [ ] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
+- [ ] Cloning a project unmutes muted failing checks.
