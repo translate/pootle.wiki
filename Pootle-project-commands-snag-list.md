@@ -7,3 +7,4 @@
 - [ ] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
 - [ ] Cloning a project unmutes muted failing checks.
 - [ ] Cloning a project does not copy suggestions. Not sure if that is intended.
+- [ ] `update` (no `--translations`) does not add TPs in source to target. Not sure if that is intended.
