@@ -4,7 +4,14 @@
     - This raises the point about what to do if a previous project was already there. I guess a `--force` or such should be provided to allow copying a TP to an already existing proj.
 
 - [x] Cloning of TPs fails if there is a filled PO_DIRECTORY for a project
+- [x] Cloning a project unmutes muted failing checks.
 - [ ] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
-- [ ] Cloning a project unmutes muted failing checks.
+
+---
+
+This won't be done during this iteration.
 - [ ] Cloning a project does not copy suggestions. Not sure if that is intended.
+
+
+I'd say if you need to add new TP you should use clone command.
 - [ ] `update` (no `--translations`) does not add TPs in source to target. Not sure if that is intended.
