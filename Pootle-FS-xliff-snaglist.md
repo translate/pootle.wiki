@@ -7,8 +7,10 @@
 * Problems with states and data on the way in:
   * `<note>`
     - we need `<note from="developer">` for Pootle.
-  * `<trans-unit ... >` - we need `<trans-unit ... approved="yes">` for Pootle
-  * `<target>` - we need `<target state="translated">` for Pootle
+  * `<trans-unit ... >`
+    - we need `<trans-unit ... approved="yes">` for Pootle
+  * `<target>`
+    - we need `<target state="translated">` for Pootle
 
 * Initialising a language
   * Init within Pootle, creates TP but with no units
