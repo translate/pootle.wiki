@@ -21,7 +21,11 @@
   * Units get some additional noise that should be cleaned (This is the cleaning that flod's script would normally do):
     * `<trans-unit id="About.learnMoreButton" approved="yes">`
       * `approved="yes"` should be removed/not added
+    * `<target state="translated">`
+      * Remove `state` attribute.
     * `<target state="translated">Meer inligting</target><note>Button on About screen</note>`
       * Loss of `\n` between `<target><note>`
+    * `<note from="developer">`
+      * Remove `from="developer">`.
     * `<target></target>`
       * Don't add blank `<target>`
