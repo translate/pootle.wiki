@@ -7,3 +7,13 @@
 * Initialising a language
   * Init within Pootle, creates TP but with no units
   * Init in FS, correctly updates after `add`, `sync`
+
+
+* Translation
+  * Units get some additional noise that should be cleaned:
+    * This is flod's script
+    * `<trans-unit id="About.learnMoreButton" approved="yes">` - `approved="yes"` should not b added/should be removed.
+    * `<target state="translated">Meer inligting</target><note>Button on About screen</note>`
+      * `approved="yes"` - should be removed/not added
+      * Loss of `\n` between `<target><note>`
+    * `<target></target>` - don't add blank `<target>`
