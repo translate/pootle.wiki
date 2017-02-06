@@ -15,8 +15,7 @@
 
 
 * Translation
-  * Units get some additional noise that should be cleaned:
-    * This is the cleaning that flod's script would normally do.
+  * Units get some additional noise that should be cleaned (This is the cleaning that flod's script would normally do):
     * `<trans-unit id="About.learnMoreButton" approved="yes">` - `approved="yes"` should not b added/should be removed.
       * `approved="yes"` - should be removed/not added
     * `<target state="translated">Meer inligting</target><note>Button on About screen</note>`
