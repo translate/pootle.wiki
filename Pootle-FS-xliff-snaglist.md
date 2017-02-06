@@ -2,7 +2,7 @@
 
 
 * First sync
-  * We don't have he correct state.  Pootle assumes state based on our XLIFF format support which needs marked states.
+  * We don't have the correct state.  Pootle assumes state based on our XLIFF format support which needs marked states.
 
 * Problems with states and data on the way in:
   * `<note>` - since we don't have `type="developer"` (check name) this doesn't end up as notes in Pootle.
