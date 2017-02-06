@@ -22,10 +22,10 @@
     * `<trans-unit id="About.learnMoreButton" approved="yes">`
       * `approved="yes"` should be removed/not added
     * `<target state="translated">`
-      * Remove `state` attribute.
+      * Remove `state` attribute
     * `<target state="translated">Meer inligting</target><note>Button on About screen</note>`
       * Loss of `\n` between `<target><note>`
     * `<note from="developer">`
-      * Remove `from="developer">`.
+      * Remove `from="developer">`
     * `<target></target>`
       * Don't add blank `<target>`
