@@ -5,9 +5,10 @@
   * We don't have the correct state.  Pootle assumes state based on our XLIFF format support which needs marked states.
 
 * Problems with states and data on the way in:
-  * `<note>` - since we don't have `type="developer"` (check name) this doesn't end up as notes in Pootle.
-  * `<trans-unit ... approved="yes">` - we need `approved` tag for Pootle
-  * `<target state="translated">` - we need `state` tag for Pootle
+  * `<note>`
+    - we need `<note from="developer">` for Pootle.
+  * `<trans-unit ... >` - we need `<trans-unit ... approved="yes">` for Pootle
+  * `<target>` - we need `<target state="translated">` for Pootle
 
 * Initialising a language
   * Init within Pootle, creates TP but with no units
