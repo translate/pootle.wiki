@@ -9,6 +9,7 @@
 - [ ] `pootle project clone myproj` fails with traceback (note no `--target-project` was specified)
 - [ ] `pootle project remove myproj --language=gl` removes TP, but stats are still there showing the `_XXX_LAST_CREATED_gl-myproj_LAST_CREATED_XXX`
 - [ ] Cloned a project to myproj, then moved one of myproj TPs to another project, then tried to clone that specific language from the first project to myproj again and it failed because there were conflicting files on `POOTLE_TRANSLATION_DIRECTORY` for myproj (the files were not removed on disk when moving the TP before).
+- [ ] Cloning a project does not copy its Pootle FS metadata and language mapping
 
 
 
