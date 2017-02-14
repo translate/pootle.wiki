@@ -5,7 +5,7 @@
 
 - [x] Cloning of TPs fails if there is a filled PO_DIRECTORY for a project
 - [x] Cloning a project unmutes muted failing checks.
-- [ ] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
+- [x] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
 - [ ] `pootle project clone myproj` fails with traceback (note no `--target-project` was specified)
 
 
