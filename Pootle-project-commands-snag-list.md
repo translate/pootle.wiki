@@ -7,6 +7,7 @@
 - [x] Cloning a project unmutes muted failing checks.
 - [x] Moving a single TP to a new project doesn't remove stats for previous project, so the TP is still listed there.
 - [ ] `pootle project clone myproj` fails with traceback (note no `--target-project` was specified)
+- [ ] `pootle project remove myproj --language=gl` removes TP, but stats are still there showing the `_XXX_LAST_CREATED_gl-myproj_LAST_CREATED_XXX`
 
 
 
