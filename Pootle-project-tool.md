@@ -46,7 +46,7 @@ pootle project move foo --language=pt --target-project=baz --target-language=pt-
 pootle project update foo --target-project=baz [--translations][--overwrite][--language=…]*
 ```
 ```
-pootle project update foo --language=pt --target-project=baz --target-language=pt-BR [--translations][--overwrite]
+pootle project update foo --target-project=baz --language=pt --target-language=pt-BR [--translations][--overwrite]
 ```
 
 Runs standard update process `baz` project from `foo` project.
