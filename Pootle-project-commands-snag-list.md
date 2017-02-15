@@ -12,6 +12,7 @@
 - [ ] Cloning a project does not copy its Pootle FS metadata and language mapping
 - [ ] Not an error but something to fix: specified two `--language` when specifying `--target-language` and the error message is confusing `You must set the only source language.`
 - [ ] Clone leads to `OSError: [Errno 2] No such file or directory: ` if project dir doesn't exists
+- [ ] `./manage.py project update sproj --target-project=tproj --language=af --overwrite` does not keep tproj translation
 
 
 ---
