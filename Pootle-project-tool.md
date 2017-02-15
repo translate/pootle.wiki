@@ -51,6 +51,7 @@ pootle project update foo --target-project=baz --language=pt --target-language=p
 
 Runs standard update process `baz` project from `foo` project.
 If no `--overwrite` provided then `resolve_conflict` param is `POOTLE_WINS` (which means that target project `baz` wins). Otherwise `foo` project wins.
+
 If `--translations` is set it updates translations only. No new units can be added. No existing units can be marked as obsolete.
 
 
