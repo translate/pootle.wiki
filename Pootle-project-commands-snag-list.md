@@ -11,7 +11,7 @@
 - [ ] Cloned a project to myproj, then moved one of myproj TPs to another project, then tried to clone that specific language from the first project to myproj again and it failed because there were conflicting files on `POOTLE_TRANSLATION_DIRECTORY` for myproj (the files were not removed on disk when moving the TP before).
 - [ ] Cloning a project does not copy its Pootle FS metadata and language mapping
 - [ ] Not an error but something to fix: specified two `--language` when specifying `--target-language` and the error message is confusing `You must set the only source language.`
-
+- [ ] Clone leads to `OSError: [Errno 2] No such file or directory: ` if project dir doesn't exists
 
 
 ---
