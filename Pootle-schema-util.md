@@ -138,7 +138,7 @@
 ```
 
 ```
-# pootle schema table pootle_comment_comment --foreign-keys
+# pootle schema table pootle_comment_comment --constraints
 {
     "pootle_comment_comment": {
         "constraints": [
