@@ -1,1 +1,0 @@
-Examples and pre-doc is here https://github.com/translate/pootle/wiki/Pootle-schema-util
