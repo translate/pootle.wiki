@@ -1,3 +1,5 @@
+Examples and pre-doc are here https://github.com/translate/pootle/wiki/Pootle-schema-util
+
 * Running on SQLite, I'd suggest reporting that DB is unsupported in instances where it isn't able to retrieve data:
 
 ```console
