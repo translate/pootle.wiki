@@ -18,9 +18,10 @@ NAMES_MAP = {
 ```
 
 I wonder what wordcount stats we need to store separately to allow scoring to be clear and understandable.
-`TA` - translated wordcount (state change 0 -> 200)
-`TE` - edited wordcount (target change without state)
-`S` - suggestion added wordcount
 
-`R` - reviewed wordcount
+- `TA` - translated wordcount (state change 0 -> 200)
+- `TE` - edited wordcount (target change without state)
+- `S` - suggestion added wordcount
+
+- `R` - reviewed wordcount
   - 
