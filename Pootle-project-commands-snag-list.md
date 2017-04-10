@@ -23,3 +23,6 @@ This won't be done during this iteration.
 
 I'd say if you need to add new TP you should use clone command.
 - [ ] `update` (no `--translations`) does not add TPs in source to target. Not sure if that is intended.
+
+Not sure about it:
+- [ ] Cloning a project does not copy timelines.
