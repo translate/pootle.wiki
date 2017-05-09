@@ -4,6 +4,10 @@
 
 ---
 
+## pootle_store:0055 fill_source_wordcounts
+
+- could be combined/squashed with pootle_store:0037
+
 ```
 UPDATE `pootle_store_unit_source`
  INNER JOIN `pootle_store_unit`
