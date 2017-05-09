@@ -1,6 +1,6 @@
-### Check and optimize migrations since 2.8rc5
+# Check and optimize migrations since 2.8rc5
 
-# Anything posted on this page is untested hacks, and may/not do the right thing, use with extreme caution
+### Anything posted on this page is untested hacks, and may/not do the right thing, use with extreme caution
 
 ---
 
