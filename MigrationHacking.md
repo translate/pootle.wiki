@@ -4,7 +4,7 @@
 
 ---
 
-## pootle_store:0037 set_unit_source again
+## pootle_store:0035 set_unit_source again
 
 - needs looking at
 
