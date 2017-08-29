@@ -8,6 +8,7 @@ I have four projects: gnu, nongnu and autognu, autonongnu.  These all align with
 
 * Post migration:
   * `None/<language_code>.<ext>` is the Translation path mapping for `gnu` project after migrations. While `/<language_code>.<ext>` is the mapping for `autognu`
+  * Project state is untracked.  Do `pootle fs fetch nongnu` then `pootle fs state nongnu` and then the project state is `Untracked files (1)`.  I'm not sure if this is intentional, but requires quite a fast learning curve.  My assumption would be that after this migration the files are in sync, perhaps that is too risky but it would eliminate a lot of risk.
 
 
 # Other Issues
