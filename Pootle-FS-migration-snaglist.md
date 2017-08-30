@@ -12,8 +12,7 @@ I have four projects: gnu, nongnu and autognu, autonongnu.  These all align with
 > it was there because if it uses `/po` or `/foo` as its prefixed directory on disk it adds it
 
   * Project state is untracked.  Do `pootle fs fetch nongnu` then `pootle fs state nongnu` and then the project state is `Untracked files (1)`.  I'm not sure if this is intentional, but requires quite a fast learning curve.  My assumption would be that after this migration the files are in sync, perhaps that is too risky but it would eliminate a lot of risk.
-> not sure what is best, but i think i tested it with the assumption of running update/sync stores after, which i think does the `add` atm
-> actually looking at the code it should work. Having said that if the file has never synced i think it would show as `untracked`
+> landing fix on master, it was because of removal of TranslationStoreFileField
 
 # Other Issues
 
