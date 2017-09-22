@@ -74,7 +74,7 @@ Current available options: `--overwrite`. NEED TO ADD MORE OPTIONS.
 
 Having to say:
 Current conflict detecting logic for FS updating relies on `last_sync_revision`
-```
+```python
 if overwrite: 
     store_revision = self.target_store.data.max_unit_revision
 else:
