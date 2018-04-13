@@ -67,6 +67,7 @@ git clone https://github.com/translate/pootle
 ## Install host dependencies
 
 ```
+cd pootle
 pip install -r requirements/host.txt
 ```
 
