@@ -1,5 +1,9 @@
 ## Installing Pootle on debian 9 (stretch) with docker
 
+### Minimum memory
+
+Your (virtual) machine should have a minimum of 2GB memory to run the demo
+
 ### Install latest docker engine
 
 following guide here https://docs.docker.com/install/linux/docker-ce/debian/
