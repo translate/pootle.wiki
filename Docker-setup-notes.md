@@ -26,13 +26,13 @@ apt-get install docker-ce
 
 ```
 
-## Install virtualenv
+### Install virtualenv
 
 ```
 apt install python-virtualenv
 ```
 
-## Add a pootle group/user
+### Add a pootle group/user
 
 ```
 groupadd -r pootle
@@ -45,13 +45,13 @@ useradd \
   pootle
 ```
 
-## Add pootle to docker group
+### Add pootle to docker group
 
 ```
 gpasswd -a pootle docker
 ```
 
-## Create and activate the virtualenv
+### Create and activate the virtualenv
 
 ```
 su pootle
@@ -62,20 +62,20 @@ virtualenv .
 . bin/activate
 ```
 
-## Clone the pootle repo
+### Clone the pootle repo
 
 ```
 git clone https://github.com/translate/pootle
 ```
 
-## Install host dependencies
+### Install host dependencies
 
 ```
 cd pootle
 pip install -r requirements/host.txt
 ```
 
-## Run the Pootle demo!
+### Run the Pootle demo!
 
 ```
 makey demo
