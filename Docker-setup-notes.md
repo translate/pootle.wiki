@@ -55,9 +55,8 @@ gpasswd -a pootle docker
 
 ```
 su pootle
-cd
-mkdir pootle_env
-cd pootle_env
+mkdir ~/pootle_env
+cd ~/pootle_env
 virtualenv .
 . bin/activate
 ```
