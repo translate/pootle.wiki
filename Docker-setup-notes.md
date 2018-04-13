@@ -5,20 +5,73 @@
 following guide here https://docs.docker.com/install/linux/docker-ce/debian/
 
 ```
-sudo apt-get update
-sudo apt-get install \
+apt-get update
+apt-get install \
      apt-transport-https \
      ca-certificates \
      curl \
      gnupg2 \
      software-properties-common
 curl -fsSL https://download.docker.com/linux/debian/gpg | sudo apt-key add -
-sudo add-apt-repository \
+add-apt-repository \
    "deb [arch=amd64] https://download.docker.com/linux/debian \
    $(lsb_release -cs) \
    stable"
-sudo apt-get update
-sudo apt-get install docker-ce
+apt-get update
+apt-get install docker-ce
 
+```
 
+## Install virtualenv
+
+```
+apt install python-virtualenv
+```
+
+## Add a pootle group/user
+
+```
+groupadd -r pootle
+useradd \
+    -m \
+    -d /home/pootle \
+    -k /etc/skel \
+    -s /bin/bash \
+    -g pootle \
+  pootle
+```
+
+## Add pootle to docker group
+
+```
+gpasswd -a pootle docker
+```
+
+## Create and activate the virtualenv
+
+```
+su pootle
+cd
+mkdir pootle_env
+cd pootle_env
+virtualenv .
+. bin/activate
+```
+
+## Clone the pootle repo
+
+```
+git clone https://github.com/translate/pootle
+```
+
+## Install host dependencies
+
+```
+pip install -r requirements/host.txt
+```
+
+## Run the Pootle demo!
+
+```
+makey demo
 ```
