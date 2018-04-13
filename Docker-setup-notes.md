@@ -29,7 +29,7 @@ apt-get install docker-ce
 ### Install virtualenv
 
 ```
-apt install python-virtualenv
+apt install git python-virtualenv
 ```
 
 ### Add a pootle group/user
