@@ -27,6 +27,23 @@ apt-get install docker-ce
 
 ```
 
+### Use the overlayfs2 storage driver (Optional - but better do it when setting up a server)
+
+This will improve performance, reclaim diskspace properly, not be wierd like aufs, and generally make life easier. If you switch to this driver after install, you will have to dump/load or lose all your images
+
+Add or edit your `/etc/docker/daemon.json` with the following:
+
+```
+{
+    "storage-driver": "overlay2"
+}
+```
+and then:
+
+```
+systemctl restart docker
+```
+
 ### Install virtualenv
 
 ```
