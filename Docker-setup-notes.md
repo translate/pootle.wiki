@@ -35,13 +35,11 @@ apt install git virtualenv
 ### Add a pootle group/user
 
 ```
-groupadd -r pootle
 useradd \
     -m \
     -d /home/pootle \
     -k /etc/skel \
     -s /bin/bash \
-    -g pootle \
   pootle
 ```
 
