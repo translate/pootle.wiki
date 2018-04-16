@@ -2,7 +2,8 @@
 
 ### Minimum hardware
 
-Your (virtual) machine should have a minimum of **2GB available memory** to run the demo. You will also need a minimum of **5GB available disk space** (excluding swap if in a vm).
+Your (virtual) machine should have a minimum of **2GB available memory** to run the demo (1GB might be enough for small projects).
+You will also need a minimum of **5GB available disk space** (excluding swap if in a vm).
 
 ### Install latest docker engine
 
