@@ -3,7 +3,7 @@
 Serializers
 ===========
 
-You can customize the serialization to and from Stores in Pootle.
+You can customize the serialization to and from stores in Pootle.
 
 This allows you to make formatting or other changes before saving to disk, and
 conversely you can make changes to files before importing into Pootle.
@@ -35,7 +35,7 @@ return the modified data. Out from a serializer class should be parseable
 by ttk.
 
 In this example, we strip whitespace from the original data, but only if the
-Store being serialized has an odd-numbered id.
+Store being serialized has an odd-numbered ID.
 
 Serializers can make minor formatting changes, or they can change the structure
 of the document. If the content is changed in such a way that ttk will parse
@@ -70,7 +70,7 @@ return the modified data. Output from a deserializer class should be parseable
 by ttk.
 
 In this example, we add whitespace to the original data, but only if the
-Store being serialized has an odd-numbered id.
+Store being serialized has an odd-numbered ID.
 
 Deserializers can make minor formatting changes, or they can change the structure
 of the document. If the content is changed in such a way that ttk will parse
