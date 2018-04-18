@@ -1,7 +1,7 @@
 
 ## Debugging SQL in code
 
-You can have Pootle output the SQL calls that are created by sections of code
+You can have Pootle output the SQL calls that are created by sections of code:
 
 ```python
 from pootle.core.debug import debug_sql
@@ -9,7 +9,7 @@ with debug_sql():
    trigger_some_sql()
 ```
 
-Its worth remembering that Django querysets are evaluated lazily, so you might need to manually trigger the call
+It is worth remembering that Django querysets are evaluated lazily, so you might need to manually trigger the call:
 
 ```python
 with debug_sql():
