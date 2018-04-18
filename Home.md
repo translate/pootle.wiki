@@ -1,1 +1,1 @@
-Welcome to the pootle wiki!
+Welcome to the Pootle wiki.
