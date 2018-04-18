@@ -1,13 +1,13 @@
-## Installing Pootle on debian 9 (stretch) with docker
+## Installing Pootle on Debian 9 (stretch) with Docker
 
 ### Minimum hardware
 
 Your (virtual) machine should have a minimum of **2GB available memory** to run the demo (1GB might be enough for small projects).
-You will also need a minimum of **5GB available disk space** (excluding swap if in a vm).
+You will also need a minimum of **5GB available disk space** (excluding swap if in a VM).
 
-### Install latest docker engine
+### Install the latest Docker engine
 
-following guide here https://docs.docker.com/install/linux/docker-ce/debian/
+following this guide: https://docs.docker.com/install/linux/docker-ce/debian/
 
 ```
 apt-get update
@@ -27,9 +27,9 @@ apt-get install docker-ce
 
 ```
 
-### Use the overlayfs2 storage driver (Optional - but better do it when setting up a server)
+### Use the overlayfs2 storage driver (optional - but better do it when setting up a server).
 
-This will improve performance, reclaim diskspace properly, not be wierd like aufs, and generally make life easier. If you switch to this driver after install, you will have to dump/load or lose all your images
+This will improve performance, reclaim disk-space properly, not be weird like aufs, and generally make life easier. If you switch to this driver after install, you will have to dump/load or lose all your images.
 
 Add or edit your `/etc/docker/daemon.json` with the following:
 
@@ -50,7 +50,7 @@ systemctl restart docker
 apt install git virtualenv
 ```
 
-### Add a pootle group/user
+### Add a Pootle group/user
 
 ```
 useradd \
@@ -77,7 +77,7 @@ virtualenv .
 . bin/activate
 ```
 
-### Clone the pootle repo
+### Clone the Pootle repo
 
 ```
 git clone https://github.com/translate/pootle
