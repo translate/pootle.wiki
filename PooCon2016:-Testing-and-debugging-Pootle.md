@@ -1,9 +1,9 @@
-## testing with pootle
-- coverage is up to around 93%
+## Testing with pootle
+- Coverage is up to around 93%
 - py.test
-- high test coverage facilitates rapid dev
-- machine linting
-- some doctests
+- High test coverage facilitates rapid dev
+- Machine linting
+- Some doctests
 
 ## Linting tools
 
@@ -12,7 +12,7 @@
 - `csslint`
 - `eslint`
 - `isort`
-- commands:
+- Commands:
 
 ```
 make lint-python
@@ -29,44 +29,44 @@ make lint-js
 - requires.io
 - New Relic
 
-## introduction to pdb
+## Introduction to pdb
 
-- swiss army knife of debugging
-- introspect local vars and test code
+- Swiss army knife of debugging
+- Introspect local vars and test code
 - `import pdb; pdb.set_trace()`
 - `import inspect; inspect.stack()[10]`
 - https://github.com/translate/pootle/wiki/Debugging-with-pdb
 
-## sql debugging
+## SQL debugging
 
-- usually the most important part of optimization
-- debug lines of django code with `debug_sql`
+- Usually the most important part of optimization
+- Debug lines of django code with `debug_sql`
   - https://github.com/translate/pootle/wiki/Debugging-sql
-- use the sql in `dbshell` and experiment
+- Use the SQL in `dbshell` and experiment
   - `describe select ...`
   - `show create table ...`
   - `alter table ... add index ...`
 
-## debugging tests and optimizing
+## Debugging tests and optimizing
 
 - `py.test -vv --debug.tests my-timings.txt`
-- drill down to time-consuming tests and debug_sql
-- common optimizations
+- Drill down to time-consuming tests and debug_sql
+- Common optimizations
   - preventing duplicate calls
   - adding `select_related` or pre-initializing related objects
   - prefetching
   - `values_list` - sometimes with a `ProxyAdapter` (also `Queryset.only()` ?)
   - iterator
-  - combining sql
-  - splitting sql
+  - combining SQL
+  - splitting SQL
 
 ## Debugging views
 
-- we have a simple bit of middleware to debug log view sql and provide timings
+- We have a simple bit of middle-ware to debug log view SQL and provide timings
 
 ## The test environment
 
 - `pytest_pootle.env`
 - `project0`, `language0`, `tp0`, `store0`, `vfolder0`
-- default users - admin, system, default, member, member2
-- matrix of translation projects, stores, units, suggestions, submissions
+- Default users - admin, system, default, member, member2
+- Matrix of translation projects, stores, units, suggestions, submissions
