@@ -128,7 +128,7 @@ Original reviewer’s Score -= reviewCost // penalty
   reviewCost +   rawTranslationCost * suggestionAdvanceCoefficient + rawTranslationCost * (1 - suggestionAdvanceCoefficient) = reviewCost + rawTranslationCost
   ```
 
-  Note 2: Original reviewer gets penalty if: there was a previous translation on this unit, and the unit was not   fuzzy.
+  Note 2: Original reviewer gets penalty if: There was a previous translation on this unit, and the unit was not   fuzzy.
 
 Registered score log events (see below for explanation):
 
