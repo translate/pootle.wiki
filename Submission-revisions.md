@@ -1,4 +1,4 @@
-# issues
+# Issues
 
 - Only units that are translated or fuzzy get a creation submission
 - ATM submissions are created separately to when units are saved which means a lot of duplicate code
