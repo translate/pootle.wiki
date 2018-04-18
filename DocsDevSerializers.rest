@@ -26,7 +26,7 @@ Lets add a `CustomSerializer` in a file called `serializers.py`.
 The serializer class will be called with 2 arguments, `store`, and
 `original_data`.
 
-The original data is a bare representation of the Store according to the `Project`'s
+The original data is a bare representation of the store according to the `Project`'s
 `localfiletype`, unless the data has already been through another serialization filter
 already.
 
@@ -35,7 +35,7 @@ return the modified data. Out from a serializer class should be parseable
 by ttk.
 
 In this example, we strip whitespace from the original data, but only if the
-Store being serialized has an odd-numbered ID.
+store being serialized has an odd-numbered ID.
 
 Serializers can make minor formatting changes, or they can change the structure
 of the document. If the content is changed in such a way that ttk will parse
@@ -70,7 +70,7 @@ return the modified data. Output from a deserializer class should be parseable
 by ttk.
 
 In this example, we add whitespace to the original data, but only if the
-Store being serialized has an odd-numbered ID.
+store being serialized has an odd-numbered ID.
 
 Deserializers can make minor formatting changes, or they can change the structure
 of the document. If the content is changed in such a way that ttk will parse
