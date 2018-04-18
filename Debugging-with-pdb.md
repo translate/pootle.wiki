@@ -1,6 +1,6 @@
 ## Run pootle
 
-To use pdb you will need to run pootle in the foreground
+To use pdb you will need to run Pootle in the foreground:
 
 ```console
 pootle runserver
@@ -10,7 +10,7 @@ You can also use pdb in tests or commands, or any other code that runs from the 
 
 ## Add a breakpoint
 
-You can add a breakpoint anywhere in python code
+You can add a breakpoint anywhere in Python code
 
 ```python
 def some_function():
@@ -19,7 +19,7 @@ def some_function():
     do_something_else()
 ```
 
-When this code is run the python interpreter will stop whenever it reaches this line of code, and allow you to interact with the program from the console where pootle is being run.
+When this code is run the python interpreter will stop whenever it reaches this line of code, and allow you to interact with the program from the console where Pootle is being run.
 
 If you are expecting the code to be triggered from a view, open the corresponding web page, and then switch back to your console.
 
@@ -48,13 +48,13 @@ inspect.stack()[10]
 
 Adding pdb inside a loop can cause the program to break repeatedly, often not when you actually wanted it to do so.
 
-You can place the break before the loop, if you dont need to inspect variables inside it.
+You can place the break before the loop, if you don't need to inspect variables inside it.
 
-Alternatively add a condition to ensure that pdb is only activated at the point you need to introspect
+Alternatively add a condition to ensure that pdb is only activated at the point you need to introspect.
 
 ## Breaking and continuing
 
-Often you break at a certain point in the code and then realise you need to introspect at some point later in the program execution, but dont want to have to step over/into the code in between.
+Often you break at a certain point in the code and then realise you need to introspect at some point later in the program execution, but don't want to have to step over/into the code in between.
 
 In this case you can set a further break point with eg `b 23` where a breakpoint would be added at line 23. You can then use `c` to continue program execution, and you should reach your new breakpoint
 
