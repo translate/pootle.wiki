@@ -40,7 +40,7 @@ Skills needed: Python, VCS experience
 
 # Translate Toolkit refactor
 
-Translate Toolkit currently tries to serve multiple purposes and thus it keeps some unrelated pieces of code within its codebase. Refactoring it in a way that it is easier to maintain had become a major need. Some tasks that might need to be performed as part of this refactor are:
+Translate Toolkit currently tries to serve multiple purposes and thus it keeps some unrelated pieces of code within its code-base. Refactoring it in a way that it is easier to maintain had become a major need. Some tasks that might need to be performed as part of this refactoring are:
 
 - Split Translate Toolkit in separate projects: quality checks, translation formats, language data, tools...
 - Make Translate Toolkit Python 3 compliant.
@@ -57,11 +57,11 @@ Skills needed: Python, basic knowledge of translation formats and localization
 When Pootle was initially built, JS was barely used on the web. Along the way, we started pulling in some `<script>` tags, helped ourselves with jQuery, then built some interactions with jQuery-based plugins, afterwards added underscore and Backbone, and ultimately realized ES modules and React empower greater developer capabilities.
 In such a messy context, the objective of this project would be getting rid of the Backbone dependency and jQuery as much as possible.
 
-Skills needed: familiarity with JavaScript and the jQuery, Backbone and React libraries.
+Skills needed: Familiarity with JavaScript and the jQuery, Backbone and React libraries.
 
 # Single page browsing for Pootle
 
 Pootle currently has a consistent browsing UI across different contexts: language, project, and translation project views, as well as cross-language views. Browsing through these pages require a full page reload, although an internal API endpoint feeds the data.
 Since the data is there, this project would focus on refactoring the existing browsing code and converting it into a quick single-page experience.
 
-Skills needed: familiarity with JavaScript and React, or willingness to learn them.
+Skills needed: Familiarity with JavaScript and React, or willingness to learn them.
