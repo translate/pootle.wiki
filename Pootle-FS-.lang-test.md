@@ -6,10 +6,10 @@ These are the tasks that we want anticipate admins doing on the .lang backend.  
 2. Change on github
    1. Single change - Pootle should pull this in and credit correctly
    2. Two user change, even if different commits - different files and each user should be attributed correctly. Same file and last user is attributed.
-3. Remove file from github - removed from Pootle
-4. Add file to github - added to Pootle
+3. Remove file from GitHub - removed from Pootle
+4. Add file to GitHub - added to Pootle
 5. Header changes
-   1. Make a file `## active ##` on github - should sync to Pootle correctly.  Then translate on Pootle - should sync back to FS.  Check that header still have `## active ##`.
+   1. Make a file `## active ##` on GitHub - should sync to Pootle correctly.  Then translate on Pootle - should sync back to FS.  Check that header still have `## active ##`.
    2. Do the above in reverse to deactivate.  Remove `## active ##`, sync up to Pootle, translate, sync down to FS.  Check that file is still inactive.
    3. Test other tags, `## tag ##`, also ## NOTE might be updated (start from a demo server, then move to the official dev server) - check that roundtrip does not lost any of these.
 
