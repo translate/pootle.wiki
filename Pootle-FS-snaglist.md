@@ -10,7 +10,7 @@ That is what is broken when we write to FS
   * If an `## active ##` header exists it is removed
   * See https://github.com/dwaynebailey/demo-small-lang/commit/39009c3bf1f17782efed4b2a3bcc369a9ee7a616
   * Options/thoughts:
-    * PO format header is just a special unit (first unit if msgid id is blank)
+    * PO format header is just a special unit (first unit if MSGID ID is blank)
     * We either need to break that out and have a concept of headers for a Store
     * Or we hack .lang to use its own pseudo unit in the same way
     * PO header are just a `key: value;` store, so we could just store them as such
