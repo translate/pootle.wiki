@@ -1,33 +1,31 @@
-some brainstorming around scores
+Some brainstorming around scores
 
 - create_unit
 +.1
 
-- change state untranslated > translated 
+- Change state untranslated > translated 
 + .6
 
-- change target
+- Change target
 + .3
 
-- change state fuzzy/translated > untranslated
+- Change state fuzzy/translated > untranslated
 + .1
 
-- change state fuzzy > translated
+- Change state fuzzy > translated
 + .1
 
-- change state translated > fuzzy
+- Change state translated > fuzzy
 + .1
 
-- change translator_comment
+- Change translator_comment
 + .2
 
-- suggestion add
+- Suggestion add
 + .1
 
-- suggestion accept/reject
+- Suggestion accept/reject
 + .1
 
-- suggestion accept/reject with comment or change
+- Suggestion accept/reject with comment or change
 + .2
-
-
