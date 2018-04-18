@@ -4,10 +4,10 @@
 
 #### get
 
-- retrieve value(s) from first willing
-- stop iterating further handlers if non-None is returned
+- Retrieve value(s) from first willing
+- Stop iterating further handlers if non-None is returned
 
-uses `getter` decorator for hooking up, eg
+uses `getter` decorator for hooking up, e.g:
 
 ```
 @getter(value_to_get, TPTranslateView)
@@ -15,13 +15,13 @@ def example_value_getter(sender, **kwargs):
     return "Foo"
 ```
 
-you can retrieve values in the relevant view as follows 
+You can retrieve values in the relevant view as follows:
 
 ```
 delegated_value = value_to_get.get(sender=self.__class__, self)
 ```
 
-#### gather
+#### Gather
 
 - retrieve values from all willing handlers
 - (gather_context_data)
@@ -40,9 +40,9 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
 
 
 
-#### signal
-  - emit to all handlers
-  - uses django signals
+#### Signal
+  - Emit to all handlers
+  - Uses Django signals
 
 
 
@@ -52,18 +52,18 @@ delegated_value = value_to_gather.gather(sender=self.__class__, self)
 
 If a part of a path is significant to a plugin it can extract the relevant parts
 
-##### returns:
+##### Returns:
 
 - `resource_path` - this should be the resource_path of a Pootle object (ie dir_path/filename)
-- `path_prefix` - any additional path that should be placed between context path (ie /language0/project0) and resource_path
+- `path_prefix` - any additional path that should be placed between context path (i.e. /language0/project0) and resource_path
 - `path_extra` - a dictionary containing any objects that the plugin has extracted - eg a virtualfolder
 
-##### provides arguments:
+##### Provides arguments:
 
 - `instance` - the object for which the cache has been expired
 
 
-##### senders:
+##### Senders:
 
 - `str`
 - `pootle_translationproject.views.TPTranslateView`
@@ -79,16 +79,16 @@ def extracted_path_provider(sender, **kwargs):
 
 Calculate the priority for a given unit
 
-##### returns:
+##### Returns:
 
 - `priority` - the priority of the unit
 
-##### provides arguments:
+##### Provides arguments:
 
 - `instance` - the object for which the cache has been expired
 
 
-##### senders:
+##### Senders:
 
 - `pootle_store.models.Unit`
 
@@ -103,13 +103,13 @@ def extracted_path_provider(sender, **kwargs):
 
 ####``pootle.core.signals.object_obsoleted``:
   
-emitted when any object is obsoleted
+Emitted when any object is obsoleted
 
-provides arguments:
+Provides arguments:
 
 - `instance` - the object being obsoleted
 
-eg to listen for Projects becoming obsolete
+e.g. to listen for Projects becoming obsolete
 
 ```
 @receiver(object_obsoleted, sender=Project)
@@ -120,15 +120,15 @@ def project_obsolete_handler(sender, **kwargs):
 
 ####``cache_cleared``:
   
-emitted when the cache is cleared for any object
+Emitted when the cache is cleared for any object
 
-provides arguments:
+Provides arguments:
 
 - `instance` - the object for which the cache has been expired
 - `parent` - True if parent objects have also had cache expired
 - `children` - True if child objects have also had cache expired
 
-senders:
+Senders:
 
 - `Store`
 - `Directory`
