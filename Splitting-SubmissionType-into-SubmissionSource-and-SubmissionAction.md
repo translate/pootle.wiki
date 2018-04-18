@@ -67,12 +67,12 @@ I'd suggest to match all possible pair to one `action` field.
 ```
 
 These are situations when both fields can be changed:
-- removing needs work and changing translation;
-- adding need work and changing translation;
+- Removing needs work and changing translation;
+- Adding need work and changing translation;
 
-- resurrecting without translation;
-- resurrecting with fuzzy translation;
-- resurrecting with translation;
+- Resurrecting without translation;
+- Resurrecting with fuzzy translation;
+- Resurrecting with translation;
 
 ### Full list of submission actions can look as following:
 ```python
