@@ -4,8 +4,8 @@
 - [X] Add SearchForm validation of requests
 - [X] Add configurable backend to perform query
 - [X] Add UnitResult class or similar to parse a values_list into a result
-- [ ] Update backend/UI to work without massive uid lists
-- [ ] Optimize performance, eg:
+- [ ] Update backend/UI to work without massive UID lists
+- [ ] Optimize performance, e.g:
       - denormalize suggestion/submission counts
-      - sql optimization - select_relateds etc
+      - SQL optimization - select_relateds etc
       - caching total counts for large datasets
