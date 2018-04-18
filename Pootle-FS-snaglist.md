@@ -28,10 +28,10 @@ That is what is broken when we write to FS
   * Does not show es-ES in the list
   * Only appears if you do add,sync,state
 * After the first warning there is no way to know what languages aren't mapped
-  * YOu get `WARNING Could not import files for languages: es-ES, kab` after first state
+  * You get `WARNING Could not import files for languages: es-ES, kab` after first state
   * But subsequently there is no warning
-  * We should highlight missing languages always when we issue state, as its a state of the filesystem
-* Adding a missing locale code requires us adding this in admin then doing stuff in cli
+  * We should highlight missing languages always when we issue state, as its a state of the file-system
+* Adding a missing locale code requires us adding this in admin then doing stuff in CLI
   * Should we not have an option to create the language code?
   * That makes it pretty easy to import languages
   * But does require that we have access to language name or that users go and update language
