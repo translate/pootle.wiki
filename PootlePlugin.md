@@ -7,7 +7,7 @@
 - Retrieve value(s) from first willing
 - Stop iterating further handlers if non-None is returned
 
-uses `getter` decorator for hooking up, e.g:
+Uses `getter` decorator for hooking up, e.g:
 
 ```
 @getter(value_to_get, TPTranslateView)
@@ -23,7 +23,7 @@ delegated_value = value_to_get.get(sender=self.__class__, self)
 
 #### Gather
 
-- retrieve values from all willing handlers
+- Retrieve values from all willing handlers
 - (gather_context_data)
 - @provider  / gather_context_data.gather()
 
