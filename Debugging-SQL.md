@@ -1,7 +1,7 @@
 
 ## Debugging SQL in code
 
-You can have Pootle output the sql calls that are created by sections of code
+You can have Pootle output the SQL calls that are created by sections of code
 
 ```python
 from pootle.core.debug import debug_sql
