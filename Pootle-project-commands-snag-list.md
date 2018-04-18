@@ -9,7 +9,7 @@
 - [x] `pootle project clone myproj` fails with traceback (note no `--target-project` was specified)
 - [x] `pootle project remove myproj --language=gl` removes TP, but stats are still there showing the `_XXX_LAST_CREATED_gl-myproj_LAST_CREATED_XXX`
 - [x] Cloned a project to myproj, then moved one of myproj TPs to another project, then tried to clone that specific language from the first project to myproj again and it failed because there were conflicting files on `POOTLE_TRANSLATION_DIRECTORY` for myproj (the files were not removed on disk when moving the TP before).
-- [x] Not an error but something to fix: specified two `--language` when specifying `--target-language` and the error message is confusing `You must set the only source language.`
+- [x] Not an error but something to fix: Specified two `--language` when specifying `--target-language` and the error message is confusing `You must set the only source language.`
 - [ ] Clone leads to `OSError: [Errno 2] No such file or directory: ` if project dir doesn't exists. It leads to failure when cloning from disabled project a disabled project is created (so no project dir).
 - [ ] `pootle project update sproj --target-project=tproj --language=af --overwrite` does not keep tproj translation
 - [ ] Add command error when clone existing TP
