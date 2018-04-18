@@ -13,7 +13,7 @@ Possible responses:
   Files/Stores that were staged for removal have been removed.
 
 ``fetched_from_fs``
-  Files staged from the filesystem that were new or newer than their Pootle
+  Files staged from the file-system that were new or newer than their Pootle
   stores.
 
 ``pushed_to_fs``
