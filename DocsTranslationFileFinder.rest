@@ -5,11 +5,11 @@
 Translation File Finder
 =======================
 
-This tool provides a way of mapping translation files in a filesystem to pootle codes for
+This tool provides a way of mapping translation files in a filesystem to Pootle codes for
 ``Language`` and ``Directory`` as well as ``filename`` and ``extension``.
 
 For a given translation path it will scan a filesystem looking for matching files, and
-returning the match information.
+return the matching information.
 
 Translation paths are given in the format
 
@@ -55,7 +55,7 @@ If the `<filename>` tag is not used filename and language are both set with the 
    ('/path/to/another_foo.po', {'lang': 'another_foo', 'ext': 'po', 'filename': 'another_foo', 'directory_path': ''})
 
 
-The translation path does not include any subdirectories, so this does not match
+The translation path does not include any subdirectories, so this does not match:
 
 .. code-block:: python
 
@@ -205,10 +205,10 @@ But you can match alternate extensions if you require.
 
 
 
-Walking a filesystem
+Walking a file-system
 --------------------
 
-Lets create a temporary file
+Let's create a temporary file
 
 .. code-block:: python
 
@@ -220,15 +220,15 @@ Lets create a temporary file
    >>> open(os.path.join(tmpdir, "baz.xliff"), "w").write("")
    >>> finder = TranslationFileFinder(os.path.join(str(tmpdir), "<lang>.<ext>"))
 
-The finder with ascertain the file root, ie the directory that it should look in.
+The finder with ascertain the file root, i.e. the directory that it should look in.
 
 .. code-block:: python
 
    >>> finder.file_root == str(tmpdir)
    True
 
-You can walk the filesystem from the finder.file_root. This will return the filepaths regardless
-of whether they match
+You can walk the file-system from the finder.file_root. This will return the file-paths regardless
+of whether they match.
 
 .. code-block:: python
 
