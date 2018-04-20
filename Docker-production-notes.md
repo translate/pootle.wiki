@@ -4,10 +4,36 @@
 
 Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-notes
 
-## Start a server
+
+## Pull the required images
+
+```
+makey production pull
+```
+
+## Migrate the and initialize the database
+
+The `--no-projects` flag is optional
+
+```
+makey production pootle migrate
+makey production pootle initdb --no-projects
+```
+
+## Create and a verify a superuser
+
+assuming you create a user with username of "pootleadmin"
+
+```
+makey production pootle createsuperuser
+makey production pootle verify_user pootleadmin
+
+```
+
+## Start a web server
 
 Pull and start the server with the following command
 
 ```
-makey production
+makey web
 ```
