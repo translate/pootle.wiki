@@ -2,18 +2,30 @@
 
 ## Customize the docker services configuration
 
-The default web stack will store database and log data in docker volumes.
+By adding a `docker-compose.overrides.yml` file you can customize the services used in your Pootle web stack.
 
-You can customize where data/logs are stored by adding a `docker-compose.overrides.yml` file
+An example file can be found in `docker/examples/docker-compose.override.yml`
+
+The compose file shoud be version 2.1
+
+## Add a custom pootle configuration
 
 ```
 version: "2.1"
 services:
-
   production:
     volumes:
       # Add a custom config for pootle
       - /apps/pootle/pootle.conf:/app/pootle.conf
+```
+
+## Store persistent data in the host file system
+
+The default web stack will store database and log data in docker volumes.
+
+```
+version: "2.1"
+services:
 
   postgres:
     volumes:
