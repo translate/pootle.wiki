@@ -1,6 +1,15 @@
+(WORK IN PROGRESS)
+
 ## Setup a docker environment
 
 Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-notes
+
+The development images contain the dependencies for the latest master but do not contain an installation of Pootle itself.
+
+When you start a development service it binds your repo from the host filesystem to the container, updating any dependencies as required inside the container.
+
+As your filesystem is "live" you can edit and enjoy the benefits of django's automatic reloading as you work.
+
 
 ## Pull the required images
 
@@ -32,4 +41,25 @@ This will start a development server on `0.0.0.0:8000`
 
 ```
 makey dev
+```
+
+## Customize settings
+
+If you have a file `dev.conf` in the root of your repository it will use the settings from that.
+
+
+## Using a different database backend
+
+By default the development service use sqlite, as this is fast for dev testing.
+
+If you need to work with a different backend you can specify it explicitly
+
+```
+makey dev-postgres pootle migrate
+```
+
+To work with a particular backend by default, edit your `.env` file
+
+```
+POOTLE_DEV_IMAGE=dev-mariadb
 ```
