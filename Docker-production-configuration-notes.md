@@ -40,12 +40,12 @@ By adding a `docker-compose.overrides.yml` file you can customize the services u
 
 An example file can be found in `docker/examples/docker-compose.override.yml`
 
-The compose file shoud be version 2.1
+The compose file shoud be version `2.4`
 
 ## Add a custom pootle (Django settings) configuration
 
 ```
-version: "2.1"
+version: "2.4"
 services:
   production:
     volumes:
@@ -60,7 +60,7 @@ The default web stack will store database and log data in docker volumes.
 You can bind storage from the host filesystem as follows:
 
 ```
-version: "2.1"
+version: "2.4"
 
 volumes:
   production-logs:/apps/pootle/logs
