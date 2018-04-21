@@ -8,6 +8,8 @@ Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-not
 
 at a minimum you should set the `POOTLE_SITE_NAME` ...
 
+https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
+
 ## Pull the required images
 
 ```
