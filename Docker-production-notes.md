@@ -13,7 +13,7 @@ https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
 ## Pull the required images
 
 ```
-makey production pull
+(host) makey production pull
 ```
 
 ## Migrate the and initialize the database
@@ -21,8 +21,8 @@ makey production pull
 The `--no-projects` flag is optional
 
 ```
-makey production pootle migrate
-makey production pootle initdb --no-projects
+(host) makey production pootle migrate
+(host) makey production pootle initdb --no-projects
 ```
 
 ## Create and a verify a superuser
@@ -30,8 +30,8 @@ makey production pootle initdb --no-projects
 assuming you create a user with username of "pootleadmin"
 
 ```
-makey production pootle createsuperuser
-makey production pootle verify_user pootleadmin
+(host) makey production pootle createsuperuser
+(host) makey production pootle verify_user pootleadmin
 
 ```
 
@@ -40,7 +40,7 @@ makey production pootle verify_user pootleadmin
 Pull and start the server with the following command
 
 ```
-makey web
+(host) makey web
 ```
 
 this will generate self-signed certificates to get you started
@@ -50,6 +50,6 @@ this will generate self-signed certificates to get you started
 You can use `certbot` to update your server certificates
 
 ```
-makey certbot
+(host) makey certbot
 ```
 
