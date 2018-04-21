@@ -71,8 +71,8 @@ gpasswd -a pootle docker
 
 ```
 su pootle
-mkdir ~/pootle_env
-cd ~/pootle_env
+mkdir ~/host
+cd ~/host
 virtualenv .
 . bin/activate
 ```
@@ -80,18 +80,18 @@ virtualenv .
 ### Clone the Pootle repo
 
 ```
-git clone https://github.com/translate/pootle
+(host) git clone https://github.com/translate/pootle
 ```
 
 ### Install host dependencies
 
 ```
-cd pootle
-pip install -r requirements/host.txt
+(host) cd pootle
+(host) pip install -r requirements/host.txt
 ```
 
 ### Run the Pootle demo!
 
 ```
-makey demo
+(host) makey demo
 ```
