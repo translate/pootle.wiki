@@ -18,7 +18,22 @@ To use the custom service set it in your .env file
 POOTLE_PRODUCTION_IMAGE=production-pre
 ```
 
+Any commands referencing `production` will now use your custom service
 
+```
+(host) makey pull production
+Pulling redis          ... done
+Pulling elasticsearch  ... done
+Pulling postgres       ... done
+Pulling production-pre ... done
+```
+
+```
+makey production pootle --version
+...
+Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
+
+```
 
 ## Customize the docker services configuration
 
