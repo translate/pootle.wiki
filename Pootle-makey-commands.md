@@ -18,13 +18,13 @@ The following examples will use `production` but you can substitute any of the c
 All of the following commands run inside of containers
 
 
-## Running pootle commands - eg migrate
+### Running pootle commands - eg migrate
 
 ```
 (host) makey production pootle migrate
 ```
 
-## Running an interactive shell
+### Running an interactive shell
 
 ```
 (host) makey production shell
@@ -32,7 +32,7 @@ All of the following commands run inside of containers
 Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
 ```
 
-## Running other bash commands with a containerized virtualenv
+### Running other bash commands with a containerized virtualenv
 
 ```
 (host) makey production bash whoami
