@@ -43,7 +43,7 @@ This will start a development server on `0.0.0.0:8000`
 makey dev
 ```
 
-## Customize settings
+## Customize Pootle (Django) settings
 
 If you have a file `dev.conf` in the root of your repository it will use the settings from that.
 
