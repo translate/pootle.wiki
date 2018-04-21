@@ -10,8 +10,13 @@ The following examples will use `production` but you can substitute any of the c
 ## Pulling images
 
 ```
-(host) makey production pull
+(host) makey pull production
 ```
+
+## Running commands inside a container
+
+All of the following commands run inside of containers
+
 
 ## Running pootle commands - eg migrate
 
