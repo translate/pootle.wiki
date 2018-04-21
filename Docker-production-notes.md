@@ -13,7 +13,7 @@ https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
 ## Pull the required images
 
 ```
-(host) makey production pull
+(host) makey pull production
 ```
 
 ## Migrate the and initialize the database
