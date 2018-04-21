@@ -58,6 +58,8 @@ services:
 
 The default web stack will store database and log data in docker volumes.
 
+You can bind storage from the host filesystem as follows:
+
 ```
 version: "2.1"
 
