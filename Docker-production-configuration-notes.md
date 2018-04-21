@@ -8,6 +8,18 @@ Edit `.env` and add:
 POOTLE_SITE_NAME=my.pootle.site
 ```
 
+## Use a custom production image
+
+Pootle provides a choice of `production` and `production-pre` with the latest build and the latest pre-release builds respectively. You can also add your own production service by overriding your docker-compose file.
+
+To use the custom service set it in your .env file
+
+```
+POOTLE_PRODUCTION_IMAGE=production-pre
+```
+
+
+
 ## Customize the docker services configuration
 
 By adding a `docker-compose.overrides.yml` file you can customize the services used in your Pootle web stack.
