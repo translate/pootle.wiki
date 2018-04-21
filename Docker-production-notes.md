@@ -1,5 +1,3 @@
-(WORK IN PROGRESS)
-
 ## Setup a docker environment
 
 Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-notes
