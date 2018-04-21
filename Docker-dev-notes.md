@@ -43,7 +43,7 @@ This will start a development server on `0.0.0.0:8000`
 makey dev
 ```
 
-If you are on the same machine you should now be able to access the server on http://localhost
+If you are on the same machine you should now be able to access the server on http://localhost:8000
 
 ## Customize Pootle (Django) settings
 
