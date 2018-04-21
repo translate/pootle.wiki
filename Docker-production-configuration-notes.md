@@ -30,6 +30,7 @@ Pulling production-pre ... done
 
 ```
 (host) makey production pootle --version
+...
 Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
 
 ```
