@@ -39,6 +39,19 @@ Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
 pootle
 ```
 
+## Running commands in the container of a running service
 
+To bash into a running container you can use `exec`
 
+```
+(host) makey exec production whoami
+root
+```
+
+You can bash interactively with no command
+
+```
+(host) makey exec production
+root@05fd242a68fd:/#
+```
 
