@@ -24,5 +24,4 @@ assuming you create a user with username of "pootleadmin"
 ```
 (host) makey dev pootle createsuperuser
 (host) makey dev pootle verify_user pootleadmin
-
 ```
