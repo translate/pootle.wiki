@@ -28,13 +28,15 @@ All of the following commands run inside of containers
 
 ```
 (host) makey production shell
-(app) 
+(app) pootle --version
+Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
 ```
 
 ## Running other bash commands with a containerized virtualenv
 
 ```
 (host) makey production bash whoami
+pootle
 ```
 
 
