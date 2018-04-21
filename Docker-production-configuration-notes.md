@@ -8,7 +8,7 @@ Edit `.env` and add:
 POOTLE_SITE_NAME=my.pootle.site
 ```
 
-## Use a custom production image
+## Use a custom production service
 
 Pootle provides a choice of `production` and `production-pre` with the latest build and the latest pre-release builds respectively. You can also add your own production service by overriding your docker-compose file.
 
