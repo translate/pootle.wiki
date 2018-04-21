@@ -92,6 +92,8 @@ virtualenv .
 
 ### Run the Pootle demo!
 
+At this point you may want to either setup your production pootle site - https://github.com/translate/pootle/wiki/Docker-production-notes, or setup a pootle development environment ...
+
 ```
 (host) makey demo
 ```
