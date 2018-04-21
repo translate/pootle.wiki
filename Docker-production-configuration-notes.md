@@ -1,5 +1,3 @@
-(WORK IN PROGRESS)
-
 ## Set the server name (default: localhost)
 
 Edit `.env` and add:
