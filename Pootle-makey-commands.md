@@ -41,7 +41,7 @@ pootle
 
 ## Running commands in the container of a running service
 
-To bash into a running container you can use `exec`
+To bash into a running container you can use `exec`. Notice the order of arguments in the command.
 
 ```
 (host) makey exec production whoami
