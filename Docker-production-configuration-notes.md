@@ -60,20 +60,11 @@ The default web stack will store database and log data in docker volumes.
 
 ```
 version: "2.1"
-services:
-
-  postgres:
-    volumes:
-      # Persist postgres data to a directory on host filesystem
-      - /apps/postgres/data:/var/lib/postgresql/data
-
-  redis:
-    volumes:
-      # Persist redis data to a directory on host filesystem
-      - /apps/redis/data:/data
 
 volumes:
   production-logs:/apps/pootle/logs
   web-logs:/apps/nginx/logs
+  postgres-data:/apps/postgres/data
+  redis-data:/apps/redis/data
 
 ```
