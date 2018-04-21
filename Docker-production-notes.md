@@ -4,6 +4,9 @@
 
 Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-notes
 
+## Configure your pootle site
+
+at a minimum you should set the `POOTLE_SITE_NAME` ...
 
 ## Pull the required images
 
