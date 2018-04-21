@@ -69,5 +69,7 @@ Then you can can pull and run the dev serice
 
 ```
 (host) makey pull dev
-(host) makey dev
+(host) makey dev shell
+(app) pootle@99aa7c419a21:/app/src/pootle$ echo $APP_DB_ENV    
+postgres
 ```
