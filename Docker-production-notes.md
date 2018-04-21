@@ -51,5 +51,6 @@ You can use `certbot` to update your server certificates
 
 ```
 (host) makey certbot
+(host) makey exec web nginx -s reload
 ```
 
