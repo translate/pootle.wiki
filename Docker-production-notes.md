@@ -40,3 +40,14 @@ Pull and start the server with the following command
 ```
 makey web
 ```
+
+this will generate self-signed certificates to get you started
+
+## Update server certificates
+
+You can use `certbot` to update your server certificates
+
+```
+makey certbot
+```
+
