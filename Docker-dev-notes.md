@@ -65,3 +65,9 @@ To work with a particular backend by default, edit your `.env` file
 ```
 POOTLE_DEV_IMAGE=dev-mariadb
 ```
+Then you can can pull and run the dev serice
+
+```
+(host) makey pull dev
+(host) makey dev
+```
