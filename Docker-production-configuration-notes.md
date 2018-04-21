@@ -1,5 +1,13 @@
 (WORK IN PROGRESS)
 
+## Set the server name (default: localhost)
+
+Edit `.env` and add:
+
+```
+POOTLE_SITE_NAME=my.pootle.site
+```
+
 ## Customize the docker services configuration
 
 By adding a `docker-compose.overrides.yml` file you can customize the services used in your Pootle web stack.
@@ -8,7 +16,7 @@ An example file can be found in `docker/examples/docker-compose.override.yml`
 
 The compose file shoud be version 2.1
 
-## Add a custom pootle configuration
+## Add a custom pootle (Django settings) configuration
 
 ```
 version: "2.1"
