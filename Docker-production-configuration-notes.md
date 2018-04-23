@@ -1,4 +1,4 @@
-## Set the server name (default: localhost)
+## Set the server-name (default: localhost)
 
 Edit `.env` and add:
 
@@ -38,24 +38,24 @@ By adding a `docker-compose.overrides.yml` file you can customize the services u
 
 An example file can be found in `docker/examples/docker-compose.override.yml`
 
-The compose file shoud be version `2.4`
+The compose file should be version `2.4`
 
-## Add a custom pootle (Django settings) configuration
+## Add a custom Pootle (Django settings) configuration
 
 ```
 version: "2.4"
 services:
   production:
     volumes:
-      # Add a custom config for pootle
+      # Add a custom config for Pootle
       - /apps/pootle/pootle.conf:/app/pootle.conf
 ```
 
-## Store persistent data in the host file system
+## Store persistent data in the host file-system
 
-The default web stack will store database and log data in docker volumes.
+The default web stack will store database and log data in Docker volumes.
 
-You can bind storage from the host filesystem as follows:
+You can bind storage from the host file-system as follows:
 
 ```
 version: "2.4"
