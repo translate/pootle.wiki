@@ -34,7 +34,7 @@ Pootle 2.9.0rc1 (Django 1.10.8, Translate Toolkit 2.2.5)
 
 ## Customize the docker services configuration
 
-By adding a `docker-compose.overrides.yml` file you can customize the services used in your Pootle web stack.
+By adding a `docker-compose.overrides.yml` file you can customize the services used in your Pootle web-stack.
 
 An example file can be found in `docker/examples/docker-compose.override.yml`
 
@@ -53,7 +53,7 @@ services:
 
 ## Store persistent data in the host file-system
 
-The default web stack will store database and log data in Docker volumes.
+The default web-stack will store database and log data in Docker volumes.
 
 You can bind storage from the host file-system as follows:
 
