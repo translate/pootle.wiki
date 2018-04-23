@@ -1,4 +1,4 @@
-## Installing Pootle on Debian 9 (stretch) with Docker
+## Installing Pootle on Debian 9 (Stretch) with Docker
 
 ### Minimum hardware
 
@@ -27,7 +27,7 @@ apt-get install docker-ce
 
 ```
 
-### Use the overlayfs2 storage driver (optional - but better do it when setting up a server).
+### Use the OverlayFS2 storage driver (optional - but better do it when setting up a server).
 
 This will improve performance, reclaim disk-space properly, not be weird like aufs, and generally make life easier. If you switch to this driver after install, you will have to dump/load or lose all your images.
 
@@ -50,7 +50,7 @@ systemctl restart docker
 apt install git virtualenv
 ```
 
-### Add a Pootle group/user
+### Add a "pootle" group/user
 
 ```
 useradd \
@@ -61,7 +61,7 @@ useradd \
   pootle
 ```
 
-### Add pootle to docker group
+### Add "pootle" user to docker group
 
 ```
 gpasswd -a pootle docker
@@ -92,9 +92,9 @@ virtualenv .
 
 ### Run the Pootle demo!
 
-At this point you may want to either setup your production pootle site - https://github.com/translate/pootle/wiki/Docker-production-notes, or setup a pootle development environment ...
+At this point you may want to either set up your production Pootle site - https://github.com/translate/pootle/wiki/Docker-production-notes, or set up a Pootle development environment…
 
-If you just want to try Pootle out, run the demo:
+If you just want to try out Pootle, run the demo:
 
 ```
 (host) makey demo
