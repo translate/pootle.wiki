@@ -14,7 +14,7 @@ https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
 (host) makey pull production
 ```
 
-## Migrate the and initialize the database
+## Migrate and initialize the database
 
 The `--no-projects` flag is optional
 
@@ -30,7 +30,6 @@ assuming you create a user with username of "pootleadmin"
 ```
 (host) makey production pootle createsuperuser
 (host) makey production pootle verify_user pootleadmin
-
 ```
 
 ## Start a web server
