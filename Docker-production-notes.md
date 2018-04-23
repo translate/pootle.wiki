@@ -25,7 +25,7 @@ The `--no-projects` flag is optional
 
 ## Create and a verify a superuser
 
-assuming you create a user with username of "pootleadmin"
+Assuming you create a user with username of "pootleadmin"
 
 ```
 (host) makey production pootle createsuperuser
