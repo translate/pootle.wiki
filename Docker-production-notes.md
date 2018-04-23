@@ -1,10 +1,10 @@
-## Setup a docker environment
+## Set up a Docker environment
 
 Following the guide at https://github.com/translate/pootle/wiki/Docker-setup-notes
 
-## Configure your pootle site
+## Configure your Pootle site
 
-at a minimum you should set the `POOTLE_SITE_NAME` ...
+at a minimum you should set the `POOTLE_SITE_NAME` …
 
 https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
 
@@ -32,9 +32,9 @@ assuming you create a user with username of "pootleadmin"
 (host) makey production pootle verify_user pootleadmin
 ```
 
-## Start a web server
+## Start a web-server
 
-Pull and start the server with the following command
+Pull and start the server with the following command:
 
 ```
 (host) makey web
