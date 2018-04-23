@@ -1,4 +1,4 @@
-Index of docker wiki pages being prepared for adding to pootle docs
+Index of Docker wiki pages being prepared for adding to Pootle docs
 
 - Docker setup
   - https://github.com/translate/pootle/wiki/Docker-setup-notes
@@ -8,5 +8,5 @@ Index of docker wiki pages being prepared for adding to pootle docs
   - https://github.com/translate/pootle/wiki/Docker-production-notes
 - Production config
   - https://github.com/translate/pootle/wiki/Docker-production-configuration-notes
-- Makey pootle commands
+- Makey Pootle commands
   - https://github.com/translate/pootle/wiki/Pootle-makey-commands
